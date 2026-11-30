@@ -120,9 +120,9 @@ export const copy: Record<Locale, Copy> = {
         name: 'PUPPET',
         role: '遥操作运行时',
         summary:
-          '把相机、动捕和文件回放接进同一套遥操作流程，再按机器人和任务选择不同的动作重定向方法。更换输入设备或求解器时，不需要重写整条系统。',
+          '深度相机测腕肘位置，逆运动学驱动 G1 右臂；惯捕服提供骨段姿态，在线求解 H2 全身参考。两条路径共用输入接口，按任务选择身体部位和求解器。',
         tags: ['Runtime', 'Retargeting', 'C++'],
-        proofs: ['视觉、动捕与回放共用一套入口', '支持 G1 / H2', 'C++ 重定向平均 1.77 ms*'],
+        proofs: ['RGB-D 右臂遥操', 'Noitom 全身重定向', 'PICO 24 关节录制与回放'],
         href: '/work/puppet/',
         media: { src: '/media/vision-teleop.mp4', alt: '视觉遥操作驱动 G1 右臂' },
       },
@@ -268,9 +268,9 @@ export const copy: Record<Locale, Copy> = {
         name: 'PUPPET',
         role: 'Teleoperation runtime',
         summary:
-          'Brings cameras, mocap, and recorded motion into one teleoperation flow, then selects a retargeting method for each robot and task. Inputs and solvers can change without rebuilding the full system.',
+          'Depth-camera wrist and elbow measurements drive G1 arm IK. Mocap segment poses drive online whole-body retargeting for H2. Both paths share the input interface and select body parts and solvers per task.',
         tags: ['Runtime', 'Retargeting', 'C++'],
-        proofs: ['One entry for vision, mocap & replay', 'G1 / H2 support', '1.77 ms mean C++ retargeting*'],
+        proofs: ['RGB-D arm teleoperation', 'Noitom whole-body retargeting', '24-joint PICO capture and replay'],
         href: '/work/puppet/',
         media: { src: '/media/vision-teleop.mp4', alt: 'Vision teleoperation driving a G1 right arm' },
       },

@@ -1,0 +1,66 @@
+---
+import type { Locale } from '../content/site';
+const { locale } = Astro.props as { locale: Locale };
+const zh = locale === 'zh';
+---
+<section id="capture" class="site-shell capture">
+  <h2>{zh ? '从采集到回放' : 'From capture to replay'}</h2>
+  <div class="examples">
+    <article>
+      <h3>{zh ? 'PICO · 检查人体输入' : 'PICO · Inspect the human input'}</h3>
+      <p>{zh ? '头显把 24 个关节的位置、朝向和采集时间传给电脑。这里截取了真实录制中的十秒，以原速回放。暂停后切到侧面，可以看清正面视角重叠的手肘和手腕。' : 'The headset sends 24 joint positions and orientations with capture timestamps. This ten-second excerpt replays a recorded take at real speed. Pause and switch to the side to separate an elbow and wrist that overlap from the front.'}</p>
+      <div class="views" aria-label={zh ? '骨架视角' : 'Skeleton view'} role="group">
+        <button data-view="front" aria-pressed="true">{zh ? '正面' : 'Front'}</button>
+        <button data-view="side" aria-pressed="false">{zh ? '侧面' : 'Side'}</button>
+      </div>
+      <video id="pico-playback" controls playsinline preload="metadata" poster="/media/puppet-pico-front.webp" src="/media/puppet-pico-front.mp4" aria-label={zh ? 'PICO 人体骨架回放' : 'PICO skeleton replay'}></video>
+      <small>{zh ? '青绿色为左侧，橙色为右侧。拖动时间轴可检查同一时刻的姿态。' : 'Teal shows the left side and orange the right. Scrub to inspect a pose at a particular time.'}</small>
+    </article>
+    <article>
+      <h3>{zh ? 'Noitom · 检查全身输出' : 'Noitom · Inspect the whole-body output'}</h3>
+      <p>{zh ? '惯捕服提供人体骨段姿态，在线重定向求解器按 H2 的关节结构生成全身参考。播放这段独立录屏，可以同时看手臂动作、躯干转动和迈步。' : 'The mocap suit supplies body-segment poses. Online retargeting fits them to the H2 joint structure. This separate recording shows how the arms, torso and legs move together.'}</p>
+      <video controls playsinline preload="metadata" poster="/media/puppet-h2-noitom.webp" src="/media/noitom-h2-mesh.mp4" aria-label={zh ? 'Noitom 到 H2 的全身参考回放' : 'Noitom to H2 full-body reference replay'}></video>
+      <small>{zh ? 'H2 模型上的参考动作回放。' : 'Reference motion on the H2 model.'}</small>
+    </article>
+  </div>
+</section>
+<script>
+  const video = document.querySelector<HTMLVideoElement>('#pico-playback');
+  if (video) {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.views button');
+    let version = 0;
+    let position = 0;
+    let resume = false;
+    buttons.forEach(button => button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      if (video.readyState >= 1) {
+        position = video.currentTime;
+        resume = !video.paused;
+      }
+
+      const selection = ++version;
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      video.pause();
+      video.addEventListener('loadedmetadata', () => {
+        if (selection !== version) return;
+        video.currentTime = position;
+        if (resume) video.play().catch(() => {});
+      }, { once: true });
+      video.poster = `/media/puppet-pico-${button.dataset.view}.webp`;
+      video.src = `/media/puppet-pico-${button.dataset.view}.mp4`;
+    }));
+  }
+</script>
+<style>
+  .capture { padding-block: clamp(3rem,6vw,6rem); scroll-margin-top: 4rem; }
+  h2 { font-size: clamp(1.9rem,4vw,3.3rem); letter-spacing: -.035em; }
+  .examples { margin-top: 1.6rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem; }
+  article { border-top: 1px solid var(--line); padding-top: 1.1rem; }
+  article p { margin: .75rem 0; line-height: 1.75; }
+  video { display: block; width: 100%; background: #152730; border-radius: .45rem; }
+  .views { display: flex; gap: .5rem; margin: .65rem 0; }
+  button { border: 1px solid var(--line-strong); border-radius: .35rem; padding: .3rem .85rem; background: transparent; color: var(--ink); cursor: pointer; }
+  button[aria-pressed=true] { color: var(--paper); background: var(--ink); }
+  small { display: block; margin-top: .65rem; }
+  @media(max-width: 760px) { .examples { grid-template-columns: 1fr; } }
+</style>

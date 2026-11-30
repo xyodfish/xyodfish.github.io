@@ -28,7 +28,7 @@ const caseHref = (href: string) => (locale === 'zh' ? href : `/en${href}`);
           <article class="case reveal">
             <a class="case-media" href={caseHref(project.href)} aria-label={`${t.work.detailCta}: ${project.name}`}>
               {project.media ? (
-                <video muted loop playsinline preload="none" data-lazy-video aria-label={project.media.alt}>
+                <video muted loop playsinline preload="none" poster={project.name === "PUPPET" ? "/media/puppet-g1-vision.webp" : undefined} data-lazy-video aria-label={project.media.alt}>
                   <source src={project.media.src} type="video/mp4" />
                 </video>
               ) : (

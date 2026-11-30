@@ -1,4 +1,5 @@
 ---
+import PuppetCapture from './PuppetCapture.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
@@ -62,13 +63,14 @@ const labels = locale === 'zh'
             <p class="eyebrow">CASE {study.number} / {study.category}</p>
             <h1>{study.title}</h1>
             <p class="summary">{study.summary}</p>
+            {study.slug === "puppet" && <p><a href="#capture">{locale === "zh" ? "查看 PICO 骨架与 H2 回放" : "Explore the PICO and H2 replays"} ↓</a></p>}
             {study.repository && <a href={study.repository}>{locale === 'zh' ? '在 GitHub 查看源码与回放命令' : 'Source code and replay instructions on GitHub'} ↗</a>}
           </div>
-          <figure class="hero-media">
+          <figure class="hero-media" class:list={{ puppet: study.slug === "puppet" }}>
             {
               study.heroMedia ? (
                 <>
-                  <video controls={Boolean(study.repository)} muted loop playsinline preload="none" data-lazy-video aria-label={study.heroMedia.alt}>
+                  <video controls={Boolean(study.repository)} muted loop playsinline preload="none" data-lazy-video={study.slug === "puppet" ? undefined : true} poster={study.slug === "puppet" ? "/media/puppet-g1-vision.webp" : undefined} aria-label={study.heroMedia.alt}>
                     <source src={study.heroMedia.src} type="video/mp4" />
                   </video>
                   <figcaption>{study.heroMedia.caption}</figcaption>
@@ -100,6 +102,7 @@ const labels = locale === 'zh'
       </div>
     </section>
 
+    {study.slug === "puppet" && <PuppetCapture locale={locale} />}
     <section class="section narrative">
       <div class="site-shell two-column">
         <div>
@@ -287,6 +290,8 @@ const labels = locale === 'zh'
   .hero-media video {
     object-fit: cover;
   }
+
+  .hero-media.puppet video { aspect-ratio: 16 / 9; object-fit: contain; }
 
   .hero-media figcaption {
     margin-top: 0.65rem;

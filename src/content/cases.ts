@@ -32,15 +32,16 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
   zh: {
     puppet: {
       slug: 'puppet',
+      repository: 'https://github.com/xyodfish/PUPPET',
       number: '01',
       category: '遥操作运行时',
-      title: '让不同输入设备，共用一套遥操作流程。',
+      title: 'PUPPET：把人的动作变成机器人指令',
       metaDescription: 'PUPPET 将视觉、动捕和动作回放接入同一套遥操作流程，并支持替换机器人与动作重定向方法。',
-      summary: '相机、动捕和录制动作各有不同的数据格式。PUPPET 把这些差异收在入口处，让后面的动作转换、仿真和控制可以自由组合。',
+      summary: '操作者在深度相机前抬手。PUPPET 读取腕部和肘部的空间位置，用逆运动学求出 G1 右臂的关节目标。画面中可以直接对照人的手臂与机器人模型的响应。',
       heroMedia: {
         src: '/media/vision-teleop.mp4',
         alt: 'RealSense 与 MediaPipe 驱动 G1 右臂',
-        caption: 'RealSense / MediaPipe → WBC arm IK → G1',
+        caption: '左侧是 G1 模型，右侧是 RealSense 画面与人体关键点。先看腕部移动，再看机器人肘部怎样配合。',
       },
       facts: [
         { value: 'G1 / H2', label: '机器人平台' },
@@ -49,7 +50,7 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
         { value: '2.33 ms', label: '95% 帧内耗时', note: '同一测试条件' },
       ],
       overview: [
-        '遥操作系统常被设备格式、人体骨架、机器人关节顺序和通信方式绑在一起。PUPPET 在它们之间加了一层稳定的动作表达：输入端只描述人体做了什么，后续模块再决定如何把动作变成具体机器人的目标。',
+        '设备适配器把观测写成 PrimitiveFrame。运行时选择本次任务要使用的身体部位和重定向方法，后端再把结果映射为 ControlIntent。这样，右臂任务能只使用腕肘目标，全身任务则使用人体骨段姿态。',
         '因此 RealSense、Noitom 和文件回放可以使用同一条处理链；GMR、SOMA、UMR 或直接逆运动学也能按任务替换。仿真、可视化和控制服务不需要分别理解每一种设备。',
       ],
       responsibility: [
@@ -96,7 +97,6 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
         '设备支持、求解器支持和机器人支持是可组合能力，不表示所有组合都已完成同等程度验证。',
       ],
       gallery: [
-        { src: '/media/noitom-h2-mesh.mp4', alt: 'Noitom BVH 到 H2 mesh', caption: 'Noitom BVH → H2 online retargeting' },
         { src: '/media/online-qp-compare.mp4', alt: 'UMR 与 GMR Online QP 对比', caption: 'SMPL-X / UMR / GMR Online QP' },
         { src: '/media/soma-banner.mp4', alt: 'SOMA 重定向', caption: 'SOMA in-process retargeting' },
       ],
@@ -318,15 +318,16 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
   en: {
     puppet: {
       slug: 'puppet',
+      repository: 'https://github.com/xyodfish/PUPPET',
       number: '01',
       category: 'Teleoperation runtime',
-      title: 'One teleoperation flow for different input devices.',
+      title: 'PUPPET: turning human motion into robot commands',
       metaDescription: 'PUPPET brings vision, mocap, and recorded motion into one teleoperation flow with replaceable robots and retargeting methods.',
-      summary: 'Cameras, mocap systems, and recorded motion all speak different formats. PUPPET absorbs those differences at the input so retargeting, simulation, and control can be combined freely.',
+      summary: 'An operator raises a hand in front of a depth camera. PUPPET takes the 3D wrist and elbow measurements and solves for G1 right-arm joint targets. The recording shows the operator and the robot model side by side.',
       heroMedia: {
         src: '/media/vision-teleop.mp4',
         alt: 'RealSense and MediaPipe driving a G1 right arm',
-        caption: 'RealSense / MediaPipe → WBC arm IK → G1',
+        caption: 'G1 model on the left, RealSense video and tracked landmarks on the right. Follow the wrist, then watch the robot elbow adapt.',
       },
       facts: [
         { value: 'G1 / H2', label: 'Robot platforms' },
@@ -335,7 +336,7 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
         { value: '2.33 ms', label: '95th-percentile frame', note: 'Same test condition' },
       ],
       overview: [
-        'Teleoperation systems are often tied together by device formats, human skeletons, robot joint order, and transport. PUPPET inserts one stable motion representation: inputs describe what the operator did, while later stages decide how a specific robot should execute it.',
+        'Device adapters produce a PrimitiveFrame. The runtime selects the body parts and retargeting method for the task, and the backend maps the result to a ControlIntent. An arm task can use wrist and elbow targets while a whole-body task consumes segment poses.',
         'RealSense, Noitom, and replay can therefore share one path. GMR, SOMA, UMR, or direct inverse kinematics can be selected per task, without teaching simulation and control about every device.',
       ],
       responsibility: [
@@ -361,7 +362,6 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
         'Supported devices, solvers, and robots are composable capabilities, not proof that every combination has equal validation depth.',
       ],
       gallery: [
-        { src: '/media/noitom-h2-mesh.mp4', alt: 'Noitom BVH to H2 mesh', caption: 'Noitom BVH → H2 online retargeting' },
         { src: '/media/online-qp-compare.mp4', alt: 'UMR and GMR Online QP comparison', caption: 'SMPL-X / UMR / GMR Online QP' },
         { src: '/media/soma-banner.mp4', alt: 'SOMA retargeting', caption: 'SOMA in-process retargeting' },
       ],
