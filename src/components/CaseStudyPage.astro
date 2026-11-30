@@ -220,12 +220,7 @@ const labels = locale === 'zh'
   .case-hero {
     padding: 7.8rem 0 0;
     color: var(--paper);
-    background:
-      radial-gradient(circle at 76% 26%, rgba(212, 242, 92, 0.09), transparent 25rem),
-      linear-gradient(rgba(245, 244, 237, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(245, 244, 237, 0.035) 1px, transparent 1px),
-      var(--dark);
-    background-size: auto, 68px 68px, 68px 68px, auto;
+    background: var(--dark);
   }
 
   .back {
@@ -285,8 +280,8 @@ const labels = locale === 'zh'
   .hero-architecture {
     width: 100%;
     aspect-ratio: 16 / 10;
-    border: 1px solid rgba(245, 244, 237, 0.17);
-    background: #070907;
+    border: 1px solid rgba(250, 248, 245, 0.17);
+    background: #10151a;
   }
 
   .hero-media video {
@@ -307,15 +302,15 @@ const labels = locale === 'zh'
     gap: 0.55rem;
     padding: 1.5rem;
     background:
-      linear-gradient(rgba(212, 242, 92, 0.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(212, 242, 92, 0.055) 1px, transparent 1px),
-      #070907;
+      linear-gradient(rgba(237, 177, 149, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(237, 177, 149, 0.055) 1px, transparent 1px),
+      #10151a;
     background-size: 28px 28px;
   }
 
   .hero-architecture span {
     padding: 0.55rem;
-    border: 1px solid rgba(245, 244, 237, 0.28);
+    border: 1px solid rgba(250, 248, 245, 0.28);
     font-family: var(--font-mono);
     font-size: 0.55rem;
     text-align: center;
@@ -329,13 +324,13 @@ const labels = locale === 'zh'
   .facts {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid rgba(245, 244, 237, 0.16);
+    border-top: 1px solid rgba(250, 248, 245, 0.16);
   }
 
   .facts > div {
     min-width: 0;
     padding: 1.4rem 1rem 1.7rem 0;
-    border-right: 1px solid rgba(245, 244, 237, 0.16);
+    border-right: 1px solid rgba(250, 248, 245, 0.16);
   }
 
   .facts > div:not(:first-child) {
@@ -541,7 +536,7 @@ const labels = locale === 'zh'
   }
 
   .section-head.inverse {
-    border-bottom-color: rgba(245, 244, 237, 0.18);
+    border-bottom-color: rgba(250, 248, 245, 0.18);
   }
 
   .inverse :global(.section-kicker) {
@@ -553,8 +548,8 @@ const labels = locale === 'zh'
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1px;
     margin-top: 2rem;
-    background: rgba(245, 244, 237, 0.18);
-    border: 1px solid rgba(245, 244, 237, 0.18);
+    background: rgba(250, 248, 245, 0.18);
+    border: 1px solid rgba(250, 248, 245, 0.18);
   }
 
   .evidence-grid article {
@@ -587,7 +582,7 @@ const labels = locale === 'zh'
     gap: 2rem;
     margin-top: clamp(3rem, 6vw, 5rem);
     padding-top: 1.5rem;
-    border-top: 1px solid rgba(245, 244, 237, 0.18);
+    border-top: 1px solid rgba(250, 248, 245, 0.18);
   }
 
   .limitations > p {
@@ -607,7 +602,7 @@ const labels = locale === 'zh'
 
   .limitations li {
     padding: 0.75rem 0;
-    border-top: 1px solid rgba(245, 244, 237, 0.1);
+    border-top: 1px solid rgba(250, 248, 245, 0.1);
     color: var(--paper-muted);
   }
 
@@ -654,7 +649,7 @@ const labels = locale === 'zh'
     gap: 2rem;
     padding: clamp(3rem, 7vw, 6rem) max(2rem, calc((100vw - 1180px) / 2));
     color: var(--dark);
-    background: var(--signal);
+    background: var(--paper-alt);
     text-decoration: none;
   }
 
@@ -717,7 +712,7 @@ const labels = locale === 'zh'
     }
 
     .facts > div:nth-child(-n + 2) {
-      border-bottom: 1px solid rgba(245, 244, 237, 0.16);
+      border-bottom: 1px solid rgba(250, 248, 245, 0.16);
     }
 
     .two-column,

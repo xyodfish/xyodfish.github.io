@@ -101,7 +101,7 @@ export const copy: Record<Locale, Copy> = {
       support: '从视觉与动捕输入、动作重定向和全身跟踪，到 C++ 运行时、仿真验证与部署。',
       ctaGithub: 'GitHub',
       ctaWork: '查看案例',
-      mediaCaption: 'RealSense / MediaPipe → G1 arm IK',
+      mediaCaption: 'G1 全身跟踪 · TCN 90k · 36 秒',
       signals: [
         { value: 'G1 / H2', label: '机器人平台' },
         { value: '视觉 / 动捕', label: '人体动作输入' },
@@ -238,7 +238,7 @@ export const copy: Record<Locale, Copy> = {
       support: 'From vision and mocap input through retargeting and whole-body tracking to C++ runtime, simulation validation, and deployment.',
       ctaGithub: 'GitHub',
       ctaWork: 'View cases',
-      mediaCaption: 'RealSense / MediaPipe → G1 arm IK',
+      mediaCaption: 'G1 tracking · TCN 90k · 36 s',
       signals: [
         { value: 'G1 / H2', label: 'Robot platforms' },
         { value: 'Vision / mocap', label: 'Human motion input' },

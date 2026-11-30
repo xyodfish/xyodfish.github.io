@@ -35,8 +35,8 @@ const homeHref = locale === 'zh' ? '/' : '/en/';
     inset: 0 0 auto;
     z-index: 40;
     color: var(--paper);
-    border-bottom: 1px solid rgba(245, 244, 237, 0.13);
-    background: rgba(17, 19, 15, 0.68);
+    border-bottom: 1px solid rgba(250, 248, 245, 0.13);
+    background: rgba(25, 32, 39, 0.68);
     backdrop-filter: blur(18px);
     transition:
       background 280ms var(--ease),
@@ -44,9 +44,10 @@ const homeHref = locale === 'zh' ? '/' : '/en/';
       color 280ms var(--ease);
   }
 
+  :global(body:has(.hero)) .header,
   .header.is-solid {
     color: var(--ink);
-    background: rgba(245, 244, 237, 0.88);
+    background: rgba(250, 248, 245, 0.88);
     border-bottom-color: var(--line-strong);
   }
 
@@ -74,7 +75,7 @@ const homeHref = locale === 'zh' ? '/' : '/en/';
     height: 0.58rem;
     border-radius: 50%;
     background: var(--signal);
-    box-shadow: 0 0 0 4px rgba(212, 242, 92, 0.12);
+    box-shadow: 0 0 0 4px rgba(237, 177, 149, 0.12);
   }
 
   nav {

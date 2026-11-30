@@ -13,7 +13,7 @@ const t = copy[locale];
   <div class="hero-grid site-shell">
     <div class="copy">
       <p class="role"><span aria-hidden="true"></span>{t.hero.role}</p>
-      <h1>{t.hero.lead}</h1>
+      <h1>{locale === 'zh' ? <>把人体动作<br />变成机器人<br />可执行的运动。</> : t.hero.lead}</h1>
       <p class="support">{t.hero.support}</p>
       <div class="actions">
         <a class="btn btn-signal" href="#work">{t.hero.ctaWork}<span aria-hidden="true">↓</span></a>
@@ -25,25 +25,21 @@ const t = copy[locale];
 
     <figure class="visual">
       <div class="visual-frame">
-        <video autoplay muted loop playsinline preload="metadata" aria-label={t.hero.mediaCaption}>
-          <source src="/media/vision-teleop.mp4" type="video/mp4" />
+        <video controls muted loop playsinline preload="none" poster="/media/stills/g1-tracking.webp" aria-label={t.hero.mediaCaption}>
+          <source src="/media/g1-gmt-showcase.mp4" type="video/mp4" />
         </video>
-        <div class="scanline" aria-hidden="true"></div>
-        <p class="frame-label"><span>LIVE</span> VISION / ARM TELEOP</p>
-        <p class="frame-counter">01—04</p>
       </div>
       <figcaption>
         <span>{t.hero.mediaCaption}</span>
-        <span>2026 / SELECTED WORK</span>
+        <a href={locale === 'zh' ? '/work/g1-motion-tracking/' : '/en/work/g1-motion-tracking/'}>{locale === 'zh' ? '查看案例' : 'View case study'} ↗</a>
       </figcaption>
     </figure>
   </div>
 
   <div class="pipeline site-shell" aria-label={locale === 'zh' ? '系统信号' : 'System signals'}>
     {
-      t.hero.signals.map((signal, index) => (
+      t.hero.signals.map((signal) => (
         <div class="pipeline-step">
-          <span>{String(index + 1).padStart(2, '0')}</span>
           <strong>{signal.value}</strong>
           <p>{signal.label}</p>
         </div>
@@ -56,22 +52,16 @@ const t = copy[locale];
   .hero {
     position: relative;
     overflow: hidden;
-    min-height: min(940px, 100svh);
-    padding: clamp(7.5rem, 14vh, 10rem) 0 0;
-    color: var(--paper);
-    background:
-      radial-gradient(circle at 78% 30%, rgba(212, 242, 92, 0.08), transparent 24rem),
-      linear-gradient(rgba(245, 244, 237, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(245, 244, 237, 0.035) 1px, transparent 1px),
-      var(--dark);
-    background-size: auto, 68px 68px, 68px 68px, auto;
+    padding: clamp(8rem, 13vw, 11rem) 0 0;
+    color: var(--ink);
+    background: var(--paper);
   }
 
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.92fr) minmax(420px, 1.08fr);
+    grid-template-columns: minmax(0, 0.85fr) minmax(420px, 1.15fr);
     align-items: center;
-    gap: clamp(3rem, 7vw, 7rem);
+    gap: clamp(2rem, 5vw, 5rem);
   }
 
   .copy {
@@ -83,7 +73,7 @@ const t = copy[locale];
     align-items: center;
     gap: 0.65rem;
     margin: 0;
-    color: var(--signal);
+    color: var(--accent);
     font-family: var(--font-mono);
     font-size: 0.68rem;
     letter-spacing: 0.15em;
@@ -97,20 +87,22 @@ const t = copy[locale];
   }
 
   h1 {
-    max-width: 12ch;
+    max-width: 15ch;
     margin: 1.3rem 0 0;
     font-family: var(--font-display);
     font-size: clamp(3rem, 5.7vw, 5.8rem);
-    font-weight: 720;
+    font-weight: 650;
     letter-spacing: -0.065em;
-    line-height: 0.98;
+    line-height: 1.06;
     text-wrap: balance;
   }
+
+  h1:lang(zh-CN) { max-width: none; }
 
   .support {
     max-width: 31rem;
     margin: 1.6rem 0 0;
-    color: var(--paper-muted);
+    color: var(--ink-soft);
     font-size: clamp(1rem, 1.4vw, 1.15rem);
   }
 
@@ -126,25 +118,25 @@ const t = copy[locale];
     justify-content: space-between;
     gap: 2rem;
     min-width: 10.5rem;
-    color: var(--dark);
-    background: var(--signal);
+    color: var(--paper);
+    background: var(--dark);
   }
 
   .btn-signal:hover {
-    background: #e2ff71;
+    background: var(--accent);
   }
 
   .text-link {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    color: var(--paper);
+    color: var(--ink);
     font-size: 0.9rem;
     text-decoration: none;
   }
 
   .text-link span {
-    color: var(--signal);
+    color: var(--accent);
   }
 
   .visual {
@@ -156,69 +148,21 @@ const t = copy[locale];
   .visual-frame {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 4 / 5;
-    border: 1px solid rgba(245, 244, 237, 0.18);
-    background: #080a08;
+    aspect-ratio: 8 / 5;
+    border-radius: 8px;
+    background: var(--dark);
+    box-shadow: 0 12px 30px rgba(25, 32, 39, 0.12);
   }
 
-  .visual-frame::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.34);
-    pointer-events: none;
-  }
-
-  video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .scanline {
-    position: absolute;
-    inset: 0;
-    opacity: 0.13;
-    pointer-events: none;
-    background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.14) 4px);
-  }
-
-  .frame-label,
-  .frame-counter {
-    position: absolute;
-    z-index: 1;
-    top: 1rem;
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-  }
-
-  .frame-label {
-    left: 1rem;
-    padding: 0.42rem 0.55rem;
-    color: var(--paper);
-    background: rgba(17, 19, 15, 0.72);
-    backdrop-filter: blur(8px);
-  }
-
-  .frame-label span {
-    color: var(--signal);
-  }
-
-  .frame-counter {
-    right: 1rem;
-    padding: 0.42rem 0.55rem;
-    color: var(--dark);
-    background: var(--signal);
-  }
+  video { width: 100%; height: 100%; object-fit: contain; }
+  figcaption a { color: var(--accent); white-space: nowrap; }
 
   figcaption {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
     margin-top: 0.75rem;
-    color: var(--paper-muted);
+    color: var(--ink-soft);
     font-family: var(--font-mono);
     font-size: 0.6rem;
     letter-spacing: 0.08em;
@@ -227,14 +171,15 @@ const t = copy[locale];
   .pipeline {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: clamp(3rem, 7vh, 5rem);
-    border-top: 1px solid rgba(245, 244, 237, 0.16);
+    margin-top: clamp(2.5rem, 6vw, 5rem);
+    border-bottom: 1px solid var(--line);
+    border-top: 1px solid var(--line);
   }
 
   .pipeline-step {
     position: relative;
     padding: 1.25rem 1rem 1.5rem 0;
-    border-right: 1px solid rgba(245, 244, 237, 0.16);
+    border-right: 1px solid var(--line);
   }
 
   .pipeline-step:not(:first-child) {
@@ -245,11 +190,6 @@ const t = copy[locale];
     border-right: 0;
   }
 
-  .pipeline-step span {
-    color: var(--signal);
-    font-family: var(--font-mono);
-    font-size: 0.58rem;
-  }
 
   .pipeline-step strong {
     display: block;
@@ -261,7 +201,7 @@ const t = copy[locale];
 
   .pipeline-step p {
     margin: 0.1rem 0 0;
-    color: var(--paper-muted);
+    color: var(--ink-soft);
     font-size: 0.72rem;
   }
 
@@ -299,7 +239,7 @@ const t = copy[locale];
     }
 
     .visual-frame {
-      aspect-ratio: 16 / 11;
+      aspect-ratio: 8 / 5;
     }
   }
 
@@ -310,7 +250,7 @@ const t = copy[locale];
 
     h1 {
       font-size: clamp(2.65rem, 12vw, 4rem);
-      line-height: 1.02;
+      line-height: 1.12;
     }
 
     .support {
@@ -318,12 +258,10 @@ const t = copy[locale];
     }
 
     .visual-frame {
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 8 / 5;
     }
 
-    figcaption span:last-child {
-      display: none;
-    }
+    figcaption { letter-spacing: 0; }
 
     .pipeline {
       grid-template-columns: 1fr 1fr;
@@ -334,7 +272,7 @@ const t = copy[locale];
     }
 
     .pipeline-step:nth-child(-n + 2) {
-      border-bottom: 1px solid rgba(245, 244, 237, 0.16);
+      border-bottom: 1px solid var(--line);
     }
   }
 </style>

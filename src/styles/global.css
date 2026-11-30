@@ -1,21 +1,21 @@
 :root {
-  --paper: #f5f4ed;
-  --paper-alt: #ebe9df;
-  --dark: #11130f;
-  --ink: #171914;
-  --ink-soft: #4f5349;
-  --muted: #777b70;
-  --line: rgba(23, 25, 20, 0.11);
-  --line-strong: rgba(23, 25, 20, 0.22);
-  --accent: #48620e;
-  --accent-bright: #d4f25c;
-  --signal: #d4f25c;
-  --paper-muted: rgba(245, 244, 237, 0.64);
+  --paper: #faf8f5;
+  --paper-alt: #ede9e5;
+  --dark: #192027;
+  --ink: #20262c;
+  --ink-soft: #505962;
+  --muted: #616972;
+  --line: rgba(32, 38, 44, 0.11);
+  --line-strong: rgba(32, 38, 44, 0.22);
+  --accent: #914326;
+  --accent-bright: #edb195;
+  --signal: #edb195;
+  --paper-muted: rgba(250, 248, 245, 0.64);
   --hero-ink: var(--paper);
   --hero-muted: var(--paper-muted);
   --surface: rgba(255, 255, 255, 0.64);
   --surface-solid: var(--paper);
-  --shadow: 0 24px 60px rgba(17, 19, 15, 0.12);
+  --shadow: 0 24px 60px rgba(25, 32, 39, 0.12);
   --radius: 2px;
   --radius-sm: 2px;
   --font-display: "Bricolage Grotesque", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -112,8 +112,8 @@ video {
   font-family: var(--font-display);
   font-size: clamp(2.6rem, 5vw, 5rem);
   font-weight: 720;
-  letter-spacing: -0.06em;
-  line-height: 0.94;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
 }
 
 .section-intro {
@@ -152,7 +152,7 @@ video {
 }
 
 .btn-primary:hover {
-  background: #292d25;
+  background: #323b44;
 }
 
 .btn-ghost,
@@ -203,4 +203,9 @@ video {
     scroll-behavior: auto !important;
     transition: none !important;
   }
+}
+
+:lang(zh-CN) :is(h1, h2, h3) {
+  line-height: 1.18;
+  letter-spacing: -0.025em;
 }
