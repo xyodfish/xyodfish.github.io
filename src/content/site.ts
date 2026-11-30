@@ -149,7 +149,7 @@ export const copy: Record<Locale, Copy> = {
       {
         name: 'Causal Motion Retargeting',
         role: '因果动作重定向',
-        summary: '用最近 9 帧人体动作和当前机器人姿态，预测未来 300 毫秒的全身参考。G1 与 H2 共用这份预测，再按各自的肢段长度和关节限位求解姿态。',
+        summary: '人体动作逐帧到达。模型只用最近 9 帧观测和上一拍的机器人状态，预测接下来 300 毫秒的全身运动。每次取第一步，再随新观测更新。展示时，把生成的参考姿态分别映射到 G1 和 H2。',
         tags: ['G1 / H2', 'Kinematics'],
         proofs: ['多骨架观测对齐', '50 Hz 滚动预测', '跨机型几何映射'],
         href: '/work/causal-motion-retargeting/',
@@ -297,7 +297,7 @@ export const copy: Record<Locale, Copy> = {
       {
         name: 'Causal Motion Retargeting',
         role: 'Causal motion retargeting',
-        summary: 'Predict 300 ms of whole-body reference motion from nine frames of human observations and the current robot pose. G1 and H2 share the forecast and fit it to their own limb lengths and joint limits.',
+        summary: 'As human motion arrives, the model uses the latest nine observations and the previous robot state to forecast 300 ms of whole-body motion. It takes the first step and replans at the next observation. For this demonstration, the generated reference is mapped separately onto G1 and H2.',
         tags: ['G1 / H2', 'Kinematics'],
         proofs: ['Multi-skeleton inputs', '50 Hz receding horizon', 'Cross-robot geometry'],
         href: '/work/causal-motion-retargeting/',
