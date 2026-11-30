@@ -183,9 +183,9 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
       summary: '这不是挑一个演示动作训到能跑，而是把 2,730 条动作放进同一个训练任务，再用独立动作集检查姿态、移动、接触和稳定性是否真的同时成立。',
       repository: 'https://github.com/xyodfish/g1-gmt-impl',
       heroMedia: {
-        src: '/media/g1-gmt-showcase.mp4?v=25bad5fc98d8',
+        src: '/media/g1-gmt-showcase.mp4?v=2e6af26ac31a',
         alt: 'G1 策略跟随多种全身动作参考',
-        caption: 'G1 TCN 81,999 (Vdes = 0) · 舞步、转向、搬举、开合跳与踢腿、拉伸、低姿行走与跳起。紫色为参考，原色为策略。',
+        caption: 'G1 TCN v2.1 90k · 舞步、转向、搬举、开合跳与踢腿、拉伸、低姿行走与跳起。紫色为参考，原色为策略。',
       },
       facts: [
         { value: '2,730', label: '统一训练动作' },
@@ -427,9 +427,9 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
       summary: 'Rather than train one polished demo, this project puts 2,730 motions into a single task and uses a separate motion suite to test whether pose, movement, contact, and stability hold together.',
       repository: 'https://github.com/xyodfish/g1-gmt-impl',
       heroMedia: {
-        src: '/media/g1-gmt-showcase.mp4?v=25bad5fc98d8',
+        src: '/media/g1-gmt-showcase.mp4?v=2e6af26ac31a',
         alt: 'G1 policy following varied whole-body motion references',
-        caption: 'G1 TCN 81,999 (Vdes = 0) · dance, turning, lifting, jumping jacks with a kick, stretching, and crouch walking into a jump. Purple shows the reference motion.',
+        caption: 'G1 TCN v2.1 90k · dance, turning, lifting, jumping jacks with a kick, stretching, and crouch walking into a jump. Purple shows the reference motion.',
       },
       facts: [
         { value: '2,730', label: 'Motions in one training set' },
