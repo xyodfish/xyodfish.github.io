@@ -149,11 +149,11 @@ export const copy: Record<Locale, Copy> = {
       {
         name: 'Causal Motion Retargeting',
         role: '因果动作重定向',
-        summary: '并排观看 SOMA、Noitom、SMPL-X 的输入骨架和 H2 输出，逐拍对照弧线行走、抬右臂和后退步。',
-        tags: ['H2', 'Kinematics'],
-        proofs: ['三段完整运动学回放', '50 Hz 参考轨迹', '逐帧检查肢段方向'],
+        summary: '用最近 9 帧人体动作和当前机器人姿态，预测未来 300 毫秒的全身参考。G1 与 H2 共用这份预测，再按各自的肢段长度和关节限位求解姿态。',
+        tags: ['G1 / H2', 'Kinematics'],
+        proofs: ['多骨架观测对齐', '50 Hz 滚动预测', '跨机型几何映射'],
         href: '/work/causal-motion-retargeting/',
-        media: { src: '/media/h2-causal-skeletons.mp4', alt: 'H2 因果动作重定向回放' },
+        media: { src: '/media/causal-g1-h2.mp4', alt: '人体、G1 与 H2 同步重定向回放' },
       },
       {
         name: 'Trajectory Repair',
@@ -297,11 +297,11 @@ export const copy: Record<Locale, Copy> = {
       {
         name: 'Causal Motion Retargeting',
         role: 'Causal motion retargeting',
-        summary: 'See SOMA, Noitom and SMPL-X skeletons beside the H2 output for a curved walk, arm raise and backward walk.',
-        tags: ['H2', 'Kinematics'],
-        proofs: ['Three kinematic replays', '50 Hz reference motion', 'Per-frame direction measurements'],
+        summary: 'Predict 300 ms of whole-body reference motion from nine frames of human observations and the current robot pose. G1 and H2 share the forecast and fit it to their own limb lengths and joint limits.',
+        tags: ['G1 / H2', 'Kinematics'],
+        proofs: ['Multi-skeleton inputs', '50 Hz receding horizon', 'Cross-robot geometry'],
         href: '/work/causal-motion-retargeting/',
-        media: { src: '/media/h2-causal-skeletons.mp4', alt: 'H2 causal retargeting replay' },
+        media: { src: '/media/causal-g1-h2.mp4', alt: 'Synchronized human, G1 and H2 retargeting' },
       },
       {
         name: 'Trajectory Repair',
