@@ -62,12 +62,13 @@ const labels = locale === 'zh'
             <p class="eyebrow">CASE {study.number} / {study.category}</p>
             <h1>{study.title}</h1>
             <p class="summary">{study.summary}</p>
+            {study.repository && <a href={study.repository}>{locale === 'zh' ? '在 GitHub 查看源码与回放命令' : 'Source code and replay instructions on GitHub'} ↗</a>}
           </div>
           <figure class="hero-media">
             {
               study.heroMedia ? (
                 <>
-                  <video muted loop playsinline preload="none" data-lazy-video aria-label={study.heroMedia.alt}>
+                  <video controls={Boolean(study.repository)} muted loop playsinline preload="none" data-lazy-video aria-label={study.heroMedia.alt}>
                     <source src={study.heroMedia.src} type="video/mp4" />
                   </video>
                   <figcaption>{study.heroMedia.caption}</figcaption>

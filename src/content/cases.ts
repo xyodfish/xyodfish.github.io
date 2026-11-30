@@ -17,6 +17,7 @@ export type CaseStudy = {
   metaDescription: string;
   summary: string;
   heroMedia?: CaseMedia;
+  repository?: string;
   facts: { value: string; label: string; note?: string }[];
   overview: string[];
   responsibility: string[];
@@ -107,10 +108,11 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
       title: '让 H2 学会跟随多种人体动作。',
       metaDescription: 'H2 全身动作跟踪：从动作数据、训练任务和奖励设计，到 31 关节策略训练、系统评测与 C++ 部署验证。',
       summary: '这个项目的主体不是把现成模型接进控制器，而是从动作数据开始，设计并训练一套能在 50 Hz 下跟随全身参考的 H2 策略，再用独立运行时验证训练结果。',
+      repository: 'https://github.com/xyodfish/h2-gmt-impl',
       heroMedia: {
-        src: '/media/gmt-h2-multistyle.mp4',
+        src: '/media/h2-gmt-showcase.mp4',
         alt: 'H2 多风格全身跟踪',
-        caption: 'H2 policy rollout / purple reference',
+        caption: 'H2 GMT 276.5k · 投掷、开合跳、俯身搬箱、倒走、蹲起、纵跳。紫色为参考，原色为策略。',
       },
       facts: [
         { value: '2,810', label: '训练动作' },
@@ -179,10 +181,11 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
       title: '让一个策略覆盖行走、转身与全身动作。',
       metaDescription: 'G1 全身动作跟踪：从 2,730 条动作的数据审计、因果时序策略与奖励设计，到固定训练外测试和安全优先的权重选择。',
       summary: '这不是挑一个演示动作训到能跑，而是把 2,730 条动作放进同一个训练任务，再用独立动作集检查姿态、移动、接触和稳定性是否真的同时成立。',
+      repository: 'https://github.com/xyodfish/g1-gmt-impl',
       heroMedia: {
-        src: '/media/gmt-g1-mix.mp4',
+        src: '/media/g1-gmt-showcase.mp4',
         alt: 'G1 策略跟随多种全身动作参考',
-        caption: 'G1 policy rollout / purple reference',
+        caption: 'G1 RGMT 93k · 舞步、转向、搬举、开合跳与踢腿、拉伸、低姿行走与跳起。紫色为参考，原色为策略。',
       },
       facts: [
         { value: '2,730', label: '统一训练动作' },
@@ -370,10 +373,11 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
       title: 'Teaching H2 to follow diverse human motion.',
       metaDescription: 'H2 whole-body tracking from motion data, task and reward design through 31-joint policy training, evaluation, and C++ deployment validation.',
       summary: 'The core work was not wiring an existing model into a controller. It began with motion data and produced a 50 Hz H2 tracker through task design, training, and systematic evaluation, followed by independent runtime validation.',
+      repository: 'https://github.com/xyodfish/h2-gmt-impl',
       heroMedia: {
-        src: '/media/gmt-h2-multistyle.mp4',
+        src: '/media/h2-gmt-showcase.mp4',
         alt: 'H2 multi-style whole-body tracking',
-        caption: 'H2 policy rollout / purple reference',
+        caption: 'H2 GMT 276.5k · throwing, jumping jacks, a box pickup motion, backward walking, crouching, and a vertical jump. Purple shows the reference motion.',
       },
       facts: [
         { value: '2,810', label: 'Training motions' },
@@ -421,10 +425,11 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
       title: 'One policy for walking, turning, and whole-body motion.',
       metaDescription: 'G1 whole-body tracking from auditing 2,730 motions and designing a causal temporal policy to held-out evaluation and safety-first checkpoint selection.',
       summary: 'Rather than train one polished demo, this project puts 2,730 motions into a single task and uses a separate motion suite to test whether pose, movement, contact, and stability hold together.',
+      repository: 'https://github.com/xyodfish/g1-gmt-impl',
       heroMedia: {
-        src: '/media/gmt-g1-mix.mp4',
+        src: '/media/g1-gmt-showcase.mp4',
         alt: 'G1 policy following varied whole-body motion references',
-        caption: 'G1 policy rollout / purple reference',
+        caption: 'G1 RGMT 93k · dance, turning, lifting, jumping jacks with a kick, stretching, and crouch walking into a jump. Purple shows the reference motion.',
       },
       facts: [
         { value: '2,730', label: 'Motions in one training set' },

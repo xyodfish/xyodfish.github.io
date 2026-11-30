@@ -133,7 +133,7 @@ export const copy: Record<Locale, Copy> = {
         tags: ['Reinforcement Learning', 'Motion Tracking', 'H2'],
         proofs: ['2,810 条训练动作', '31 关节 / 50 Hz 控制', '固定动作与扰动测试共同选权重'],
         href: '/work/h2-motion-tracking/',
-        media: { src: '/media/gmt-h2-multistyle.mp4', alt: 'H2 多风格全身跟踪' },
+        media: { src: '/media/h2-gmt-showcase.mp4', alt: 'H2 多风格全身跟踪' },
       },
       {
         name: 'G1 Motion Tracking',
@@ -143,7 +143,7 @@ export const copy: Record<Locale, Copy> = {
         tags: ['Reinforcement Learning', 'Temporal Policy', 'G1'],
         proofs: ['2,730 条动作统一训练', '29 关节 / 50 Hz 控制', '20 条固定训练外动作评测'],
         href: '/work/g1-motion-tracking/',
-        media: { src: '/media/gmt-g1-mix.mp4', alt: 'G1 多动作全身跟踪' },
+        media: { src: '/media/g1-gmt-showcase.mp4', alt: 'G1 多动作全身跟踪' },
       },
       {
         name: 'Trajectory Repair',
@@ -192,8 +192,8 @@ export const copy: Record<Locale, Copy> = {
     clips: [
       { src: '/media/vision-teleop.mp4', caption: '视觉遥操作', context: 'RealSense → G1 arm IK' },
       { src: '/media/online-qp-compare.mp4', caption: '在线重定向对比', context: 'UMR / GMR Online QP' },
-      { src: '/media/gmt-h2-multistyle.mp4', caption: 'H2 多风格跟踪', context: '50 Hz policy rollout' },
-      { src: '/media/gmt-g1-mix.mp4', caption: 'G1 全身跟踪', context: '2,730-motion policy' },
+      { src: '/media/h2-gmt-showcase.mp4', caption: 'H2 多风格跟踪', context: '50 Hz policy rollout' },
+      { src: '/media/g1-gmt-showcase.mp4', caption: 'G1 全身跟踪', context: '2,730-motion policy' },
       { src: '/media/hpn-traj.mp4', caption: '局部轨迹修复', context: 'HQP projection' },
       { src: '/media/pivot-viewer.mp4', caption: '运动学调试', context: 'PIVOT workbench' },
       { src: '/media/chassis-plan.mp4', caption: '四舵轮规划', context: 'Hybrid A* + optimization' },
@@ -270,7 +270,7 @@ export const copy: Record<Locale, Copy> = {
         tags: ['Reinforcement Learning', 'Motion Tracking', 'H2'],
         proofs: ['2,810 training motions', '31 joints at 50 Hz', 'Fixed and perturbed checkpoint tests'],
         href: '/work/h2-motion-tracking/',
-        media: { src: '/media/gmt-h2-multistyle.mp4', alt: 'H2 multi-style whole-body tracking' },
+        media: { src: '/media/h2-gmt-showcase.mp4', alt: 'H2 multi-style whole-body tracking' },
       },
       {
         name: 'G1 Motion Tracking',
@@ -280,7 +280,7 @@ export const copy: Record<Locale, Copy> = {
         tags: ['Reinforcement Learning', 'Temporal Policy', 'G1'],
         proofs: ['2,730 motions in one policy', '29 joints at 50 Hz', '20 fixed held-out motions'],
         href: '/work/g1-motion-tracking/',
-        media: { src: '/media/gmt-g1-mix.mp4', alt: 'G1 multi-motion whole-body tracking' },
+        media: { src: '/media/g1-gmt-showcase.mp4', alt: 'G1 multi-motion whole-body tracking' },
       },
       {
         name: 'Trajectory Repair',
@@ -329,8 +329,8 @@ export const copy: Record<Locale, Copy> = {
     clips: [
       { src: '/media/vision-teleop.mp4', caption: 'Vision teleoperation', context: 'RealSense → G1 arm IK' },
       { src: '/media/online-qp-compare.mp4', caption: 'Online retarget comparison', context: 'UMR / GMR Online QP' },
-      { src: '/media/gmt-h2-multistyle.mp4', caption: 'H2 multi-style tracking', context: '50 Hz policy rollout' },
-      { src: '/media/gmt-g1-mix.mp4', caption: 'G1 whole-body tracking', context: '2,730-motion policy' },
+      { src: '/media/h2-gmt-showcase.mp4', caption: 'H2 multi-style tracking', context: '50 Hz policy rollout' },
+      { src: '/media/g1-gmt-showcase.mp4', caption: 'G1 whole-body tracking', context: '2,730-motion policy' },
       { src: '/media/hpn-traj.mp4', caption: 'Local trajectory repair', context: 'HQP projection' },
       { src: '/media/pivot-viewer.mp4', caption: 'Kinematics debugging', context: 'PIVOT workbench' },
       { src: '/media/chassis-plan.mp4', caption: 'Four-steer planning', context: 'Hybrid A* + optimization' },
