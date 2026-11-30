@@ -16,7 +16,7 @@ const home = zh ? '/' : '/en/';
   <main id="content" class="site-shell">
     <a href={home + (slug === 'motionbridge' ? '#systems-title' : slug === 'causal-motion-retargeting' ? '#work' : '#cartesian-control')}>← {zh ? '返回项目' : 'Back to projects'}</a>
     <h1>{item.title}</h1><p class="lead">{item.lead}</p>
-    <figure>
+    <figure id="video">
       <video controls playsinline preload="metadata" poster={`/media/${item.poster}`} aria-label={item.title}>
         <source src={`/media/${item.media}.mp4`} type="video/mp4" />
       </video>
@@ -34,7 +34,7 @@ const home = zh ? '/' : '/en/';
   main { padding-block: 7rem 5rem; max-width: 68rem; }
   h1 { margin: 2rem 0 .6rem; font: 650 clamp(2.6rem,7vw,5.7rem)/1.05 var(--font-display); letter-spacing: -.055em; }
   .lead { font-size: clamp(1.05rem,2vw,1.5rem); line-height: 1.6; }
-  figure { margin: 2rem 0 3rem; }
+  figure { scroll-margin-top: 5rem; margin: 2rem 0 3rem; }
   video, img { display: block; width: 100%; height: auto; border-radius: .5rem; }
   img { margin-top: 1rem; max-width: 390px; }
   figcaption { margin-top: .7rem; color: var(--muted); line-height: 1.6; }

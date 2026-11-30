@@ -8,16 +8,16 @@ export function fieldCase(slug: FieldSlug, locale: Locale) {
   if (slug === 'causal-motion-retargeting') {
     return {
       title: 'Causal Motion Retargeting',
-      lead: t('同一个人体动作预测模型，换到不同臂长、腿长的 H2 上，还能保留多少动作形状？', 'How much of a predicted motion survives a change in arm and leg proportions?'),
-      media: 'h2-causal-transfer', poster: 'h2-causal-transfer.webp',
-      caption: t('H2 运动学回放，按原速依次播放弧线行走、向上伸手和舞步。每段跟随骨盆移动镜头，地面方格提供位移参照。', 'H2 kinematic replay at real speed. A curved walk, an upward reach and a dance play in sequence. The camera follows the pelvis while the floor grid shows displacement.'),
+      lead: t('弧线行走、抬右臂、后退步。看三种人体骨架怎样驱动同一个 H2 参考生成流程。', 'A curved walk, a raised arm and a backward walk. Three human skeletons pass through the same H2 reference pipeline.'),
+      media: 'h2-causal-skeletons', poster: 'h2-causal-skeletons.webp',
+      caption: t('左侧为输入文件的骨架，亮色点是模型实际读到的关节。右侧为这次观测所预测的下一拍 H2 参考，两侧相隔一个 20 ms 控制周期，原速播放。', 'Left: the input skeleton, with observed model landmarks highlighted. Right: the H2 reference predicted for the next 20 ms tick. Playback is at real speed.'),
       sections: [
-        [t('从人体历史到机器人参考', 'From human motion history to robot reference'), t('原项目用最近半秒的人体动作和机器人状态预测未来 300 毫秒的参考姿态。本次复用了 V05 已导出的三条开发集预测，跳过原有暖机帧。迁移过程沿用冻结的预测结果，无需用 H2 动作重新训练。', 'The predictor uses half a second of human motion and the robot state to forecast a 300 ms reference. This transfer reuses three archived V05 development-set predictions after warm-up, with no H2 retraining.')],
-        [t('按 H2 的身体比例重建动作', 'Rebuilding motion for H2’s proportions'), t('每一帧提取上臂、前臂、大腿和小腿的方向，以及躯干和双脚朝向。求解器从上一帧的 H2 姿态出发，在关节限位内拟合这些目标。根部位移按腿长缩放，脚底相对地面的高度也随之对齐。', 'Each frame supplies upper-arm, forearm, thigh and shin directions, plus torso and foot orientations. The solver starts from the previous H2 pose and fits those targets within joint limits. Root travel scales with leg length, and sole clearance is matched at the same scale.')],
-        [t('迁移保留了什么？', 'What did the transfer preserve?'), t('下表比较源模型预测与 H2 回放的肢段方向。每项对左右侧、两段骨骼和所有帧取平均。1,131 帧均在 H2 关节限位内。这次只评估了参考姿态的几何迁移；足底滑移、动力学平衡和控制器跟踪仍待单独测量。', 'The table measures segment angles between the source prediction and H2, averaged over both sides, both segments and every frame. All 1,131 frames stayed within H2 joint limits. Foot slip, dynamic balance and closed-loop tracking remain open measurements.')],
+        [t('三种输入如何共用一个模型？', 'How three skeletons share a predictor'), t('SOMA 和 Noitom 按各自 BVH 文件的关节层级重建；SMPL-X 按体型和姿态恢复 22 个身体关节。适配器把各自的观测映射到 17 个语义位置。这个 Noitom 片段提供其中 15 个，缺少的趾端保留缺失标记。', 'SOMA and Noitom use the joint hierarchies in their BVH files. SMPL-X supplies 22 body joints reconstructed from pose and shape. The adapter maps each source to 17 landmark slots. This Noitom take supplies 15 and masks the missing toes.')],
+        [t('从当前观测到下一拍动作', 'From observation to the next pose'), t('V05 使用最近 9 拍人体观测与机器人状态。片头略去 25 拍初始化，其中机器人起始状态来自记录的参考。之后每拍只使用当时已到达的观测，取第一步预测并回馈为下一拍状态。几何求解器再按 H2 的肢段比例和关节限位重建参考。', 'V05 reads nine ticks of human observations plus robot state. The film omits 25 initialization ticks, with the initial robot state taken from the recorded reference. The model then takes its first predicted step and feeds that state back on the next tick. A geometry solver fits each pose to H2’s limb proportions and joint limits.')],
+        [t('怎么看回放和误差', 'Reading the replay and the errors'), t('左右镜头分别跟随人体和机器人，方便比较落脚与抬臂的时序。下表衡量 H2 与源模型预测之间的肢段方向差。它衡量换机身保留了多少动作形状。H2 的动力学平衡和实际控制器跟踪仍需闭环验证。', 'The two cameras follow their subjects independently so footfall and arm timing stay visible. The table measures limb-direction differences between H2 and the source prediction. H2 balance and controller tracking still require closed-loop evaluation.')],
       ],
-      table: [[t('动作','Motion'),t('双臂方向误差','Arm direction error'),t('双腿方向误差','Leg direction error')],[t('弧线行走','Arc walk'),'0.08°','0.59°'],[t('向上伸手','Upward reach'),'0.09°','0.32°'],[t('舞步','Dance'),'0.14°','0.33°']],
-      sources: [],
+      table: [[t('输入与动作','Source and motion'),t('双臂方向误差','Arm direction error'),t('双腿方向误差','Leg direction error')],[t('SOMA · 弧线行走','SOMA · Arc walk'),'0.08°','0.59°'],[t('Noitom · 抬右臂','Noitom · Right arm raise'),'0.11°','0.77°'],[t('SMPL-X · 后退步','SMPL-X · Backward walk'),'0.05°','0.20°']],
+      sources: [[t('直接播放 MP4','Play MP4 directly'),'/media/h2-causal-skeletons.mp4']],
     };
   }
 

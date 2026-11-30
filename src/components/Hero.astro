@@ -16,7 +16,10 @@ const t = copy[locale];
       <h1>{locale === 'zh' ? <>把人体动作<br />变成机器人<br />可执行的运动。</> : t.hero.lead}</h1>
       <p class="support">{t.hero.support}</p>
       <div class="actions">
-        <a class="btn btn-signal" href="#work">{t.hero.ctaWork}<span aria-hidden="true">↓</span></a>
+        <a class="btn btn-signal" href={`${locale === 'zh' ? '' : '/en'}/work/causal-motion-retargeting/#video`}>
+          {locale === 'zh' ? '看视频 · 人体骨架 → H2' : 'Watch human skeleton → H2'}<span aria-hidden="true">▶</span>
+        </a>
+        <a class="text-link" href="#work">{t.hero.ctaWork} ↓</a>
         <a class="text-link" href={siteMeta.github} target="_blank" rel="noopener noreferrer">
           {t.hero.ctaGithub}<span aria-hidden="true">↗</span>
         </a>

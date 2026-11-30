@@ -149,11 +149,11 @@ export const copy: Record<Locale, Copy> = {
       {
         name: 'Causal Motion Retargeting',
         role: '因果动作重定向',
-        summary: '沿用原有预测模型，让 H2 用自己的臂长和腿长复现弧线行走、伸手和舞步。',
+        summary: '并排观看 SOMA、Noitom、SMPL-X 的输入骨架和 H2 输出，逐拍对照弧线行走、抬右臂和后退步。',
         tags: ['H2', 'Kinematics'],
         proofs: ['三段完整运动学回放', '50 Hz 参考轨迹', '逐帧检查肢段方向'],
         href: '/work/causal-motion-retargeting/',
-        media: { src: '/media/h2-causal-transfer.mp4', alt: 'H2 因果动作重定向回放' },
+        media: { src: '/media/h2-causal-skeletons.mp4', alt: 'H2 因果动作重定向回放' },
       },
       {
         name: 'Trajectory Repair',
@@ -297,11 +297,11 @@ export const copy: Record<Locale, Copy> = {
       {
         name: 'Causal Motion Retargeting',
         role: 'Causal motion retargeting',
-        summary: 'Reuse a frozen predictor and fit its movement to H2’s proportions across a curved walk, a reach and a dance.',
+        summary: 'See SOMA, Noitom and SMPL-X skeletons beside the H2 output for a curved walk, arm raise and backward walk.',
         tags: ['H2', 'Kinematics'],
         proofs: ['Three kinematic replays', '50 Hz reference motion', 'Per-frame direction measurements'],
         href: '/work/causal-motion-retargeting/',
-        media: { src: '/media/h2-causal-transfer.mp4', alt: 'H2 causal retargeting replay' },
+        media: { src: '/media/h2-causal-skeletons.mp4', alt: 'H2 causal retargeting replay' },
       },
       {
         name: 'Trajectory Repair',
