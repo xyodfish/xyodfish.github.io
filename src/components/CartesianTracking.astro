@@ -1,0 +1,56 @@
+---
+import type { Locale } from '../content/site';
+
+const { locale } = Astro.props as { locale: Locale };
+const zh = locale === 'zh';
+const studies = [
+  {
+    repo: 'h2-anybody',
+    name: 'H2 AnyBody',
+    description: zh
+      ? '先用 GMT 和 SONIC 教师学习完整参考动作，再让学生只读五点目标，最后用可微世界模型训练关节动作修正。'
+      : 'GMT and SONIC teach the full-reference policy. A student learns from five targets, then a differentiable world model trains corrections to its joint actions.',
+    result: zh
+      ? '在固定起点的 3 秒回放中，修正让站立饮水的五点平均位置误差从 21.8 降到 7.1 厘米，直行从 23.8 变为 23.7 厘米。'
+      : 'In fixed-start, three-second replays, corrections reduced mean five-point error from 21.8 to 7.1 cm for a standing drinking gesture. Straight walking changed from 23.8 to 23.7 cm.',
+  },
+  {
+    repo: 'h2-metatron',
+    name: 'H2 Metatron',
+    description: zh
+      ? '目标位置相对初始骨盆定义。学生用关节、IMU 和支撑脚估计自身状态，SuperMimic 教师在学生走到的位置给出纠偏动作。'
+      : 'Targets are expressed relative to the initial pelvis. The student estimates its state from joints, IMU and the supporting foot. A SuperMimic teacher supplies corrections at the states the student reaches.',
+    result: zh
+      ? '视频选取 9k 学生的 10 段仿真动作。固定评估中，六条留出直行只有一条走满 3 秒；同组完整参考学生完成四条。'
+      : 'The video shows ten selected motions from the 9k student. On six held-out straight walks, the five-point student completed three seconds once. The full-reference student completed four.',
+  },
+];
+---
+
+<section id="cartesian-control" class="cartesian">
+  <h2 class="section-title">{zh ? '五点笛卡尔空间全身控制' : 'Whole-body control from five Cartesian targets'}</h2>
+  <p>{zh ? '给 H2 骨盆、双手、双脚的空间目标轨迹，控制器要自己决定关节姿态、重心和迈步时机。下面两组 MuJoCo 回放把实际机器人与参考动作并排，展示站立和移动时各自能跟到什么程度。' : 'Given target trajectories for the pelvis, hands and feet, H2 must choose its joint posture, balance and steps. These MuJoCo replays place the simulated robot beside its reference during standing and locomotion.'}</p>
+  <div class="studies">
+    {studies.map((study) => (
+      <article>
+        <h3>{study.name}</h3>
+        <video controls playsinline preload="none" poster={`/media/${study.repo}-showcase.jpg`} aria-label={study.name}>
+          <source src={`/media/${study.repo}-showcase.mp4`} type="video/mp4" />
+        </video>
+        <p>{study.description}</p>
+        <p>{study.result}</p>
+        <a href={`https://github.com/xyodfish/${study.repo}`}>{zh ? '源码与评估记录' : 'Code and evaluation results'} ↗</a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .cartesian { margin-block: 5rem; scroll-margin-top: 6rem; }
+  .cartesian > p { max-width: 76ch; }
+  .studies { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2rem; margin-top: 2rem; }
+  .studies h3 { margin-bottom: 1rem; }
+  .studies video { width: 100%; display: block; }
+  .cartesian p { line-height: 1.65; margin-block: 1rem; }
+  .studies a { text-decoration: underline; }
+</style>
