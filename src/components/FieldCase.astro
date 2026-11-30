@@ -14,7 +14,7 @@ const home = zh ? '/' : '/en/';
 <BaseLayout locale={locale} title={`${item.title} · xyodfish`} description={item.lead} alternateZhPath={path} alternateEnPath={`/en${path}`}>
   <Header locale={locale} languageHref={zh ? `/en${path}` : path} />
   <main id="content" class="site-shell">
-    <a href={home + (slug === 'motionbridge' ? '#systems-title' : '#cartesian-control')}>← {zh ? '返回项目' : 'Back to projects'}</a>
+    <a href={home + (slug === 'motionbridge' ? '#systems-title' : slug === 'causal-motion-retargeting' ? '#work' : '#cartesian-control')}>← {zh ? '返回项目' : 'Back to projects'}</a>
     <h1>{item.title}</h1><p class="lead">{item.lead}</p>
     <figure>
       <video controls playsinline preload="metadata" poster={`/media/${item.poster}`} aria-label={item.title}>

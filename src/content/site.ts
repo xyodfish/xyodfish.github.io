@@ -147,6 +147,15 @@ export const copy: Record<Locale, Copy> = {
         media: { src: '/media/g1-gmt-showcase.mp4?v=2e6af26ac31a', alt: 'G1 多动作全身跟踪' },
       },
       {
+        name: 'Causal Motion Retargeting',
+        role: '因果动作重定向',
+        summary: '沿用原有预测模型，让 H2 用自己的臂长和腿长复现弧线行走、伸手和舞步。',
+        tags: ['H2', 'Kinematics'],
+        proofs: ['三段完整运动学回放', '50 Hz 参考轨迹', '逐帧检查肢段方向'],
+        href: '/work/causal-motion-retargeting/',
+        media: { src: '/media/h2-causal-transfer.mp4', alt: 'H2 因果动作重定向回放' },
+      },
+      {
         name: 'Trajectory Repair',
         role: '局部碰撞修复',
         summary:
@@ -284,6 +293,15 @@ export const copy: Record<Locale, Copy> = {
         proofs: ['2,730 motions in one policy', '29 joints at 50 Hz', '20 fixed held-out motions'],
         href: '/work/g1-motion-tracking/',
         media: { src: '/media/g1-gmt-showcase.mp4?v=2e6af26ac31a', alt: 'G1 multi-motion whole-body tracking' },
+      },
+      {
+        name: 'Causal Motion Retargeting',
+        role: 'Causal motion retargeting',
+        summary: 'Reuse a frozen predictor and fit its movement to H2’s proportions across a curved walk, a reach and a dance.',
+        tags: ['H2', 'Kinematics'],
+        proofs: ['Three kinematic replays', '50 Hz reference motion', 'Per-frame direction measurements'],
+        href: '/work/causal-motion-retargeting/',
+        media: { src: '/media/h2-causal-transfer.mp4', alt: 'H2 causal retargeting replay' },
       },
       {
         name: 'Trajectory Repair',

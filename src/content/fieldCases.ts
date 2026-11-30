@@ -1,10 +1,26 @@
 import type { Locale } from './site';
 
-export const fieldSlugs = ['h2-anybody', 'h2-metatron', 'motionbridge'] as const;
+export const fieldSlugs = ['h2-anybody', 'h2-metatron', 'motionbridge', 'causal-motion-retargeting'] as const;
 export type FieldSlug = typeof fieldSlugs[number];
 
 export function fieldCase(slug: FieldSlug, locale: Locale) {
   const t = (zh: string, en: string) => locale === 'zh' ? zh : en;
+  if (slug === 'causal-motion-retargeting') {
+    return {
+      title: 'Causal Motion Retargeting',
+      lead: t('同一个人体动作预测模型，换到不同臂长、腿长的 H2 上，还能保留多少动作形状？', 'How much of a predicted motion survives a change in arm and leg proportions?'),
+      media: 'h2-causal-transfer', poster: 'h2-causal-transfer.webp',
+      caption: t('H2 运动学回放，按原速依次播放弧线行走、向上伸手和舞步。每段跟随骨盆移动镜头，地面方格提供位移参照。', 'H2 kinematic replay at real speed. A curved walk, an upward reach and a dance play in sequence. The camera follows the pelvis while the floor grid shows displacement.'),
+      sections: [
+        [t('从人体历史到机器人参考', 'From human motion history to robot reference'), t('原项目用最近半秒的人体动作和机器人状态预测未来 300 毫秒的参考姿态。本次复用了 V05 已导出的三条开发集预测，跳过原有暖机帧。迁移过程沿用冻结的预测结果，无需用 H2 动作重新训练。', 'The predictor uses half a second of human motion and the robot state to forecast a 300 ms reference. This transfer reuses three archived V05 development-set predictions after warm-up, with no H2 retraining.')],
+        [t('按 H2 的身体比例重建动作', 'Rebuilding motion for H2’s proportions'), t('每一帧提取上臂、前臂、大腿和小腿的方向，以及躯干和双脚朝向。求解器从上一帧的 H2 姿态出发，在关节限位内拟合这些目标。根部位移按腿长缩放，脚底相对地面的高度也随之对齐。', 'Each frame supplies upper-arm, forearm, thigh and shin directions, plus torso and foot orientations. The solver starts from the previous H2 pose and fits those targets within joint limits. Root travel scales with leg length, and sole clearance is matched at the same scale.')],
+        [t('迁移保留了什么？', 'What did the transfer preserve?'), t('下表比较源模型预测与 H2 回放的肢段方向。每项对左右侧、两段骨骼和所有帧取平均。1,131 帧均在 H2 关节限位内。这次只评估了参考姿态的几何迁移；足底滑移、动力学平衡和控制器跟踪仍待单独测量。', 'The table measures segment angles between the source prediction and H2, averaged over both sides, both segments and every frame. All 1,131 frames stayed within H2 joint limits. Foot slip, dynamic balance and closed-loop tracking remain open measurements.')],
+      ],
+      table: [[t('动作','Motion'),t('双臂方向误差','Arm direction error'),t('双腿方向误差','Leg direction error')],[t('弧线行走','Arc walk'),'0.08°','0.59°'],[t('向上伸手','Upward reach'),'0.09°','0.32°'],[t('舞步','Dance'),'0.14°','0.33°']],
+      sources: [],
+    };
+  }
+
   if (slug === 'h2-anybody') {
     return {
       title: 'H2 AnyBody',
