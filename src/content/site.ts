@@ -22,6 +22,7 @@ export type FeaturedProject = {
 };
 
 type ToolProject = {
+  href?: string;
   name: string;
   role: string;
   summary: string;
@@ -170,8 +171,10 @@ export const copy: Record<Locale, Copy> = {
         {
           name: 'MotionBridge',
           role: '重定向与机器人间迁移',
-          summary: '同一套 CLI / WebUI 覆盖多种人体输入与 G1 / H2，并能借鉴 UMR Online QP，把已有的 G1 关节轨迹迁移为 H2 轨迹后同屏复核。',
-          tags: ['WebUI', 'G1 → H2', 'Retargeting'],
+          summary: '在原生桌面里选机器人和求解器，边解算边看动作。拖动时间轴检查落脚后，可沿用同一设置批量转换。',
+          href: '/work/motionbridge/',
+          media: { src: '/media/motionbridge-desktop.mp4', alt: 'MotionBridge 原生工作台播放 G1 轨迹' },
+          tags: ['ImGui', 'MuJoCo', 'G1 / H2'],
         },
         {
           name: 'Policy Compare',
@@ -307,8 +310,10 @@ export const copy: Record<Locale, Copy> = {
         {
           name: 'MotionBridge',
           role: 'Retargeting & robot transfer',
-          summary: 'One CLI / WebUI across human inputs and G1 / H2, including a UMR Online QP-inspired path that transfers an existing G1 joint trajectory to H2 for side-by-side review.',
-          tags: ['WebUI', 'G1 → H2', 'Retargeting'],
+          summary: 'Select a robot and solver, watch streamed poses, and scrub the timeline to inspect foot contact. Reuse the settings for batch conversion.',
+          href: '/work/motionbridge/',
+          media: { src: '/media/motionbridge-desktop.mp4', alt: 'MotionBridge desktop playing a G1 trajectory' },
+          tags: ['ImGui', 'MuJoCo', 'G1 / H2'],
         },
         {
           name: 'Policy Compare',

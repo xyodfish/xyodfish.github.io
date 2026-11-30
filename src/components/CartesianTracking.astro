@@ -39,6 +39,7 @@ const studies = [
         </video>
         <p>{study.description}</p>
         <p>{study.result}</p>
+        <a class="read" href={`${zh ? "" : "/en"}/work/${study.repo}/`}>{zh ? "阅读案例" : "Read case study"} →</a>
         <a href={`https://github.com/xyodfish/${study.repo}`}>{zh ? '源码与评估记录' : 'Code and evaluation results'} ↗</a>
       </article>
     ))}
@@ -52,5 +53,6 @@ const studies = [
   .studies h3 { margin-bottom: 1rem; }
   .studies video { width: 100%; display: block; }
   .cartesian p { line-height: 1.65; margin-block: 1rem; }
+  .read { display: inline-block; font-weight: 650; margin-right: 1.5rem; }
   .studies a { text-decoration: underline; }
 </style>

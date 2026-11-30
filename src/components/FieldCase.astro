@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { fieldCase, type FieldSlug } from '../content/fieldCases';
+import type { Locale } from '../content/site';
+
+const { locale, slug } = Astro.props as { locale: Locale; slug: FieldSlug };
+const zh = locale === 'zh';
+const item = fieldCase(slug, locale);
+const path = `/work/${slug}/`;
+const home = zh ? '/' : '/en/';
+---
+<BaseLayout locale={locale} title={`${item.title} · xyodfish`} description={item.lead} alternateZhPath={path} alternateEnPath={`/en${path}`}>
+  <Header locale={locale} languageHref={zh ? `/en${path}` : path} />
+  <main id="content" class="site-shell">
+    <a href={home + (slug === 'motionbridge' ? '#systems-title' : '#cartesian-control')}>← {zh ? '返回项目' : 'Back to projects'}</a>
+    <h1>{item.title}</h1><p class="lead">{item.lead}</p>
+    <figure>
+      <video controls playsinline preload="metadata" poster={`/media/${item.poster}`} aria-label={item.title}>
+        <source src={`/media/${item.media}.mp4`} type="video/mp4" />
+      </video>
+      <figcaption>{item.caption}</figcaption>
+    </figure>
+    {item.sections.map(([heading, body], i) => <section><h2>{heading}</h2><div><p>{body}</p>
+      {slug === 'motionbridge' && i === 1 && <a href="/media/motionbridge-timeline.webp"><img loading="lazy" src="/media/motionbridge-timeline.webp" alt={zh ? 'G1 行走回放的时间轴和逐帧控件，可点开原图' : 'Open the full-size MotionBridge timeline and frame controls'} /></a>}
+    </div></section>)}
+    {item.table.length > 0 && <table><thead><tr>{item.table[0].map(col => <th scope="col">{col}</th>)}</tr></thead><tbody>{item.table.slice(1).map(row => <tr><th scope="row">{row[0]}</th>{row.slice(1).map(col => <td>{col}</td>)}</tr>)}</tbody></table>}
+    <div class="links">{item.sources.map(([label, url]) => <a href={url}>{label} ↗</a>)}</div>
+  </main>
+  <Footer locale={locale} languageHref={zh ? `/en${path}` : path} />
+</BaseLayout>
+<style>
+  main { padding-block: 7rem 5rem; max-width: 68rem; }
+  h1 { margin: 2rem 0 .6rem; font: 650 clamp(2.6rem,7vw,5.7rem)/1.05 var(--font-display); letter-spacing: -.055em; }
+  .lead { font-size: clamp(1.05rem,2vw,1.5rem); line-height: 1.6; }
+  figure { margin: 2rem 0 3rem; }
+  video, img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+  img { margin-top: 1rem; max-width: 390px; }
+  figcaption { margin-top: .7rem; color: var(--muted); line-height: 1.6; }
+  section { border-top: 1px solid var(--line); padding: 1.5rem 0; display: grid; grid-template-columns: 1fr 1.8fr; gap: 2rem; }
+  section p { margin: 0; line-height: 1.85; } h2 { font-size: clamp(1.2rem,2vw,1.55rem); }
+  table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: .75rem .4rem; border-bottom: 1px solid var(--line); }
+  .links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; } a { text-decoration: underline; text-underline-offset: .22em; }
+  @media(max-width: 680px) { section { grid-template-columns: 1fr; gap: .65rem; } }
+</style>

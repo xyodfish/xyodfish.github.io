@@ -20,7 +20,7 @@ const content = {
     bridge: {
       eyebrow: '动作重定向统一入口',
       title: 'MotionBridge',
-      summary: '把人体数据适配、机器人间轨迹迁移和结果复核收进一个可查询能力的 CLI / WebUI，不把外部算法仓库复制进来。',
+      summary: '在原生桌面工作台中重定向人体动作、迁移机器人轨迹并逐帧复核。',
       inputs: ['SMPL-X', 'LAFAN1 / SOMA BVH', '单目视频', 'MotionDecode G1'],
       hub: '输入识别 · 能力选择 · 任务队列',
       online: ['在线', 'GMR / UMR / SOMA'],
@@ -34,7 +34,7 @@ const content = {
         output: 'H2 关节轨迹',
         detail: '借鉴 UMR Online QP；保留水平根轨迹，并用真实 MuJoCo 模型同屏复核。',
       },
-      facts: ['4 类输入', '2 台机器人', '在线 / 离线', 'G1 → H2 轨迹迁移'],
+      facts: ['4 类输入', 'G1 与 H2', '在线 / 离线', 'G1 → H2 轨迹迁移'],
     },
     gmr: {
       eyebrow: '重定向优化',
@@ -79,7 +79,7 @@ const content = {
     bridge: {
       eyebrow: 'Unified retargeting entry',
       title: 'MotionBridge',
-      summary: 'One capability-aware CLI / WebUI for human-data adapters, robot-to-robot trajectory transfer, and result review—without copying external algorithm repositories into the tool.',
+      summary: 'Retarget human motion, transfer robot trajectories, and inspect individual frames in the native desktop workspace.',
       inputs: ['SMPL-X', 'LAFAN1 / SOMA BVH', 'Monocular video', 'MotionDecode G1'],
       hub: 'Input inspection · capability selection · job queue',
       online: ['Online', 'GMR / UMR / SOMA'],
@@ -93,7 +93,7 @@ const content = {
         output: 'H2 joint trajectory',
         detail: 'Inspired by UMR Online QP; preserves horizontal root travel and supports side-by-side review on the actual MuJoCo models.',
       },
-      facts: ['4 input families', '2 robots', 'Online / offline', 'G1 → H2 trajectory transfer'],
+      facts: ['4 input families', 'G1 and H2', 'Online / offline', 'G1 → H2 trajectory transfer'],
     },
     gmr: {
       eyebrow: 'Retargeting optimization',
@@ -150,6 +150,7 @@ const c = content[locale];
           <span>01</span>
         </header>
         <p class="card-summary">{c.bridge.summary}</p>
+        <a class="desktop-shot" href={locale === "zh" ? "/work/motionbridge/" : "/en/work/motionbridge/"}><img src="/media/motionbridge-desktop.webp" loading="lazy" alt={locale === "zh" ? "MotionBridge 工作台，查看实录" : "MotionBridge desktop, open the recording"} /></a>
         <figure class="bridge-map" aria-label={`${c.bridge.title} architecture`}>
           <div class="map-column">
             <small>{c.common.input}</small>
@@ -236,6 +237,7 @@ const c = content[locale];
 </section>
 
 <style>
+  .desktop-shot img { display: block; width: 100%; border-radius: .4rem; }
   .atlas {
     padding: clamp(5rem, 10vw, 9rem) 0;
     color: var(--paper);

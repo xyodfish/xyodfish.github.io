@@ -91,6 +91,7 @@ const caseHref = (href: string) => (locale === 'zh' ? href : `/en${href}`);
                 <p class="role">{project.role}</p>
                 <h4>{project.name}</h4>
                 <p>{project.summary}</p>
+                {project.href && <a class="case-link" href={caseHref(project.href)}>{t.work.detailCta} →</a>}
                 <div class="tag-row">
                   {project.tags.map((tag) => <span class="tag">{tag}</span>)}
                 </div>

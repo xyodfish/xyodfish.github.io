@@ -2,14 +2,17 @@
 import CaseStudyPage from '../../components/CaseStudyPage.astro';
 import { caseSlugs, caseStudies } from '../../content/cases';
 
+import FieldCase from '../../components/FieldCase.astro';
+import { fieldSlugs } from '../../content/fieldCases';
+
 export function getStaticPaths() {
-  return caseSlugs.map((slug) => ({
+  return [...caseSlugs.map((slug) => ({
     params: { slug },
     props: { study: caseStudies.zh[slug] },
-  }));
+  })), ...fieldSlugs.map(slug => ({params: { slug }, props: { field: slug }}))];
 }
 
-const { study } = Astro.props;
+const { study, field } = Astro.props;
 ---
 
-<CaseStudyPage locale="zh" study={study} />
+{field ? <FieldCase locale="zh" slug={field} /> : <CaseStudyPage locale="zh" study={study} />}
