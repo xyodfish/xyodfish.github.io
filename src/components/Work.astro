@@ -76,9 +76,9 @@ const posterFor = (src: string) => '/media/' + posters[src.split('/').pop()!.spl
 
     <article class="pose-feature" id="pose-study">
       <div>
-        <p class="role">PoseScript · Unitree G1</p>
+        <p class="role">Prompt → Motion · Unitree G1</p>
         <h3>{locale === 'zh' ? '从提示词到 G1 动作轨迹' : 'From pose prompts to G1 motion'}</h3>
-        <p>{locale === 'zh' ? '用文字指定护胸、侧伸和举手三个关键姿态，再由 MotionBricks 生成连接它们的 80 帧 G1 参考轨迹。' : 'Specify a guard, a side reach and an overhead reach in words. MotionBricks connects them in an 80-frame G1 reference trajectory.'}</p>
+        <p>{locale === 'zh' ? 'PoseScript 和 MotionBricks 把护胸、侧伸、举手连成一段轨迹。STMC / MDM 让双腿迈步的同时，右手按另一条提示词挥动。' : 'PoseScript and MotionBricks connect a guard, a side reach and an overhead reach. STMC / MDM combines separate instructions for stepping and waving.'}</p>
         <a href={caseHref('/work/posescript-g1/')}>{locale === 'zh' ? '播放生成的轨迹' : 'Watch the generated trajectories'} ↗</a>
       </div>
       <a class="pose-strip" href={caseHref('/work/posescript-g1/')} aria-label={locale === 'zh' ? '查看 G1 姿态案例' : 'View the G1 pose study'}>
