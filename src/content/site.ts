@@ -111,8 +111,8 @@ export const copy: Record<Locale, Copy> = {
       ],
     },
     work: {
-      title: '系统案例',
-      intro: '不按仓库罗列功能，而是说明每条系统链路解决了什么、我负责什么，以及证据和边界在哪里。',
+      title: '精选项目',
+      intro: '从人体动作到机器人参考，再到策略跟踪。每个案例都可以打开，查看实现和回放。',
       detailCta: '阅读案例',
     },
     featured: [
@@ -259,8 +259,8 @@ export const copy: Record<Locale, Copy> = {
       ],
     },
     work: {
-      title: 'System cases',
-      intro: 'Not a repository inventory: each case states the problem, my scope, the evidence, and the boundary of the result.',
+      title: 'Selected projects',
+      intro: 'Explore the implementations and replays behind human motion capture, robot references and policy tracking.',
       detailCta: 'Read the case',
     },
     featured: [

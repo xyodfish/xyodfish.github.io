@@ -9,26 +9,37 @@ type Props = {
 const { locale } = Astro.props;
 const t = copy[locale];
 const caseHref = (href: string) => (locale === 'zh' ? href : `/en${href}`);
+const lead = '/work/causal-motion-retargeting/';
+const projects = [...t.featured.filter(p => p.href === lead), ...t.featured.filter(p => p.href !== lead)];
+const posters: Record<string, string> = {
+  'vision-teleop': 'puppet-g1-vision', 'causal-g1-h2': 'causal-g1-h2',
+  'g1-gmt-showcase': 'stills/g1-tracking', 'h2-gmt-showcase': 'stills/h2-gmt-showcase',
+  'hpn-traj': 'stills/hpn-traj', 'motionbridge-desktop': 'motionbridge-desktop',
+  'pivot-viewer': 'stills/pivot-gui', 'gmt-h2-tracking': 'stills/gmt-h2-tracking',
+  'online-qp-compare': 'stills/online-qp-compare',
+};
+const posterFor = (src: string) => '/media/' + posters[src.split('/').pop()!.split('.mp4')[0]] + '.webp';
+
 ---
 
 <section class="section work" id="work">
   <div class="site-shell">
     <header class="work-head reveal">
       <div>
-        <p class="section-kicker">{t.nav.work} / 01</p>
+        
         <h2 class="section-title">{t.work.title}</h2>
       </div>
       <p>{t.work.intro}</p>
-      <span class="count">{String(t.featured.length).padStart(2, '0')}<br />SELECTED</span>
+
     </header>
 
     <div class="cases">
       {
-        t.featured.map((project, index) => (
-          <article class="case reveal">
+        projects.map((project) => (
+          <article class="case reveal" class:list={{ lead: project.href === lead }}>
             <a class="case-media" href={caseHref(project.href)} aria-label={`${t.work.detailCta}: ${project.name}`}>
               {project.media ? (
-                <video muted loop playsinline preload="none" poster={project.name === "PUPPET" ? "/media/puppet-g1-vision.webp" : undefined} data-lazy-video aria-label={project.media.alt}>
+                <video muted loop playsinline preload="none" poster={posterFor(project.media.src)} data-lazy-video aria-label={project.media.alt}>
                   <source src={project.media.src} type="video/mp4" />
                 </video>
               ) : (
@@ -42,15 +53,15 @@ const caseHref = (href: string) => (locale === 'zh' ? href : `/en${href}`);
                   <span>{locale === 'zh' ? '输出' : 'Output'}</span>
                 </div>
               )}
-              <span class="case-no">{String(index + 1).padStart(2, '0')}</span>
+
             </a>
             <div class="case-body">
               <p class="role">{project.role}</p>
               <h3><a href={caseHref(project.href)}>{project.name}</a></h3>
               <p class="summary">{project.summary}</p>
-              <ul class="proofs">
+              {project.href === lead && <ul class="proofs">
                 {project.proofs.map((proof) => <li>{proof}</li>)}
-              </ul>
+              </ul>}
               <div class="case-foot">
                 <div class="tag-row">
                   {project.tags.map((tag) => <span class="tag">{tag}</span>)}
@@ -75,17 +86,17 @@ const caseHref = (href: string) => (locale === 'zh' ? href : `/en${href}`);
       </header>
       <div class="systems-grid">
         {
-          t.systems.items.map((project, index) => (
+          t.systems.items.map((project) => (
             <article class="system-card">
               <div class="system-media">
                 {project.media ? (
-                  <video muted loop playsinline preload="none" data-lazy-video aria-label={project.media.alt}>
+                  <video muted loop playsinline preload="none" poster={posterFor(project.media.src)} data-lazy-video aria-label={project.media.alt}>
                     <source src={project.media.src} type="video/mp4" />
                   </video>
                 ) : (
                   <div class="tool-placeholder"><span>{project.name}</span><small>INPUT → MODEL → OUTPUT</small></div>
                 )}
-                <span>0{index + 1}</span>
+
               </div>
               <div class="system-body">
                 <p class="role">{project.role}</p>
@@ -109,101 +120,17 @@ const caseHref = (href: string) => (locale === 'zh' ? href : `/en${href}`);
     background: var(--paper);
   }
 
-  .work-head {
-    display: grid;
-    grid-template-columns: minmax(12rem, 0.7fr) minmax(20rem, 1fr) auto;
-    align-items: end;
-    gap: 2rem;
-    padding-bottom: clamp(2.5rem, 5vw, 4rem);
-    border-bottom: 1px solid var(--line-strong);
-  }
-
-  .work-head > p {
-    max-width: 34rem;
-    margin: 0;
-    color: var(--ink-soft);
-  }
-
-  .count {
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.12em;
-    line-height: 1.55;
-    text-align: right;
-  }
-
-  .cases {
-    display: grid;
-  }
-
-  .case {
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(19rem, 0.75fr);
-    align-items: center;
-    gap: clamp(2rem, 6vw, 6rem);
-    padding: clamp(3rem, 7vw, 6rem) 0;
-    border-bottom: 1px solid var(--line-strong);
-  }
-
-  .case:nth-child(even) {
-    grid-template-columns: minmax(19rem, 0.75fr) minmax(0, 1.45fr);
-  }
-
-  .case:nth-child(even) .case-media {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .case:nth-child(even) .case-body {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .case-media {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 16 / 10;
-    color: inherit;
-    background: var(--dark);
-    text-decoration: none;
-  }
-
-  .case-media::after,
-  .system-media::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border: 1px solid rgba(25, 32, 39, 0.08);
-    pointer-events: none;
-  }
-
-  video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 700ms var(--ease);
-  }
-
-  .case:hover video,
-  .system-card:hover video {
-    transform: scale(1.025);
-  }
-
-  .case-no {
-    position: absolute;
-    z-index: 1;
-    right: 0.85rem;
-    bottom: 0.85rem;
-    min-width: 2.25rem;
-    padding: 0.4rem;
-    color: var(--dark);
-    background: var(--signal);
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    text-align: center;
-  }
-
+  .work { padding-top:clamp(2rem,4vw,3rem); border-top:1px solid var(--line); }
+  .work-head { display:flex; justify-content:space-between; align-items:end; gap:2rem; padding-bottom:2rem; }
+  .work-head > p { max-width:33rem; color:var(--ink-soft); margin:0; }
+  .cases { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(2rem,4vw,4rem) clamp(1.5rem,3vw,3rem); }
+  .case { min-width:0; border-bottom:1px solid var(--line); padding-bottom:1.5rem; }
+  .case-media { display:block; width:100%; overflow:hidden; aspect-ratio:16/9; border-radius:9px; background:#151a20; }
+  .case video,.system-card video { width:100%; height:100%; object-fit:contain; }
+  .case-body { padding-top:1.2rem; }
+  .lead { grid-column:1/-1; background:#eee9e2; border:1px solid var(--line); border-radius:12px; overflow:hidden; padding:0; }
+  .lead .case-media { aspect-ratio:3/1; border-radius:0; }
+  .lead .case-body { padding:clamp(1.2rem,3vw,2.2rem); }
   .architecture {
     display: flex;
     align-items: center;
@@ -250,10 +177,10 @@ const caseHref = (href: string) => (locale === 'zh' ? href : `/en${href}`);
   .case h3 {
     margin: 0.9rem 0 0;
     font-family: var(--font-display);
-    font-size: clamp(2.2rem, 4vw, 4.3rem);
+    font-size: clamp(1.95rem, 3.3vw, 3.4rem);
     font-weight: 720;
     letter-spacing: -0.055em;
-    line-height: 0.94;
+    line-height: 1.03;
   }
 
   .case h3 a {
@@ -337,20 +264,20 @@ const caseHref = (href: string) => (locale === 'zh' ? href : `/en${href}`);
   .systems-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1px;
-    background: var(--line-strong);
-    border: 1px solid var(--line-strong);
+    gap: 1.25rem;
   }
 
   .system-card {
     min-width: 0;
     background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px; overflow: hidden;
   }
 
   .system-media {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     background: var(--dark);
   }
 
@@ -424,22 +351,9 @@ const caseHref = (href: string) => (locale === 'zh' ? href : `/en${href}`);
       gap: 1rem;
     }
 
-    .case,
-    .case:nth-child(even) {
-      grid-template-columns: 1fr;
-      gap: 1.6rem;
-    }
-
-    .case:nth-child(even) .case-media,
-    .case:nth-child(even) .case-body {
-      grid-column: auto;
-      grid-row: auto;
-    }
-
-    .case h3 {
-      font-size: clamp(2.35rem, 12vw, 3.8rem);
-    }
-
+    .cases { grid-template-columns:1fr; }
+    .work-head { display:grid; }
+    .case h3 { font-size:clamp(1.85rem,6vw,2.8rem); }
     .summary {
       margin-top: 1rem;
     }

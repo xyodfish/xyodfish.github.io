@@ -183,7 +183,7 @@ video {
 
 @media (max-width: 720px) {
   :root {
-    --shell: min(1180px, calc(100% - 1.5rem));
+    --shell: min(1180px, calc(100% - 2.25rem));
   }
 
   .section {
