@@ -170,7 +170,7 @@ const posterFor = (src: string) => '/media/' + posters[src.split('/').pop()!.spl
     margin: 0;
     color: var(--accent);
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: .875rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
@@ -204,7 +204,7 @@ const posterFor = (src: string) => '/media/' + posters[src.split('/').pop()!.spl
     border-top: 1px solid var(--line);
     color: var(--ink-soft);
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: .9rem;
     list-style: none;
   }
 
@@ -264,7 +264,7 @@ const posterFor = (src: string) => '/media/' + posters[src.split('/').pop()!.spl
 
   .systems-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
   }
 
@@ -278,7 +278,7 @@ const posterFor = (src: string) => '/media/' + posters[src.split('/').pop()!.spl
   .system-media {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     background: var(--dark);
   }
 
@@ -319,15 +319,15 @@ const posterFor = (src: string) => '/media/' + posters[src.split('/').pop()!.spl
   .system-body h4 {
     margin: 0.5rem 0 0;
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: clamp(1.4rem, 2vw, 1.9rem);
     letter-spacing: -0.025em;
   }
 
   .system-body > p:not(.role) {
-    min-height: 4.2em;
+    max-width: 46ch;
     margin: 0.65rem 0 1rem;
     color: var(--ink-soft);
-    font-size: 0.84rem;
+    font-size: 1rem;
     line-height: 1.5;
   }
 

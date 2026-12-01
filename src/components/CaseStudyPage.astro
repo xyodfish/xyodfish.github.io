@@ -125,7 +125,7 @@ const labels = locale === 'zh'
     <section class="flow-section">
       <div class="site-shell">
         <h2>{labels.flow}</h2>
-        <div class="flow-map" style={`--flow-count: ${study.flow.length}`}>
+        <div class="flow-map">
           {
             study.flow.map((step, index) => (
               <div class="flow-node">
@@ -245,7 +245,7 @@ const labels = locale === 'zh'
     margin: 0;
     color: var(--signal);
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: .875rem;
     letter-spacing: 0.13em;
     text-transform: uppercase;
   }
@@ -291,7 +291,7 @@ const labels = locale === 'zh'
     margin-top: 0.65rem;
     color: var(--paper-muted);
     font-family: var(--font-mono);
-    font-size: 0.62rem;
+    font-size: .875rem;
   }
 
   .hero-architecture {
@@ -311,7 +311,7 @@ const labels = locale === 'zh'
     padding: 0.55rem;
     border: 1px solid rgba(250, 248, 245, 0.28);
     font-family: var(--font-mono);
-    font-size: 0.55rem;
+    font-size: .875rem;
     text-align: center;
   }
 
@@ -355,14 +355,14 @@ const labels = locale === 'zh'
 
   .facts span {
     margin-top: 0.15rem;
-    font-size: 0.76rem;
+    font-size: .875rem;
   }
 
   .facts small {
     margin-top: 0.25rem;
     color: var(--paper-muted);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: .875rem;
   }
 
   .narrative {
@@ -387,7 +387,7 @@ const labels = locale === 'zh'
   .section-head h2 {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(2.4rem, 4.5vw, 4.5rem);
+    font: 500 clamp(2rem, 3.4vw, 3.3rem)/1.2 var(--font-editorial);
     font-weight: 720;
     letter-spacing: -0.055em;
     line-height: 0.95;
@@ -429,7 +429,7 @@ const labels = locale === 'zh'
     content: '0' counter(scope);
     color: var(--accent);
     font-family: var(--font-mono);
-    font-size: 0.65rem;
+    font-size: .875rem;
   }
 
   .flow-section {
@@ -438,51 +438,14 @@ const labels = locale === 'zh'
   }
 
   .flow-map {
-    display: grid;
-    grid-template-columns: repeat(var(--flow-count), minmax(0, 1fr));
-    gap: 1px;
-    margin-top: 2.5rem;
-    background: var(--line-strong);
-    border: 1px solid var(--line-strong);
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));
+    gap:1.5rem;
+    margin-top:2rem;
   }
-
-  .flow-node {
-    position: relative;
-    min-height: 8rem;
-    padding: 1rem;
-    background: var(--paper-alt);
-  }
-
-  .flow-node:not(:last-child)::after {
-    content: '→';
-    position: absolute;
-    z-index: 1;
-    top: 50%;
-    right: -0.55rem;
-    display: grid;
-    place-items: center;
-    width: 1.1rem;
-    height: 1.1rem;
-    color: var(--dark);
-    background: var(--signal);
-    font-size: 0.65rem;
-    transform: translateY(-50%);
-  }
-
-  .flow-node span {
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 0.58rem;
-  }
-
-  .flow-node strong {
-    display: block;
-    margin-top: 2rem;
-    font-family: var(--font-display);
-    font-size: 0.88rem;
-    line-height: 1.25;
-  }
-
+  .flow-node {border-top:2px solid #a99885;padding-top:.75rem}
+  .flow-node span {color:var(--accent);font: .875rem var(--font-mono)}
+  .flow-node strong {display:block;margin-top:.5rem;font-size:1.125rem;line-height:1.5}
   .decisions {
     background: var(--paper);
   }
@@ -513,7 +476,7 @@ const labels = locale === 'zh'
   .decision-grid span {
     color: var(--accent);
     font-family: var(--font-mono);
-    font-size: 0.62rem;
+    font-size: .875rem;
   }
 
   .decision-grid h3 {
@@ -588,7 +551,7 @@ const labels = locale === 'zh'
     margin: 0;
     color: var(--signal);
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: .875rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
@@ -654,7 +617,7 @@ const labels = locale === 'zh'
 
   .next-case span {
     font-family: var(--font-mono);
-    font-size: 0.65rem;
+    font-size: .875rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
