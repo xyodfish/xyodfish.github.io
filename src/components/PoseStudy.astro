@@ -8,8 +8,12 @@ const { locale } = Astro.props as { locale: Locale };
 const zh = locale === 'zh';
 const path = '/work/posescript-g1/';
 const alternate = zh ? '/en' + path : path;
-const title = zh ? '从一句话到 G1 姿态' : 'From a sentence to a G1 pose';
-const lead = zh ? 'PoseScript 根据英文描述生成一个人体姿势，再用重定向求解 G1 的关节角。下面保留了模型读到的原句，以及同一次生成得到的机器人姿态。' : 'PoseScript samples a human pose from an English description. Retargeting turns it into G1 joint angles. Each render is paired with the prompt used to generate it.';
+const title = zh ? '从提示词到 G1 动作轨迹' : 'From pose prompts to G1 motion';
+const lead = zh ? '用一句英文指定一个姿态，再给相邻姿态指定过渡时间。PoseScript 生成人体关键姿态，重定向把它们映射到 G1，MotionBricks 生成中间每一帧的机器人运动参考。' : 'Describe each pose in English and specify the time between poses. PoseScript generates the human key poses, retargeting maps them to G1, and MotionBricks generates the intervening robot reference frames.';
+const motions = [
+  ['guard-reach', zh ? '护胸、侧伸、举手' : 'Guard, side reach, overhead reach', '80', '2.67'],
+  ['twist-balance', zh ? '站立、蹲转、提膝、展臂' : 'Stand, crouch and twist, lift a knee, spread the arms', '128', '4.27'],
+];
 const poses = [
   ['crouch', zh ? '蹲低转身' : 'Crouch and twist', 'crouching low while twisting the torso to the right, with the right elbow pulled backward and the left arm protecting the chest'],
   ['balance', zh ? '单腿屈膝' : 'Bend one knee', 'balancing on the right leg with the left knee bent backward, the left arm reaching forward and the right arm reaching behind'],
@@ -21,6 +25,13 @@ const poses = [
     <a href={(zh ? '/' : '/en/')+'#pose-study'}>← {zh ? '返回项目' : 'Back to projects'}</a>
     <h1>{title}</h1>
     <p class="lead">{lead}</p>
+    <div class="pair motions" id="trajectories">
+      {motions.map(([file,label,frames,seconds]) => <figure>
+        <video controls playsinline preload="none" poster={'/media/posescript/'+file+'.webp'} aria-label={label} src={'/media/posescript/'+file+'.mp4'}></video>
+        <figcaption><strong>{label}</strong>{frames} {zh ? '帧' : 'frames'} · {seconds} s · 30 fps</figcaption>
+      </figure>)}
+    </div>
+    <p class="explain">{zh ? '两段原速回放分别使用三条和四条姿态提示词。画面播放保存的 G1 参考轨迹，展示姿态之间怎样过渡；单腿动作的动力学平衡仍需控制器验证。' : 'The clips use three and four pose prompts respectively. Both play the saved G1 reference trajectory at its original speed. They show transitions between poses. Maintaining single-leg balance requires separate controller validation.'}</p>
     <h2>{zh ? '同一句“双臂举过头顶”，为什么得到两个姿势？' : 'Same overhead reach, two different arm poses'}</h2>
     <blockquote lang="en">standing with both arms raised straight above the head</blockquote>
     <div class="pair">
@@ -34,7 +45,7 @@ const poses = [
     <div class="pair">
       {poses.map(([img,label,prompt]) => <figure><img loading="lazy" src={'/media/posescript/'+img+'.webp'} alt={label} width="720" height="720"/><figcaption><strong>{label}</strong><span lang="en">{prompt}</span></figcaption></figure>)}
     </div>
-    <p class="explain">{zh ? '每张图只渲染一帧关节姿态。单腿画面展示了肢体位置，能否保持平衡还需要动力学闭环验证。' : 'Each render shows one kinematic frame. The single-leg example shows limb placement. Sustained balance would require a closed-loop dynamics test.'}</p>
+    <p class="explain">{zh ? '这两张静帧各自对应图下的原始英文输入。' : 'Each still is paired with its original English input.'}</p>
   </main>
   <Footer locale={locale} languageHref={alternate} />
 </BaseLayout>
@@ -47,6 +58,9 @@ const poses = [
   blockquote {margin:1rem 0;padding:.5rem 1rem;border-left:3px solid var(--accent);font:italic 1.2rem/1.5 var(--font-editorial)}
   .pair {display:grid;grid-template-columns:1fr 1fr;gap:clamp(.75rem,3vw,2rem)}
   figure {margin:0}
+  .motions {margin-top:1.75rem;scroll-margin-top:6rem}
+  video {width:100%;aspect-ratio:1;display:block}
+  @media(max-width:550px){.pair.motions {grid-template-columns:1fr}}
   img {width:100%;height:auto}
   figcaption {margin-top:.7rem;color:var(--ink-soft)}
   strong {display:block;color:var(--ink);margin-bottom:.3rem}

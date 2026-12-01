@@ -77,9 +77,9 @@ const posterFor = (src: string) => '/media/' + posters[src.split('/').pop()!.spl
     <article class="pose-feature" id="pose-study">
       <div>
         <p class="role">PoseScript · Unitree G1</p>
-        <h3>{locale === 'zh' ? '从一句话到机器人姿态' : 'From a sentence to a robot pose'}</h3>
-        <p>{locale === 'zh' ? '让 G1 举手、转身或单腿站立。把同一句提示词交给两种手臂映射，看第二只手能否也举过肩膀。' : 'Ask G1 to reach, twist or stand on one leg. Compare two arm mappings on the same prompt and see which brings the second hand above the shoulder.'}</p>
-        <a href={caseHref('/work/posescript-g1/')}>{locale === 'zh' ? '对照提示词与姿态' : 'Compare the prompts and poses'} ↗</a>
+        <h3>{locale === 'zh' ? '从提示词到 G1 动作轨迹' : 'From pose prompts to G1 motion'}</h3>
+        <p>{locale === 'zh' ? '用文字指定护胸、侧伸和举手三个关键姿态，再由 MotionBricks 生成连接它们的 80 帧 G1 参考轨迹。' : 'Specify a guard, a side reach and an overhead reach in words. MotionBricks connects them in an 80-frame G1 reference trajectory.'}</p>
+        <a href={caseHref('/work/posescript-g1/')}>{locale === 'zh' ? '播放生成的轨迹' : 'Watch the generated trajectories'} ↗</a>
       </div>
       <a class="pose-strip" href={caseHref('/work/posescript-g1/')} aria-label={locale === 'zh' ? '查看 G1 姿态案例' : 'View the G1 pose study'}>
         {['reach','crouch','balance'].map(pose => <img loading="lazy" src={'/media/posescript/'+pose+'.webp'} alt="" width="720" height="720"/>)}
