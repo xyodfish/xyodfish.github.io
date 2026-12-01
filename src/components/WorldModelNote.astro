@@ -1,0 +1,28 @@
+---
+import PortfolioSection from './PortfolioSection.astro';
+import type {Locale} from '../content/site';
+const {locale} = Astro.props as {locale:Locale};
+const zh = locale === 'zh';
+const base = zh ? '/' : '/en/';
+const title = zh?'世界模型训练的动作修正，在哪些动作上有效？':'When does a world-model-trained correction help?';
+---
+<PortfolioSection {locale} {title} path="/notes/world-model-residual/" description={title}>
+  <article class="site-shell">
+    <p class="lead">{zh?'H2 站立饮水时更接近目标，走直线时几乎没有变化。要判断修正值不值得用，需要把它放回相同的起点，逐个动作对照。':'H2 tracked a standing drink more closely, while a straight walk barely changed. Testing the correction meant replaying each motion from the same starting state.'}</p>
+    <h2>{zh?'怎么比':'The comparison'}</h2>
+    <p>{zh?'Stage 2 的 160k 学生直接输出关节动作。Stage 3 保留基础动作，用可微世界模型训练小幅残差，取 12k 权重回到 MuJoCo 测。两种策略各回放同一组 13 段动作，骨盆、双手和双脚目标全部开启。每段三秒，对每帧五个点的三维距离取平均，再沿时间平均。':'The Stage 2 student at 160k outputs joint actions directly. Stage 3 keeps those actions and learns a residual through a differentiable world model. The 12k correction was tested back in MuJoCo. Both policies replayed the same 13 motions with all five targets enabled. Each three-second score averages the 3D distances across the five points and over time.'}</p>
+    <table><caption>{zh?'三个对照片段的平均位置误差（厘米）':'Mean position error in three clips (cm)'}</caption><thead><tr><th>{zh?'动作':'Motion'}</th><th>Stage 2</th><th>Stage 3</th></tr></thead><tbody>
+    {[[zh?'站立饮水':'Standing drink','21.8','7.1'],[zh?'直行':'Straight walk','23.8','23.7'],[zh?'跑步机':'Treadmill','60.8','79.1']].map(([motion,a,b])=><tr><th scope="row">{motion}</th><td>{a}</td><td>{b}</td></tr>)}
+    </tbody></table>
+    <h2>{zh?'这影响了哪个决定':'What changed as a result'}</h2>
+    <p>{zh?'保留 Stage 2 作为五点控制基线，Stage 3 留作实验对照。三个片段的改善方向不一致，且每条动作每个策略只回放一次。要解释跑步机片段的退化，还需检查首次偏离的时刻，对照世界模型和 MuJoCo 在换脚前后的预测。':'Stage 2 was retained as the five-target baseline and Stage 3 as an experimental comparison. The direction of change differed across these clips, with one replay per motion and policy. Explaining the treadmill regression would require locating the first divergence and comparing predicted and simulated motion around the support change.'}</p>
+    <footer><a href={base+'work/h2-anybody/#video'}>{zh?'查看五点跟踪回放':'Watch the tracking replay'} ↗</a><a href="https://github.com/xyodfish/h2-anybody#readme">{zh?'实验记录与片段清单':'Experiment record and clip manifest'} ↗</a></footer>
+  </article>
+</PortfolioSection>
+<style>
+  article {max-width:52rem;padding-bottom:4rem}.lead {font-size:1.2rem}p {line-height:1.85}
+  h2 {font:500 1.75rem var(--font-editorial);margin-top:2rem}
+  table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td,caption {padding:.65rem;text-align:left;border-bottom:1px solid var(--line-strong)}caption {font-weight:650}
+  footer {display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+</style>

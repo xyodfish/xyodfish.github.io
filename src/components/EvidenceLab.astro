@@ -140,6 +140,9 @@ const c = content[locale];
       <p>{c.intro}</p>
     </header>
 
+    <aside class="note-link"><strong>{locale === 'zh' ? '研究笔记' : 'Research notes'}</strong>
+      <a href={(locale === 'zh' ? '/' : '/en/')+'notes/world-model-residual/'}>{locale === 'zh' ? '世界模型训练的动作修正，在哪些动作上有效？' : 'When does a world-model-trained correction help?'} →</a>
+    </aside>
     <article class="evidence-card journey-card reveal">
       <header class="card-head">
         <div>
@@ -256,6 +259,7 @@ const c = content[locale];
 </section>
 
 <style>
+  .note-link {display:flex;align-items:baseline;flex-wrap:wrap;gap:.65rem 1.5rem;padding:1rem 0;border-bottom:1px solid var(--line-strong)}.note-link strong {color:var(--accent)}
   .evidence {background:#faf8f2}
   h2,h3,p,figure,dl,dd,ol {margin:0}
   h2,h3 {font-family:var(--font-editorial);font-weight:500;line-height:1.18;text-wrap:balance;letter-spacing:-.03em}

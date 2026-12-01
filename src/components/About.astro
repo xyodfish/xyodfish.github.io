@@ -13,9 +13,9 @@ const t = copy[locale];
   <div class="site-shell">
     <div class="about-grid reveal">
       <header>
-        <p class="kicker">{t.nav.about} / 04</p>
-        <h2>{t.about.title}</h2>
-        <p class="intro">{t.about.intro}</p>
+        <p class="kicker">xyodfish</p>
+        <h2>{locale === 'zh' ? '关于我' : 'About me'}</h2>
+        <p class="intro">{locale === 'zh' ? '我关注机器人怎样获得可执行的动作参考，以及怎样用回放定位执行误差。这里公开我的算法实现、工程工具和实验记录。' : 'I work on motion references robots can execute and on replay tools that reveal where tracking goes wrong. This portfolio documents my algorithms, engineering tools and experiments.'}</p>
       </header>
 
       <ol>

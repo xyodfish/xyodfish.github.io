@@ -1,0 +1,399 @@
+---
+import CartesianTracking from './CartesianTracking.astro';
+import { type Locale, copy } from '../content/site';
+
+type Props = {
+  locale: Locale;
+};
+
+const { locale } = Astro.props;
+const t = copy[locale];
+const caseHref = (href: string) => (locale === 'zh' ? href : `/en${href}`);
+const lead = '/work/causal-motion-retargeting/';
+const projects = [...t.featured.filter(p => p.href === lead), ...t.featured.filter(p => p.href !== lead)];
+const posters: Record<string, string> = {
+  'vision-teleop': 'puppet-g1-vision', 'causal-g1-h2': 'causal-g1-h2',
+  'g1-gmt-showcase': 'stills/g1-tracking', 'h2-gmt-showcase': 'stills/h2-gmt-showcase',
+  'hpn-traj': 'stills/hpn-traj', 'motionbridge-desktop': 'motionbridge-desktop',
+  'pivot-viewer': 'stills/pivot-gui', 'gmt-h2-tracking': 'stills/gmt-h2-tracking',
+  'online-qp-compare': 'stills/online-qp-compare',
+};
+const posterFor = (src: string) => '/media/' + posters[src.split('/').pop()!.split('.mp4')[0]] + '.webp';
+
+---
+
+<section class="section work" id="work">
+  <div class="site-shell">
+    <header class="work-head reveal">
+      <div>
+
+        <h2 class="section-title">{t.work.title}</h2>
+      </div>
+      <p>{t.work.intro}</p>
+
+    </header>
+
+    <div class="cases">
+      {
+        projects.map((project) => (
+          <article class="case reveal" class:list={{ lead: project.href === lead }}>
+            <a class="case-media" href={caseHref(project.href)} aria-label={`${t.work.detailCta}: ${project.name}`}>
+              {project.media ? (
+                <video muted loop playsinline preload="none" poster={posterFor(project.media.src)} data-lazy-video aria-label={project.media.alt}>
+                  <source src={project.media.src} type="video/mp4" />
+                </video>
+              ) : (
+                <div class="architecture" aria-label="Control system architecture">
+                  <span>{locale === 'zh' ? '输入' : 'Input'}</span>
+                  <i aria-hidden="true">→</i>
+                  <span>{locale === 'zh' ? '模型' : 'Model'}</span>
+                  <i aria-hidden="true">→</i>
+                  <span>{locale === 'zh' ? '运行时' : 'Runtime'}</span>
+                  <i aria-hidden="true">→</i>
+                  <span>{locale === 'zh' ? '输出' : 'Output'}</span>
+                </div>
+              )}
+
+            </a>
+            <div class="case-body">
+              <p class="role">{project.role}</p>
+              <h3><a href={caseHref(project.href)}>{project.name}</a></h3>
+              <p class="summary">{project.summary}</p>
+              {project.href === lead && <ul class="proofs">
+                {project.proofs.map((proof) => <li>{proof}</li>)}
+              </ul>}
+              <div class="case-foot">
+                <div class="tag-row">
+                  {project.tags.map((tag) => <span class="tag">{tag}</span>)}
+                </div>
+                <a class="case-link" href={caseHref(project.href)}>{t.work.detailCta}<span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <article class="pose-feature" id="pose-study">
+      <div>
+        <p class="role">Prompt → Motion · Unitree G1</p>
+        <h3>{locale === 'zh' ? '从提示词到 G1 动作轨迹' : 'From pose prompts to G1 motion'}</h3>
+        <p>{locale === 'zh' ? 'PoseScript 和 MotionBricks 把护胸、侧伸、举手连成一段轨迹。STMC / MDM 让双腿迈步的同时，右手按另一条提示词挥动。' : 'PoseScript and MotionBricks connect a guard, a side reach and an overhead reach. STMC / MDM combines separate instructions for stepping and waving.'}</p>
+        <a href={caseHref('/work/posescript-g1/')}>{locale === 'zh' ? '播放生成的轨迹' : 'Watch the generated trajectories'} ↗</a>
+      </div>
+      <a class="pose-strip" href={caseHref('/work/posescript-g1/')} aria-label={locale === 'zh' ? '查看 G1 姿态案例' : 'View the G1 pose study'}>
+        {['reach','crouch','balance'].map(pose => <img loading="lazy" src={'/media/posescript/'+pose+'.webp'} alt="" width="720" height="720"/>)}
+      </a>
+    </article>
+
+    <CartesianTracking locale={locale} />
+
+    <section class="systems reveal" aria-labelledby="systems-title">
+      <header class="systems-head">
+        <div>
+          <p class="section-kicker">{locale === 'zh' ? '工具与基础设施' : 'Tools & infrastructure'}</p>
+          <h3 id="systems-title">{t.systems.title}</h3>
+        </div>
+        <p>{t.systems.intro}</p>
+      </header>
+      <div class="systems-grid">
+        {
+          t.systems.items.map((project) => (
+            <article class="system-card" id={project.name.toLowerCase().replaceAll(" ", "-")}>
+              <div class="system-media">
+                {project.media ? (
+                  <video muted loop playsinline preload="none" poster={posterFor(project.media.src)} data-lazy-video aria-label={project.media.alt}>
+                    <source src={project.media.src} type="video/mp4" />
+                  </video>
+                ) : (
+                  <div class="tool-placeholder"><span>{project.name}</span><small>INPUT → MODEL → OUTPUT</small></div>
+                )}
+
+              </div>
+              <div class="system-body">
+                <p class="role">{project.role}</p>
+                <h4>{project.name}</h4>
+                <p>{project.summary}</p>
+                {project.href && <a class="case-link" href={caseHref(project.href)}>{t.work.detailCta} →</a>}
+                <div class="tag-row">
+                  {project.tags.map((tag) => <span class="tag">{tag}</span>)}
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</section>
+
+<style>
+  .pose-feature {display:grid;grid-template-columns:1fr 1.5fr;align-items:center;gap:2rem;border-block:1px solid var(--line-strong);padding-block:2rem;margin-top:4rem}
+  .pose-feature h3 {font:500 clamp(1.65rem,3.2vw,2.8rem)/1.2 var(--font-editorial);margin:.6rem 0}
+  .pose-strip {display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem}
+  .pose-strip img {width:100%;height:auto}
+  @media(max-width:720px){.pose-feature{grid-template-columns:1fr;gap:1rem}}
+
+  .work {
+    background: var(--paper);
+  }
+
+  .work { padding-top:clamp(2rem,4vw,3rem); border-top:1px solid var(--line); }
+  .work-head { display:flex; justify-content:space-between; align-items:end; gap:2rem; padding-bottom:2rem; }
+  .work-head > p { max-width:33rem; color:var(--ink-soft); margin:0; }
+  .cases { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(2rem,4vw,4rem) clamp(1.5rem,3vw,3rem); }
+  .case { min-width:0; border-bottom:1px solid var(--line); padding-bottom:1.5rem; }
+  .case-media { display:block; width:100%; overflow:hidden; aspect-ratio:16/9; border-radius:2px; background:#151a20; }
+  .case video,.system-card video { width:100%; height:100%; object-fit:contain; }
+  .case-body { padding-top:1.2rem; }
+  .lead { grid-column:1/-1; display:flex; flex-direction:column-reverse; border:0; padding:0; }
+  .lead .case-media { aspect-ratio:3/1; border-radius:0; }
+  .lead .case-body { padding:1.65rem 0; border-top:2px solid var(--ink); }
+  @media(min-width:850px){ .lead .case-body{display:grid;grid-template-columns:1fr 1fr;column-gap:4rem} .lead .role,.lead h3{grid-column:1} .lead .summary{grid-column:2;grid-row:1/3;margin:0} .lead .proofs{display:none} .lead .case-foot{grid-column:2;margin:.7rem 0 0} }
+  .architecture {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.35rem, 1.5vw, 1.1rem);
+    height: 100%;
+    padding: 2rem;
+    color: var(--paper);
+    background:
+      linear-gradient(rgba(237, 177, 149, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(237, 177, 149, 0.055) 1px, transparent 1px),
+      var(--dark);
+    background-size: 28px 28px;
+  }
+
+  .architecture span {
+    padding: 0.55rem 0.65rem;
+    border: 1px solid rgba(250, 248, 245, 0.28);
+    font-family: var(--font-mono);
+    font-size: clamp(0.52rem, 0.8vw, 0.68rem);
+    text-align: center;
+  }
+
+  .architecture i {
+    color: var(--signal);
+    font-style: normal;
+  }
+
+  .case-body {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .role {
+    margin: 0;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: .875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .case h3 {
+    margin: 0.9rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.95rem, 3.3vw, 3.4rem);
+    font-weight: 720;
+    letter-spacing: -0.055em;
+    line-height: 1.03;
+  }
+
+  .case h3 a {
+    text-decoration: none;
+  }
+
+  .summary {
+    margin: 1.35rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    line-height: 1.66;
+  }
+
+  .proofs {
+    display: grid;
+    gap: 0.4rem;
+    width: 100%;
+    margin: 1.5rem 0 0;
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: .9rem;
+    list-style: none;
+  }
+
+  .proofs li::before {
+    content: '↳';
+    margin-right: 0.55rem;
+    color: var(--accent);
+  }
+
+  .case-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+
+  .case-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 680;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .case-link span {
+    color: var(--accent);
+  }
+
+  .systems {
+    padding: clamp(4rem, 8vw, 7rem) 0 0;
+  }
+
+  .systems-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .systems-head h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.6vw, 3rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .systems-head > p {
+    max-width: 32rem;
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  .systems-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .system-card {
+    min-width: 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 2px; overflow: hidden;
+  }
+
+  .system-media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: var(--dark);
+  }
+
+  .system-media > span {
+    position: absolute;
+    z-index: 1;
+    right: 0.65rem;
+    bottom: 0.55rem;
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+  }
+
+  .tool-placeholder {
+    display: grid;
+    place-content: center;
+    gap: 0.45rem;
+    height: 100%;
+    color: var(--paper);
+    background:
+      linear-gradient(135deg, rgba(237, 177, 149, 0.12), transparent 50%),
+      var(--dark);
+    font-family: var(--font-display);
+    text-align: center;
+  }
+
+  .tool-placeholder small {
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+  }
+
+  .system-body {
+    padding: 1.2rem;
+  }
+
+  .system-body h4 {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2vw, 1.9rem);
+    letter-spacing: -0.025em;
+  }
+
+  .system-body > p:not(.role) {
+    max-width: 46ch;
+    margin: 0.65rem 0 1rem;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 980px) {
+    .work-head {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .count {
+      display: none;
+    }
+
+    .systems-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .work-head,
+    .systems-head {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .cases { grid-template-columns:1fr; }
+    .work-head { display:grid; }
+    .case h3 { font-size:clamp(1.85rem,6vw,2.8rem); }
+    .summary {
+      margin-top: 1rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .systems-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .system-body > p:not(.role) {
+      min-height: 0;
+    }
+
+    .case-foot {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .architecture {
+      padding: 1rem;
+    }
+  }
+</style>

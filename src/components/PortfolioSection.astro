@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import type {Locale} from '../content/site';
+const {locale, path, title, description} = Astro.props as {locale:Locale;path:string;title:string;description:string};
+const alt = locale === 'zh' ? '/en'+path : path;
+---
+<BaseLayout locale={locale} title={title+' · xyodfish'} description={description} alternateZhPath={path} alternateEnPath={'/en'+path}>
+  <Header locale={locale} languageHref={alt}/>
+  <main id="content"><div class="site-shell"><a href={locale==='zh'?'/':'/en/'}>← xyodfish</a><h1>{title}</h1></div><slot/></main>
+  <Footer locale={locale} languageHref={alt}/>
+</BaseLayout>
+<style>main {padding-top:6.5rem}h1 {font:500 clamp(2.3rem,5vw,4.5rem)/1.15 var(--font-editorial);margin:1.2rem 0}</style>

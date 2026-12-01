@@ -1,46 +1,32 @@
 ---
+import { selectedProjects } from '../content/selected';
 import type { Locale } from '../content/site';
 
 const { locale } = Astro.props as { locale: Locale };
 const zh = locale === 'zh';
 const prefix = zh ? '' : '/en';
-const films = [
-  {
-    name: 'G1', task: zh ? '全身跟踪' : 'Motion tracking', slug: 'g1-motion-tracking',
-    media: 'g1-gmt-showcase.mp4', poster: 'g1-dance-opening.webp',
-    title: zh ? 'G1 如何跟上舞步？' : 'Can G1 keep up with the footwork?',
-    note: zh ? '从 Bachata 的换重心开始。左边的紫色身影给出参考，右边的 G1 在 MuJoCo 中执行；看两只脚抬起和落下的时机。' : 'Start with a Bachata weight shift. Purple on the left is the reference. G1 executes on the right in MuJoCo. Compare when each foot lifts and lands.',
-  },
-  {
-    name: 'H2', task: zh ? '五点控制' : 'Five-target control', slug: 'h2-anybody',
-    media: 'h2-anybody-showcase.mp4', poster: 'h2-anybody-showcase.jpg',
-    title: zh ? '五个目标，H2 怎么动？' : 'How does H2 move from five targets?',
-    note: zh ? '控制器只收到骨盆、双手和双脚的目标。左侧看仿真动作，右侧用紫色鬼影对照全身参考，红色和青色分别标出目标与实际位置。' : 'The controller receives targets for the pelvis, hands and feet. Watch the simulation on the left. On the right, a purple ghost shows the reference pose, red the targets and cyan the actual positions.',
-  },
-  {
-    name: 'MotionBridge', task: zh ? '动作重定向' : 'Retargeting', slug: 'motionbridge',
-    media: 'motionbridge-bvh-g1.mp4', poster: 'motionbridge-bvh-g1.webp',
-    title: zh ? '在工作台检查一次落脚' : 'Inspect a footfall in MotionBridge',
-    note: zh ? '输入是一段 SOMA BVH 人体直行动作。工作台用接触约束求解 G1 的关节轨迹，中央回放动作，右侧时间轴标出每一步所在的帧。' : 'The input is a straight walk in SOMA BVH format. The workspace solves a contact-constrained trajectory for G1. Watch the central replay and follow each step on the timeline at right.',
-  },
-];
+const films = selectedProjects(locale);
 ---
 <section class="hero" id="content">
   <div class="site-shell">
     <header>
-      <h1>{zh ? '机器人全身运动' : 'Whole-body robot motion'}</h1>
-      <p>{zh ? '动作重定向、参考跟踪与五点笛卡尔控制' : 'Motion retargeting, reference tracking and five-target Cartesian control'}</p>
+      <div><p class="byline">xyodfish · {zh ? '机器人运动算法工程师' : 'Robotics algorithm engineer'}</p>
+        <h1>{zh ? '从人体动作到机器人运动' : 'From human motion to robot motion'}</h1>
+        <p class="profile">{zh ? '我用运动优化将人体参考映射到不同机身，再用强化学习训练全身控制器，在仿真里检验机器人能跟到什么程度。' : 'I use motion optimization to map human references to different bodies, then train whole-body controllers with reinforcement learning and measure how closely they track in simulation.'}</p>
+        <div class="shortcuts"><a href="#selected">{zh ? '精选作品' : 'Selected work'} ↓</a><a href={prefix+'/notes/world-model-residual/'}>{zh ? '研究笔记' : 'Research notes'}</a><a href="#about">{zh ? '关于我' : 'About me'}</a><a href="https://github.com/xyodfish">GitHub ↗</a></div>
+      </div>
     </header>
-    <div class="screening">
+    <div class="screening" id="selected">
       <div class="info">
         <nav aria-label={zh ? '选择代表作' : 'Select a project'}>
           {films.map((film,i) => <a href={prefix+'/work/'+film.slug+'/'} aria-current={i===0?'true':undefined}
-            data-media={'/media/'+film.media} data-poster={'/media/'+film.poster} data-title={film.title} data-note={film.note}>
+            data-media={'/media/'+film.media} data-poster={'/media/'+film.poster} data-title={film.title} data-note={film.note} data-role={film.role}>
             <b>{film.name}</b><span>{film.task}</span>
           </a>)}
         </nav>
         <div class="notes" aria-live="polite">
           <h2>{films[0].title}</h2><p>{films[0].note}</p>
+          <p class="credit">{films[0].role}</p>
           <a class="details" href={prefix+'/work/'+films[0].slug+'/'}>{zh ? '看方法与评估' : 'Read methods and results'} ↗</a>
         </div>
       </div>
@@ -62,6 +48,7 @@ const films = [
       stage.querySelector('.notes p')!.textContent = link.dataset.note!;
       stage.querySelector<HTMLAnchorElement>('.details')!.href = link.href;
       player.setAttribute('aria-label',link.dataset.title!);
+      stage.querySelector('.credit')!.textContent = link.dataset.role!;
       player.poster = link.dataset.poster!;
       player.src = link.dataset.media!;
     }
@@ -71,6 +58,12 @@ const films = [
 </script>
 <style>
   .hero {padding:clamp(6rem,9vw,9rem) 0 clamp(2rem,5vw,5rem);background:#212321;color:#f8f4e8}
+  .byline {font-weight:650;margin-bottom:.6rem;color:#e6ac8a}
+  .profile {max-width:65ch;margin:.9rem 0}
+  .shortcuts {display:flex;flex-wrap:wrap;gap:1rem}
+  .shortcuts a {color:#f1be9d}
+  .notes .credit {border-left:2px solid #d09b7a;padding-left:.75rem;font-size:.95rem;color:#f1d6bf}
+  #selected {scroll-margin-top:5rem}
   header {display:flex;align-items:baseline;justify-content:space-between;gap:.8rem 2rem;flex-wrap:wrap;margin-bottom:2rem}
   h1,h2,p {margin:0}
   h1,h2 {font:500 clamp(2.5rem,4.6vw,4.6rem)/1.13 var(--font-editorial);letter-spacing:-.045em;text-wrap:balance}
@@ -93,6 +86,12 @@ const films = [
     nav span {font-size:.8rem}
     video {order:1}
     .notes {order:2}
-    header {margin-bottom:1.25rem}
+    .byline {font-weight:650;margin-bottom:.6rem;color:#e6ac8a}
+  .profile {max-width:65ch;margin:.9rem 0}
+  .shortcuts {display:flex;flex-wrap:wrap;gap:1rem}
+  .shortcuts a {color:#f1be9d}
+  .notes .credit {border-left:2px solid #d09b7a;padding-left:.75rem;font-size:.95rem;color:#f1d6bf}
+  #selected {scroll-margin-top:5rem}
+  header {margin-bottom:1.25rem}
   }
 </style>

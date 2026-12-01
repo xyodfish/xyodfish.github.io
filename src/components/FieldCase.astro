@@ -1,4 +1,5 @@
 ---
+import { selectedProjects } from '../content/selected';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
@@ -8,6 +9,7 @@ import type { Locale } from '../content/site';
 const { locale, slug } = Astro.props as { locale: Locale; slug: FieldSlug };
 const zh = locale === 'zh';
 const item = fieldCase(slug, locale);
+const featured = selectedProjects(locale).find(project => project.slug === slug);
 const path = `/work/${slug}/`;
 const home = zh ? '/' : '/en/';
 const tracking = slug === 'h2-anybody' || slug === 'h2-metatron';
@@ -20,6 +22,9 @@ const finding = slug === 'h2-anybody'
   <main id="content" class="site-shell">
     <a href={home + (slug === 'motionbridge' ? '#systems-title' : slug === 'causal-motion-retargeting' ? '#work' : '#cartesian-control')}>← {zh ? '返回项目' : 'Back to projects'}</a>
     <h1>{item.title}</h1><p class="lead">{item.lead}</p>
+    {featured && <aside class="overview"><div><strong>{zh ? '我的贡献' : 'My contribution'}</strong><p>{featured.role}</p></div>
+      <div><strong>{zh ? '验证结果' : 'Validation'}</strong><p>{featured.result}</p></div>
+      <a href="#technical">{zh ? '技术报告' : 'Technical report'} ↓</a></aside>}
     <figure id="video" class:list={{tracking}}>
       <video controls playsinline preload="metadata" poster={`/media/${item.poster}`} aria-label={item.title}>
         <source src={`/media/${item.media}.mp4`} type="video/mp4" />
@@ -30,15 +35,19 @@ const finding = slug === 'h2-anybody'
         <p>{item.caption}</p>
       </figcaption>
     </figure>
-    {item.sections.map(([heading, body], i) => <section><h2>{heading}</h2><div><p>{body}</p>
+    {item.sections.map(([heading, body], i) => <section id={i === 0 ? "technical" : undefined}><h2>{heading}</h2><div><p>{body}</p>
       {slug === 'motionbridge' && i === 1 && <a href="/media/motionbridge-timeline.webp"><img loading="lazy" src="/media/motionbridge-timeline.webp" alt={zh ? 'G1 行走回放的时间轴和逐帧控件，可点开原图' : 'Open the full-size MotionBridge timeline and frame controls'} /></a>}
     </div></section>)}
     {item.table.length > 0 && <table><thead><tr>{item.table[0].map(col => <th scope="col">{col}</th>)}</tr></thead><tbody>{item.table.slice(1).map(row => <tr><th scope="row">{row[0]}</th>{row.slice(1).map(col => <td>{col}</td>)}</tr>)}</tbody></table>}
-    <div class="links">{item.sources.map(([label, url]) => <a href={url}>{label} ↗</a>)}</div>
+    {slug === 'h2-anybody' && <a href={home+'notes/world-model-residual/'}>{zh ? '研究笔记 · 世界模型修正何时有效？' : 'Research note · When does the residual help?'} →</a>}
+    <div class="links">{slug === 'h2-anybody' && <a href="https://github.com/hazel-hammer/Anybody">{zh ? '原始 AnyBody 方法' : 'Original AnyBody framework'} ↗</a>}{item.sources.map(([label, url]) => <a href={url}>{label} ↗</a>)}</div>
   </main>
   <Footer locale={locale} languageHref={zh ? `/en${path}` : path} />
 </BaseLayout>
 <style>
+  .overview {display:grid;grid-template-columns:1fr 1fr auto;gap:1.25rem;padding:1rem 0;border-block:1px solid var(--line-strong);align-items:start}
+  .overview p {margin:.25rem 0 0}.overview strong {color:var(--accent)}#technical {scroll-margin-top:5rem}
+  @media(max-width:720px){.overview{grid-template-columns:1fr}}
   main { padding-block: 7rem 5rem; max-width: 68rem; }
   h1 { margin: 2rem 0 .6rem; font: 500 clamp(2.65rem,6.7vw,5.7rem)/1.05 var(--font-editorial); letter-spacing: -.055em; }
   .lead { font-size: clamp(1.05rem,2vw,1.5rem); line-height: 1.6; }
