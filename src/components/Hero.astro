@@ -1,26 +1,42 @@
 ---
-import { selectedProjects } from '../content/selected';
+import { caseStudies } from '../content/cases';
 import type { Locale } from '../content/site';
 
 const { locale } = Astro.props as { locale: Locale };
 const zh = locale === 'zh';
 const prefix = zh ? '' : '/en';
-const films = selectedProjects(locale);
+const tracking = caseStudies[locale];
+const films = [
+  {
+    slug: 'g1-motion-tracking', name: 'G1', task: zh ? '29 关节' : '29 joints',
+    media: tracking['g1-motion-tracking'].heroMedia!.src, poster: 'g1-dance-opening.webp',
+    title: zh ? 'G1 · 从舞步到低姿行走' : 'G1 · From dance steps to crouch walking',
+    note: zh ? '紫色是参考，原色是 TCN 90k 在 MuJoCo 中的执行结果。视频从巴恰塔舞步开始，可以对照换重心时两只脚的落点。' : 'Purple shows the reference and the solid robot shows TCN 90k running in MuJoCo. The reel opens with Bachata footwork. Watch where each foot lands as the weight shifts.',
+    role: zh ? '固定的 20 条留出动作全部通过姿态检查。骨盆、双腕、双踝到参考的平均位置误差为 10.96 厘米。' : 'All 20 held-out motions passed the posture check. Mean position error across the pelvis, wrists and ankles was 10.96 cm.',
+  },
+  {
+    slug: 'h2-motion-tracking', name: 'H2', task: zh ? '31 关节' : '31 joints',
+    media: tracking['h2-motion-tracking'].heroMedia!.src, poster: 'stills/h2-gmt-showcase.webp',
+    title: zh ? 'H2 · 从过肩投掷到纵跳' : 'H2 · From an overhead throw to a vertical jump',
+    note: zh ? '开场是过肩投掷，随后是开合跳、俯身搬箱、倒走、蹲起和纵跳。紫色给出全身参考，原色显示 GMT 276.5k 策略的闭环动作。' : 'An overhead throw leads into jumping jacks, a box lift, backward walking, a squat and a vertical jump. Purple shows the full-body reference and the solid robot shows the GMT 276.5k policy in closed loop.',
+    role: zh ? '2,810 条训练动作包含 318 条现场动捕动作。策略以 50 Hz 读取参考和自身状态，输出 31 个关节的位置修正。' : 'The 2,810 training motions include 318 field mocap clips. At 50 Hz the policy reads the reference and its own state to produce 31 joint-position corrections.',
+  },
+];
 ---
 <section class="hero" id="content">
   <div class="site-shell">
     <header>
       <div><p class="byline">xyodfish · {zh ? '机器人运动算法工程师' : 'Robotics algorithm engineer'}</p>
-        <h1>{zh ? '从人体动作到机器人运动' : 'From human motion to robot motion'}</h1>
-        <p class="profile">{zh ? '我用运动优化将人体参考映射到不同机身，再用强化学习训练全身控制器，在仿真里检验机器人能跟到什么程度。' : 'I use motion optimization to map human references to different bodies, then train whole-body controllers with reinforcement learning and measure how closely they track in simulation.'}</p>
-        <div class="shortcuts"><a href="#selected">{zh ? '精选作品' : 'Selected work'} ↓</a><a href={prefix+'/notes/world-model-residual/'}>{zh ? '研究笔记' : 'Research notes'}</a><a href="#about">{zh ? '关于我' : 'About me'}</a><a href="https://github.com/xyodfish">GitHub ↗</a></div>
+        <h1>{zh ? 'G1 与 H2 的全身动作跟踪' : 'Whole-body motion tracking on G1 and H2'}</h1>
+        <p class="profile">{zh ? '我的主要工作是让人形机器人跟随完整的参考动作：从动捕数据重定向、策略训练，到在 MuJoCo 中逐段检查脚步、重心和关节误差。' : 'My work centers on making humanoids follow full-body motion references, from retargeting mocap and training control policies to checking foot placement, balance and joint errors in MuJoCo.'}</p>
+        <div class="shortcuts"><a href="#selected">{zh ? '看跟踪回放' : 'Watch tracking replays'} ↓</a><a href={prefix+'/notes/world-model-residual/'}>{zh ? '研究笔记' : 'Research notes'}</a><a href="#about">{zh ? '关于我' : 'About me'}</a><a href="https://github.com/xyodfish">GitHub ↗</a></div>
       </div>
     </header>
     <div class="screening" id="selected">
       <div class="info">
-        <nav aria-label={zh ? '选择代表作' : 'Select a project'}>
+        <nav aria-label={zh ? '选择跟踪机器人' : 'Choose a tracking robot'}>
           {films.map((film,i) => <a href={prefix+'/work/'+film.slug+'/'} aria-current={i===0?'true':undefined}
-            data-media={'/media/'+film.media} data-poster={'/media/'+film.poster} data-title={film.title} data-note={film.note} data-role={film.role}>
+            data-media={film.media} data-poster={'/media/'+film.poster} data-title={film.title} data-note={film.note} data-role={film.role}>
             <b>{film.name}</b><span>{film.task}</span>
           </a>)}
         </nav>
@@ -30,7 +46,7 @@ const films = selectedProjects(locale);
           <a class="details" href={prefix+'/work/'+films[0].slug+'/'}>{zh ? '看方法与评估' : 'Read methods and results'} ↗</a>
         </div>
       </div>
-      <video controls playsinline preload="none" poster={'/media/'+films[0].poster} aria-label={films[0].title} src={'/media/'+films[0].media}></video>
+      <video controls playsinline preload="none" poster={'/media/'+films[0].poster} aria-label={films[0].title} src={films[0].media}></video>
     </div>
   </div>
 </section>

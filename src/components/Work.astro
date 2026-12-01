@@ -4,8 +4,9 @@ const {locale} = Astro.props as {locale: Locale};
 const zh = locale === 'zh';
 const base = zh ? '/' : '/en/';
 const groups = [
+  [zh?'全身参考跟踪':'Full-reference tracking', [['G1 Tracking','work/g1-motion-tracking/'],['H2 Tracking','work/h2-motion-tracking/']]],
+  [zh?'五点笛卡尔控制':'Five-target control', [['H2 AnyBody','work/h2-anybody/'],['H2 Metatron','work/h2-metatron/']]],
   [zh?'动作生成与重定向':'Motion intelligence', [['Causal Motion Retargeting','work/causal-motion-retargeting/'],['Prompt → Motion','work/posescript-g1/']]],
-  [zh?'全身控制':'Whole-body control', [['G1 Tracking','work/g1-motion-tracking/'],['H2 Tracking','work/h2-motion-tracking/'],['H2 AnyBody','work/h2-anybody/'],['H2 Metatron','work/h2-metatron/']]],
   [zh?'系统与优化':'Engineering', [['MotionBridge','work/motionbridge/'],['PUPPET','work/puppet/'],['Trajectory Repair','work/trajectory-repair/'],['PIVOT','projects/#pivot']]],
   [zh?'评测工具':'Benchmarks', [['Policy Compare','projects/#policy-compare'],['Retarget Arena','projects/#retarget-arena']]],
 ] as const;
@@ -13,14 +14,14 @@ const groups = [
 <section class="section" id="work"><div class="site-shell">
   <h2 class="section-title">{zh?'项目目录':'Project index'}</h2>
   <div class="directory">
-    {groups.map(([group,links],i)=><div id={['pose-study','cartesian-control','systems-title','benchmarks'][i]}><h3>{group}</h3>
+    {groups.map(([group,links],i)=><div id={['tracking','cartesian-control','pose-study','systems-title','benchmarks'][i]}><h3>{group}</h3>
       <ul>{links.map(([name,url])=><li><a href={base+url}>{name} ↗</a></li>)}</ul>
     </div>)}
   </div>
   <a href={base+'projects/'}>{zh?'浏览全部项目与回放':'Browse all projects and replays'} →</a>
 </div></section>
 <style>
-  .directory {display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin:2rem 0}
+  .directory {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5rem;margin:2rem 0}
   .directory>div {border-top:2px solid var(--line-strong);scroll-margin-top:6rem}
   h3 {font-size:1.15rem}ul {list-style:none;margin:0;padding:0}li {margin:.45rem 0}
   @media(max-width:820px){.directory{grid-template-columns:repeat(2,1fr)}}

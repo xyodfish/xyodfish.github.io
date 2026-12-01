@@ -143,7 +143,7 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
         },
         {
           title: '最佳权重不等于最后权重',
-          body: '最终选择比较姿态、脚部、根部轨迹、完成率与扰动恢复。187.5k 在整体运动推进和根部跟踪上优于 200k，因此被选为默认版本。',
+          body: '在早期 187.5k 与 200k 的对照中，187.5k 在整体运动推进和根部跟踪上更好。下方评估记录对应这次选型；页首六段视频使用后续 GMT 276.5k。',
         },
       ],
       evidence: [
@@ -400,7 +400,7 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
       decisions: [
         { title: 'Train on signals the runtime can actually provide', body: 'The policy uses IMU, joint state, action history, and references. Full simulated root state is reserved for training diagnostics, not fed directly to the deployed policy.' },
         { title: 'Give difficult motion more training time', body: 'Sampling accounts for both motion families and recent tracking error, then revisits segments before failures so easy clips do not dominate the run.' },
-        { title: 'The best checkpoint is not the last checkpoint', body: 'Selection balances pose, feet, root trajectory, completion, and robustness. The 187.5k checkpoint beat the 200k endpoint on the overall deployment objective.' },
+        { title: 'The best checkpoint is not the last checkpoint', body: 'In an earlier comparison, 187.5k was selected over 200k for motion progression and root tracking. The evaluation below reports that selection. The six-clip reel above uses the later GMT 276.5k checkpoint.' },
       ],
       evidence: [
         { value: '0.0477 rad', label: 'Fixed-suite joint error', detail: 'Whole-body joint RMSE for the selected checkpoint across 15 fixed motions, with 15/15 completed.' },
