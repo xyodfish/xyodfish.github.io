@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import type { Locale } from '../content/site';
+
+const { locale } = Astro.props as { locale: Locale };
+const zh = locale === 'zh';
+const path = '/work/posescript-g1/';
+const alternate = zh ? '/en' + path : path;
+const title = zh ? '从一句话到 G1 姿态' : 'From a sentence to a G1 pose';
+const lead = zh ? 'PoseScript 根据英文描述生成一个人体姿势，再用重定向求解 G1 的关节角。下面保留了模型读到的原句，以及同一次生成得到的机器人姿态。' : 'PoseScript samples a human pose from an English description. Retargeting turns it into G1 joint angles. Each render is paired with the prompt used to generate it.';
+const poses = [
+  ['crouch', zh ? '蹲低转身' : 'Crouch and twist', 'crouching low while twisting the torso to the right, with the right elbow pulled backward and the left arm protecting the chest'],
+  ['balance', zh ? '单腿屈膝' : 'Bend one knee', 'balancing on the right leg with the left knee bent backward, the left arm reaching forward and the right arm reaching behind'],
+];
+---
+<BaseLayout locale={locale} title={title + ' · xyodfish'} description={lead} alternateZhPath={path} alternateEnPath={'/en'+path}>
+  <Header locale={locale} languageHref={alternate} />
+  <main id="content" class="site-shell">
+    <a href={(zh ? '/' : '/en/')+'#pose-study'}>← {zh ? '返回项目' : 'Back to projects'}</a>
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
+    <h2>{zh ? '同一句“双臂举过头顶”，为什么得到两个姿势？' : 'Same overhead reach, two different arm poses'}</h2>
+    <blockquote lang="en">standing with both arms raised straight above the head</blockquote>
+    <div class="pair">
+      {[
+        ['baseline',zh ? '原始 GMR 映射' : 'Original GMR mapping',zh ? '一只手举过头顶，另一只手仍停在肩旁。' : 'One hand reaches overhead. The other stays near the shoulder.'],
+        ['reach',zh ? '保留手臂方向的映射' : 'Direction-preserving arm mapping',zh ? '第二只手也抬高了，两臂的高度仍有差别。' : 'The second hand rises too, though the arms still reach different heights.'],
+      ].map(([img,label,body]) => <figure><img src={'/media/posescript/'+img+'.webp'} alt={body} width="720" height="720"/><figcaption><strong>{label}</strong>{body}</figcaption></figure>)}
+    </div>
+    <p class="explain">{zh ? '两次保存结果的随机种子都是 7，PoseScript 输出的 52 组人体关节旋转也逐项相同。经 SMPL-X 正运动学得到人体关节位置后，两种手臂映射求出了不同的 G1 姿态。这个对照把差异定位到了人体到机器人的转换环节。' : 'Both runs used seed 7 and saved identical rotations for all 52 human joints. After SMPL-X forward kinematics, the two arm mappings produced different G1 poses. This comparison isolates a difference introduced during retargeting.'}</p>
+    <h2>{zh ? '换一句描述' : 'Two more prompts'}</h2>
+    <div class="pair">
+      {poses.map(([img,label,prompt]) => <figure><img loading="lazy" src={'/media/posescript/'+img+'.webp'} alt={label} width="720" height="720"/><figcaption><strong>{label}</strong><span lang="en">{prompt}</span></figcaption></figure>)}
+    </div>
+    <p class="explain">{zh ? '每张图只渲染一帧关节姿态。单腿画面展示了肢体位置，能否保持平衡还需要动力学闭环验证。' : 'Each render shows one kinematic frame. The single-leg example shows limb placement. Sustained balance would require a closed-loop dynamics test.'}</p>
+  </main>
+  <Footer locale={locale} languageHref={alternate} />
+</BaseLayout>
+<style>
+  main {max-width:64rem;padding-block:7rem 5rem}
+  h1,h2 {font-family:var(--font-editorial);font-weight:500;line-height:1.18;text-wrap:balance}
+  h1 {font-size:clamp(2.6rem,6vw,5rem);margin:2rem 0 1rem}
+  h2 {font-size:clamp(1.65rem,3vw,2.6rem);margin:2.5rem 0 1rem}
+  .lead,.explain {max-width:55em;line-height:1.8}
+  blockquote {margin:1rem 0;padding:.5rem 1rem;border-left:3px solid var(--accent);font:italic 1.2rem/1.5 var(--font-editorial)}
+  .pair {display:grid;grid-template-columns:1fr 1fr;gap:clamp(.75rem,3vw,2rem)}
+  figure {margin:0}
+  img {width:100%;height:auto}
+  figcaption {margin-top:.7rem;color:var(--ink-soft)}
+  strong {display:block;color:var(--ink);margin-bottom:.3rem}
+  @media(max-width:550px){.pair:last-of-type{grid-template-columns:1fr}.pair{gap:.65rem}figcaption{font-size:.95rem}}
+</style>
