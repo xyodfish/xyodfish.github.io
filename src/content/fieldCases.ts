@@ -56,7 +56,7 @@ export function fieldCase(slug: FieldSlug, locale: Locale) {
 
   return {
     title: 'MotionBridge', lead: t('从一段人体动作到可回放的机器人轨迹，在同一个桌面工作台里完成。', 'Turn a human motion into a replayable robot trajectory in one desktop workspace.'),
-    media: 'motionbridge-desktop', poster: 'motionbridge-desktop.webp',
+    media: 'motionbridge-bvh-g1', poster: 'motionbridge-bvh-g1.webp',
     caption: t('原生工作台实录。中央舞台回放 G1 行走轨迹，右侧时间轴显示当前帧和播放时间。', 'Native desktop recording of G1 walking. The timeline to the right of the stage shows the current frame and playback time.'),
     sections: [
       [t('重定向时就能看到结果','See the motion as it is solved'), t('在左侧选择人体输入、目标机器人和求解方法。流式方法每解出一帧就送到中央 MuJoCo 舞台，能边算边看落脚和摆臂。也可把已有 G1 轨迹迁移到 H2。', 'Choose the input, target robot and solver on the left. Streaming solvers send each frame to the central MuJoCo stage as it becomes available, so foot placement and arm swing are visible during the solve. Existing G1 motion can also be transferred to H2.')],

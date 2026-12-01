@@ -10,17 +10,25 @@ const zh = locale === 'zh';
 const item = fieldCase(slug, locale);
 const path = `/work/${slug}/`;
 const home = zh ? '/' : '/en/';
+const tracking = slug === 'h2-anybody' || slug === 'h2-metatron';
+const finding = slug === 'h2-anybody'
+  ? (zh ? '加入关节修正后，站立饮水的五点平均误差从 21.8 降到 7.1 厘米。直行几乎持平，跑步机上误差增大。' : 'Joint corrections reduced mean five-point error from 21.8 to 7.1 cm during a standing drink. Straight walking barely changed and treadmill error increased.')
+  : (zh ? '9k 学生完成了全部 4 个站立伸手目标。六条留出直行中，只有一条按标准评估走满 3 秒。' : 'The 9k student completed all four standing reaches. Only one of six held-out straight walks lasted three seconds under standard evaluation.');
 ---
 <BaseLayout locale={locale} title={`${item.title} · xyodfish`} description={item.lead} alternateZhPath={path} alternateEnPath={`/en${path}`}>
   <Header locale={locale} languageHref={zh ? `/en${path}` : path} />
   <main id="content" class="site-shell">
     <a href={home + (slug === 'motionbridge' ? '#systems-title' : slug === 'causal-motion-retargeting' ? '#work' : '#cartesian-control')}>← {zh ? '返回项目' : 'Back to projects'}</a>
     <h1>{item.title}</h1><p class="lead">{item.lead}</p>
-    <figure id="video">
+    <figure id="video" class:list={{tracking}}>
       <video controls playsinline preload="metadata" poster={`/media/${item.poster}`} aria-label={item.title}>
         <source src={`/media/${item.media}.mp4`} type="video/mp4" />
       </video>
-      <figcaption>{item.caption}</figcaption>
+      <figcaption>
+        {tracking && <h2>{zh ? '固定起点的评估' : 'Fixed-start evaluation'}</h2>}
+        {tracking && <p class="finding">{finding}</p>}
+        <p>{item.caption}</p>
+      </figcaption>
     </figure>
     {item.sections.map(([heading, body], i) => <section><h2>{heading}</h2><div><p>{body}</p>
       {slug === 'motionbridge' && i === 1 && <a href="/media/motionbridge-timeline.webp"><img loading="lazy" src="/media/motionbridge-timeline.webp" alt={zh ? 'G1 行走回放的时间轴和逐帧控件，可点开原图' : 'Open the full-size MotionBridge timeline and frame controls'} /></a>}
@@ -38,6 +46,12 @@ const home = zh ? '/' : '/en/';
   video, img { display: block; width: 100%; height: auto; border-radius: 2px; }
   img { margin-top: 1rem; max-width: 390px; }
   figcaption { margin-top: .7rem; color: var(--muted); line-height: 1.6; }
+  figcaption p {margin:0}
+  .tracking {display:grid;grid-template-columns:minmax(0,2.3fr) minmax(13rem,1fr);align-items:center;gap:clamp(1rem,3vw,2.5rem)}
+  .tracking figcaption {border-top:2px solid var(--accent);padding-top:1rem;margin:0}
+  .tracking h2 {margin:0;font-size:1.15rem;color:var(--ink)}
+  .finding {font-size:1.05rem;color:var(--ink);margin:.65rem 0 1rem}
+  @media(max-width:780px){.tracking{grid-template-columns:1fr}}
   section { border-top: 1px solid var(--line-strong); padding: clamp(1.6rem,4vw,3rem) 0; display: grid; grid-template-columns: 1fr 1.8fr; gap: 2rem; }
   section p { margin: 0; line-height: 1.85; } h2 { font-size: clamp(1.2rem,2vw,1.55rem); }
   table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: .75rem .4rem; border-bottom: 1px solid var(--line); }
