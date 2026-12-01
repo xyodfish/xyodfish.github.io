@@ -1,7 +1,7 @@
 :root {
-  --paper: #faf8f5;
+  --paper: #f8f5ed;
   --paper-alt: #ede9e5;
-  --dark: #192027;
+  --dark: #20211f;
   --ink: #20262c;
   --ink-soft: #505962;
   --muted: #616972;
@@ -18,6 +18,7 @@
   --shadow: 0 24px 60px rgba(25, 32, 39, 0.12);
   --radius: 2px;
   --radius-sm: 2px;
+  --font-editorial: Georgia, "Noto Serif CJK SC", "Songti SC", SimSun, serif;
   --font-display: "Bricolage Grotesque", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-body: "Source Sans 3", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
@@ -109,9 +110,9 @@ video {
 
 .section-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2.6rem, 5vw, 5rem);
-  font-weight: 720;
+  font-family: var(--font-editorial);
+  font-size: clamp(2.45rem, 4.75vw, 4.65rem);
+  font-weight: 500;
   letter-spacing: -0.045em;
   line-height: 1.08;
 }
@@ -209,3 +210,11 @@ video {
   line-height: 1.18;
   letter-spacing: -0.025em;
 }
+
+/* A charcoal masthead continues into the motion-study cover. */
+html body:has(section.hero) header.header[data-header]:not(.is-solid) {
+  color: #faf5e9;
+  background: #20211f;
+  border-bottom-color: #44443e;
+}
+body:has(.hero) .brand-dot { background:#e59b75; box-shadow:none; }

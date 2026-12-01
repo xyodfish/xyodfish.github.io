@@ -32,15 +32,16 @@ const home = zh ? '/' : '/en/';
 </BaseLayout>
 <style>
   main { padding-block: 7rem 5rem; max-width: 68rem; }
-  h1 { margin: 2rem 0 .6rem; font: 650 clamp(2.6rem,7vw,5.7rem)/1.05 var(--font-display); letter-spacing: -.055em; }
+  h1 { margin: 2rem 0 .6rem; font: 500 clamp(2.65rem,6.7vw,5.7rem)/1.05 var(--font-editorial); letter-spacing: -.055em; }
   .lead { font-size: clamp(1.05rem,2vw,1.5rem); line-height: 1.6; }
   figure { scroll-margin-top: 5rem; margin: 2rem 0 3rem; }
-  video, img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+  video, img { display: block; width: 100%; height: auto; border-radius: 2px; }
   img { margin-top: 1rem; max-width: 390px; }
   figcaption { margin-top: .7rem; color: var(--muted); line-height: 1.6; }
-  section { border-top: 1px solid var(--line); padding: 1.5rem 0; display: grid; grid-template-columns: 1fr 1.8fr; gap: 2rem; }
+  section { border-top: 1px solid var(--line-strong); padding: clamp(1.6rem,4vw,3rem) 0; display: grid; grid-template-columns: 1fr 1.8fr; gap: 2rem; }
   section p { margin: 0; line-height: 1.85; } h2 { font-size: clamp(1.2rem,2vw,1.55rem); }
   table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: .75rem .4rem; border-bottom: 1px solid var(--line); }
+  thead { background:#eae4d8; } th,td { padding-inline:.75rem; } td { font-variant-numeric:tabular-nums; }
   .links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; } a { text-decoration: underline; text-underline-offset: .22em; }
   @media(max-width: 680px) { section { grid-template-columns: 1fr; gap: .65rem; } }
 </style>

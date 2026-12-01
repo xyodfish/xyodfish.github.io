@@ -60,7 +60,7 @@ const labels = locale === 'zh'
         <a class="back" href={`${homeHref}#work`}><span aria-hidden="true">←</span>{labels.back}</a>
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">CASE {study.number} / {study.category}</p>
+            <p class="eyebrow">{study.category}</p>
             <h1>{study.title}</h1>
             <p class="summary">{study.summary}</p>
             {study.slug === "puppet" && <p><a href="#capture">{locale === "zh" ? "查看 PICO 骨架与 H2 回放" : "Explore the PICO and H2 replays"} ↓</a></p>}
@@ -106,7 +106,6 @@ const labels = locale === 'zh'
     <section class="section narrative">
       <div class="site-shell two-column">
         <div>
-          <p class="section-kicker">01 / {labels.overview}</p>
           <h2>{labels.overview}</h2>
         </div>
         <div class="prose">
@@ -115,7 +114,6 @@ const labels = locale === 'zh'
       </div>
       <div class="site-shell scope-grid">
         <div>
-          <p class="section-kicker">02 / {labels.scope}</p>
           <h2>{labels.scope}</h2>
         </div>
         <ol>
@@ -126,7 +124,6 @@ const labels = locale === 'zh'
 
     <section class="flow-section">
       <div class="site-shell">
-        <p class="section-kicker">03 / {labels.flow}</p>
         <h2>{labels.flow}</h2>
         <div class="flow-map" style={`--flow-count: ${study.flow.length}`}>
           {
@@ -144,7 +141,6 @@ const labels = locale === 'zh'
     <section class="section decisions">
       <div class="site-shell">
         <header class="section-head">
-          <p class="section-kicker">04 / {labels.decisions}</p>
           <h2>{labels.decisions}</h2>
         </header>
         <div class="decision-grid">
@@ -164,7 +160,6 @@ const labels = locale === 'zh'
     <section class="section evidence-section">
       <div class="site-shell">
         <header class="section-head inverse">
-          <p class="section-kicker">05 / {labels.evidence}</p>
           <h2>{labels.evidence}</h2>
         </header>
         <div class="evidence-grid">
@@ -192,7 +187,6 @@ const labels = locale === 'zh'
         <section class="section gallery-section">
           <div class="site-shell">
             <header class="section-head">
-              <p class="section-kicker">06 / {labels.gallery}</p>
               <h2>{labels.gallery}</h2>
             </header>
             <div class="gallery">
@@ -259,9 +253,9 @@ const labels = locale === 'zh'
   h1 {
     max-width: 11ch;
     margin: 1.15rem 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 5.8vw, 6rem);
-    font-weight: 720;
+    font-family: var(--font-editorial);
+    font-size: clamp(2.65rem, 4.8vw, 5.15rem);
+    font-weight: 500;
     letter-spacing: -0.065em;
     line-height: 0.94;
     text-wrap: balance;
@@ -288,7 +282,7 @@ const labels = locale === 'zh'
   }
 
   .hero-media video {
-    object-fit: cover;
+    object-fit: contain;
   }
 
   .hero-media.puppet video { aspect-ratio: 16 / 9; object-fit: contain; }
@@ -368,7 +362,7 @@ const labels = locale === 'zh'
     margin-top: 0.25rem;
     color: var(--paper-muted);
     font-family: var(--font-mono);
-    font-size: 0.52rem;
+    font-size: 0.72rem;
   }
 
   .narrative {
@@ -635,7 +629,7 @@ const labels = locale === 'zh'
   .gallery video {
     width: 100%;
     aspect-ratio: 4 / 3;
-    object-fit: cover;
+    object-fit: contain;
     background: var(--dark);
   }
 
