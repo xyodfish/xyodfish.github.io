@@ -1,0 +1,505 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { getNote, getNoteList, type NoteSlug } from '../content/notes';
+import type { Locale } from '../content/site';
+
+const { locale, slug } = Astro.props as { locale: Locale; slug: NoteSlug };
+const zh = locale === 'zh';
+const note = getNote(slug, locale);
+const allNotes = getNoteList(locale);
+const curIdx = allNotes.findIndex((item) => item.slug === slug);
+const nextNote = allNotes[(curIdx + 1) % allNotes.length];
+const path = `/notes/${slug}/`;
+const notesHome = zh ? '/notes/' : '/en/notes/';
+const headings = note.blocks.filter((b): b is Extract<typeof b, { type: 'h2' }> => b.type === 'h2');
+---
+
+<BaseLayout locale={locale} title={`${note.title} · xyodfish`} description={note.summary} alternateZhPath={path} alternateEnPath={`/en${path}`}>
+  <Header locale={locale} languageHref={zh ? `/en${path}` : path} />
+  <main id="content" class="article-page reading-paper">
+    <div class="site-shell article-shell">
+      <a class="back-link" href={notesHome}>← {zh ? '返回技术专栏' : 'Back to all notes'}</a>
+
+      <header class="article-head">
+        <div class="head-meta">
+          <span class="note-num">NOTE {note.number}</span>
+          <span class="note-tag">{note.tag}</span>
+          <span class="note-time">{note.date} · {note.readTime}</span>
+        </div>
+        <h1>{note.title}</h1>
+        <p class="subtitle">{note.subtitle}</p>
+      </header>
+
+      <div class="article-grid">
+        <article class="prose">
+          {note.blocks.map((block) => {
+            if (block.type === 'h2') {
+              return <h2 id={block.id}>{block.text}</h2>;
+            }
+            if (block.type === 'p') {
+              return <p>{block.text}</p>;
+            }
+            if (block.type === 'callout') {
+              return (
+                <aside class:list={['callout', `tone-${block.tone ?? 'cyan'}`]}>
+                  <strong>{block.label}</strong>
+                  <p>{block.text}</p>
+                </aside>
+              );
+            }
+            if (block.type === 'list') {
+              return (
+                <ul class="prose-list">
+                  {block.items.map((item) => <li>{item}</li>)}
+                </ul>
+              );
+            }
+            if (block.type === 'code') {
+              return (
+                <figure class="code-box">
+                  {block.caption && <figcaption>{block.caption}</figcaption>}
+                  <pre><code>{block.code}</code></pre>
+                </figure>
+              );
+            }
+            if (block.type === 'table') {
+              return (
+                <div class="table-card">
+                  <table>
+                    <caption>{block.caption}</caption>
+                    <thead>
+                      <tr>
+                        {block.headers.map((h) => <th scope="col">{h}</th>)}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {block.rows.map((row) => (
+                        <tr>
+                          <th scope="row">{row[0]}</th>
+                          {row.slice(1).map((cell) => <td>{cell}</td>)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              );
+            }
+          })}
+
+          <div class="article-footer">
+            {note.relatedHref && note.relatedLabel && (
+              <a class="paper-btn paper-btn-primary" href={note.relatedHref}>{note.relatedLabel} ↗</a>
+            )}
+            <a class="paper-btn paper-btn-ghost" href={notesHome}>{zh ? '查看全部专栏文章' : 'Browse all notes'}</a>
+          </div>
+
+          {nextNote && (
+            <a class="next-note" href={nextNote.href}>
+              <span class="next-label">{zh ? '下一篇专栏' : 'Next note'} · {nextNote.number}</span>
+              <strong>{nextNote.title} →</strong>
+            </a>
+          )}
+        </article>
+
+        {headings.length > 0 && (
+          <aside class="toc" aria-label={zh ? '文章目录' : 'Table of contents'}>
+            <p class="toc-title">{zh ? '目录' : 'ON THIS PAGE'}</p>
+            <ol>
+              {headings.map((h, i) => (
+                <li>
+                  <a href={`#${h.id}`}>
+                    <span>{String(i + 1).padStart(2, '0')}</span>
+                    <span>{h.text}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </aside>
+        )}
+      </div>
+    </div>
+  </main>
+  <Footer locale={locale} languageHref={zh ? `/en${path}` : path} />
+</BaseLayout>
+
+<style>
+  .article-page {
+    padding: clamp(6.4rem, 9vw, 7.8rem) 0 clamp(4.5rem, 7vw, 6.5rem);
+    min-height: 100vh;
+    background: #f6f6f2;
+    color: #1c2430;
+  }
+
+  .article-shell {
+    max-width: 70rem;
+  }
+
+  .back-link {
+    display: flex;
+    width: fit-content;
+    color: #526071;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    text-decoration: none;
+    margin-bottom: 1.6rem;
+    transition: color 180ms var(--ease);
+  }
+
+  .back-link:hover {
+    color: #0e7490;
+  }
+
+  .article-head {
+    max-width: 52rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(28, 36, 48, 0.14);
+  }
+
+  .head-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+    margin-bottom: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .note-num {
+    color: #0e7490;
+    background: rgba(14, 116, 144, 0.09);
+    border: 1px solid rgba(14, 116, 144, 0.22);
+    padding: 0.16rem 0.55rem;
+    border-radius: 5px;
+    font-weight: 600;
+  }
+
+  .note-tag {
+    color: #475569;
+    letter-spacing: 0.06em;
+  }
+
+  .note-time {
+    color: #64748b;
+  }
+
+  h1 {
+    margin: 0;
+    color: #111827;
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+    font-weight: 700;
+    line-height: 1.26;
+    letter-spacing: -0.02em;
+  }
+
+  .subtitle {
+    margin: 1rem 0 0;
+    color: #475569;
+    font-size: 1.08rem;
+    line-height: 1.78;
+  }
+
+  .article-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16.5rem;
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: start;
+    margin-top: 2.3rem;
+  }
+
+  .prose {
+    max-width: 46rem;
+  }
+
+  .prose h2 {
+    margin: 2.6rem 0 1rem;
+    color: #111827;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.05vw, 1.62rem);
+    font-weight: 650;
+    line-height: 1.35;
+    scroll-margin-top: 5.5rem;
+  }
+
+  .prose p {
+    margin: 0 0 1.3rem;
+    color: #273242;
+    font-size: 1.05rem;
+    line-height: 1.92;
+  }
+
+  .prose-list {
+    margin: 0.5rem 0 1.45rem;
+    padding-left: 1.35rem;
+    color: #273242;
+    font-size: 1.02rem;
+    line-height: 1.88;
+  }
+
+  .prose-list li {
+    margin-bottom: 0.7rem;
+  }
+
+  .prose-list li::marker {
+    color: #0e7490;
+  }
+
+  .callout {
+    margin: 1.85rem 0;
+    padding: 1.25rem 1.45rem;
+    border-radius: 10px;
+    border: 1px solid rgba(14, 116, 144, 0.22);
+    border-left: 3px solid #0e7490;
+    background: #eef6f8;
+  }
+
+  .callout.tone-amber {
+    border-color: rgba(180, 105, 14, 0.24);
+    border-left-color: #b4690e;
+    background: #fbf5eb;
+  }
+
+  .callout strong {
+    display: block;
+    color: #0e7490;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.45rem;
+  }
+
+  .callout.tone-amber strong {
+    color: #9a570a;
+  }
+
+  .callout p {
+    margin: 0;
+    color: #1f2937;
+    font-size: 0.98rem;
+    line-height: 1.8;
+  }
+
+  .code-box {
+    margin: 1.85rem 0;
+    border: 1px solid rgba(15, 23, 42, 0.14);
+    border-radius: 12px;
+    background: #111827;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+
+  .code-box figcaption {
+    padding: 0.72rem 1.15rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(255, 255, 255, 0.03);
+    color: #93c5fd;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .code-box pre {
+    margin: 0;
+    padding: 1.15rem 1.25rem;
+    overflow-x: auto;
+    color: #e5eef8;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    line-height: 1.68;
+  }
+
+  .table-card {
+    margin: 1.9rem 0;
+    border: 1px solid rgba(28, 36, 48, 0.12);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+  }
+
+  caption {
+    padding: 0.9rem 1.15rem;
+    text-align: left;
+    color: #0e7490;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(28, 36, 48, 0.1);
+    background: #f8fafb;
+  }
+
+  thead th {
+    padding: 0.82rem 1.05rem;
+    text-align: left;
+    color: #526071;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    border-bottom: 1px solid rgba(28, 36, 48, 0.12);
+    background: #fbfbfa;
+  }
+
+  tbody th,
+  tbody td {
+    padding: 0.88rem 1.05rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(28, 36, 48, 0.08);
+    line-height: 1.58;
+  }
+
+  tbody th {
+    color: #111827;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  tbody td {
+    color: #334155;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .article-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2.6rem;
+    padding-top: 1.8rem;
+    border-top: 1px solid rgba(28, 36, 48, 0.12);
+  }
+
+  .paper-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.68rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 180ms var(--ease);
+  }
+
+  .paper-btn-primary {
+    color: #ffffff;
+    background: #0e7490;
+    border: 1px solid #0e7490;
+  }
+
+  .paper-btn-primary:hover {
+    background: #0c5e75;
+    border-color: #0c5e75;
+  }
+
+  .paper-btn-ghost {
+    color: #1f2937;
+    background: #ffffff;
+    border: 1px solid rgba(28, 36, 48, 0.18);
+  }
+
+  .paper-btn-ghost:hover {
+    border-color: #0e7490;
+    color: #0e7490;
+  }
+
+  .next-note {
+    display: block;
+    margin-top: 1.5rem;
+    padding: 1.3rem 1.5rem;
+    border: 1px solid rgba(28, 36, 48, 0.12);
+    border-radius: 12px;
+    background: #ffffff;
+    text-decoration: none;
+    transition: border-color 180ms var(--ease), transform 180ms var(--ease), box-shadow 180ms var(--ease);
+  }
+
+  .next-note:hover {
+    border-color: rgba(14, 116, 144, 0.42);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  .next-label {
+    display: block;
+    color: #0e7490;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+
+  .next-note strong {
+    color: #111827;
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+  }
+
+  .toc {
+    position: sticky;
+    top: 6rem;
+    padding: 1.2rem 1.25rem;
+    border: 1px solid rgba(28, 36, 48, 0.1);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  }
+
+  .toc-title {
+    margin: 0 0 0.85rem;
+    color: #0e7490;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+  }
+
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .toc a {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: 0.35rem;
+    color: #475569;
+    font-size: 0.86rem;
+    line-height: 1.48;
+    text-decoration: none;
+    transition: color 160ms var(--ease);
+  }
+
+  .toc a span:first-child {
+    color: #94a3b8;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+  }
+
+  .toc a:hover {
+    color: #0e7490;
+  }
+
+  @media (max-width: 960px) {
+    .article-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .toc {
+      display: none;
+    }
+  }
+</style>

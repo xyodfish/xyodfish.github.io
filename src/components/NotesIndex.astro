@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { getNoteList } from '../content/notes';
+import type { Locale } from '../content/site';
+
+const { locale } = Astro.props as { locale: Locale };
+const zh = locale === 'zh';
+const path = '/notes/';
+const notes = getNoteList(locale);
+const title = zh ? '工程专栏 · 机器人运动与控制笔记' : 'Engineering Notes · Robot Motion & Control';
+const description = zh
+  ? '基于 Unitree G1 / H2 真实实验与代码复盘：Sim2Real 日志诊断、重定向取舍、多策略公平评测、HQP 与 RL 的工程边界。'
+  : 'First-hand robotics notes grounded in Unitree G1 / H2 code and experiments: Sim2Real log diagnosis, retargeting trade-offs, fair multi-policy evaluation, and HQP vs RL boundaries.';
+---
+
+<BaseLayout locale={locale} title={`${title} · xyodfish`} description={description} alternateZhPath={path} alternateEnPath={`/en${path}`}>
+  <Header locale={locale} languageHref={zh ? `/en${path}` : path} />
+  <main id="content" class="notes-page reading-paper">
+    <div class="site-shell notes-shell">
+      <a class="back-link" href={zh ? '/' : '/en/'}>← {zh ? '返回首页' : 'Back to home'}</a>
+
+      <header class="notes-head">
+        <p class="paper-kicker">{zh ? 'ENGINEERING NOTES · 技术专栏' : 'ENGINEERING NOTES'}</p>
+        <h1>{zh ? '不写正确废话，只记真实踩过的坑和取舍。' : 'Field notes from real runs, trade-offs, and failed assumptions.'}</h1>
+        <p class="lead">
+          {zh
+            ? '这里收的是从真实日志、受控回放和 C++ / MuJoCo 代码里长出来的笔记——涵盖实机偏差定位、在线重定向取舍、多策略 Sim2Sim 公平横评、传统 HQP/TSID 与 RL 的分工边界，以及世界模型残差消融。'
+            : 'Notes distilled directly from walk logs, controlled MuJoCo ablations, and C++ runtimes—covering Sim2Real debugging, retargeting trade-offs, multi-policy benchmarking, and where classical HQP meets whole-body RL.'}
+        </p>
+      </header>
+
+      <ol class="note-list">
+        {notes.map((note) => (
+          <li>
+            <a class="note-card" href={note.href}>
+              <div class="note-meta">
+                <span class="note-num">{note.number}</span>
+                <span class="note-tag">{note.tag}</span>
+                <span class="note-time">{note.date} · {note.readTime}</span>
+              </div>
+              <h2>{note.title}</h2>
+              <p>{note.summary}</p>
+              <span class="read-more">{zh ? '阅读全文' : 'Read note'} →</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </main>
+  <Footer locale={locale} languageHref={zh ? `/en${path}` : path} />
+</BaseLayout>
+
+<style>
+  .notes-page {
+    padding: clamp(6.4rem, 9vw, 7.8rem) 0 clamp(4.5rem, 7vw, 6.5rem);
+    min-height: 100vh;
+    background: #f6f6f2;
+    color: #1c2430;
+  }
+
+  .notes-shell {
+    max-width: 60rem;
+  }
+
+  .back-link {
+    display: flex;
+    width: fit-content;
+    color: #526071;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    text-decoration: none;
+    margin-bottom: 1.6rem;
+    transition: color 180ms var(--ease);
+  }
+
+  .back-link:hover {
+    color: #0e7490;
+  }
+
+  .notes-head {
+    padding-bottom: 2.2rem;
+    border-bottom: 1px solid rgba(28, 36, 48, 0.14);
+  }
+
+  .paper-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.85rem;
+    color: #0e7490;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+  }
+
+  .paper-kicker::before {
+    content: '';
+    width: 3px;
+    height: 0.9em;
+    border-radius: 2px;
+    background: #0e7490;
+  }
+
+  h1 {
+    margin: 0;
+    color: #111827;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.4vw, 2.9rem);
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+  }
+
+  .lead {
+    max-width: 46rem;
+    margin: 1rem 0 0;
+    color: #475569;
+    font-size: 1.04rem;
+    line-height: 1.82;
+  }
+
+  .note-list {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .note-card {
+    display: block;
+    padding: 1.65rem 1.85rem;
+    border: 1px solid rgba(28, 36, 48, 0.1);
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    text-decoration: none;
+    transition:
+      transform 200ms var(--ease),
+      border-color 200ms var(--ease),
+      box-shadow 200ms var(--ease);
+  }
+
+  .note-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(14, 116, 144, 0.36);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+  }
+
+  .note-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 0.95rem;
+    margin-bottom: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .note-num {
+    color: #0e7490;
+    background: rgba(14, 116, 144, 0.09);
+    border: 1px solid rgba(14, 116, 144, 0.2);
+    padding: 0.14rem 0.5rem;
+    border-radius: 5px;
+    font-weight: 600;
+  }
+
+  .note-tag {
+    color: #475569;
+    letter-spacing: 0.06em;
+  }
+
+  .note-time {
+    margin-left: auto;
+    color: #64748b;
+  }
+
+  h2 {
+    margin: 0;
+    color: #111827;
+    font-family: var(--font-display);
+    font-size: clamp(1.24rem, 2.1vw, 1.54rem);
+    font-weight: 650;
+    line-height: 1.38;
+  }
+
+  .note-card:hover h2 {
+    color: #0e7490;
+  }
+
+  .note-card p {
+    margin: 0.75rem 0 0;
+    color: #475569;
+    font-size: 0.96rem;
+    line-height: 1.78;
+  }
+
+  .read-more {
+    display: inline-block;
+    margin-top: 1rem;
+    color: #0e7490;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .note-card {
+      padding: 1.3rem 1.25rem;
+    }
+
+    .note-time {
+      margin-left: 0;
+    }
+  }
+</style>

@@ -9,62 +9,378 @@ import type { Locale } from '../content/site';
 const { locale, slug } = Astro.props as { locale: Locale; slug: FieldSlug };
 const zh = locale === 'zh';
 const item = fieldCase(slug, locale);
-const featured = selectedProjects(locale).find(project => project.slug === slug);
+const featured = selectedProjects(locale).find((project) => project.slug === slug);
 const path = `/work/${slug}/`;
 const home = zh ? '/' : '/en/';
 const tracking = slug === 'h2-anybody' || slug === 'h2-metatron';
-const finding = slug === 'h2-anybody'
-  ? (zh ? '加入关节修正后，站立饮水的五点平均误差从 21.8 降到 7.1 厘米。直行几乎持平，跑步机上误差增大。' : 'Joint corrections reduced mean five-point error from 21.8 to 7.1 cm during a standing drink. Straight walking barely changed and treadmill error increased.')
-  : (zh ? '9k 学生完成了全部 4 个站立伸手目标。六条留出直行中，只有一条按标准评估走满 3 秒。' : 'The 9k student completed all four standing reaches. Only one of six held-out straight walks lasted three seconds under standard evaluation.');
+const finding =
+  slug === 'h2-anybody'
+    ? zh
+      ? '加入关节修正后，站立饮水的五点平均误差从 21.8 降到 7.1 厘米。直行几乎持平，跑步机上误差增大。'
+      : 'Joint corrections reduced mean five-point error from 21.8 to 7.1 cm during a standing drink. Straight walking barely changed and treadmill error increased.'
+    : zh
+      ? '9k 学生完成了全部 4 个站立伸手目标。六条留出直行中，只有一条按标准评估走满 3 秒。'
+      : 'The 9k student completed all four standing reaches. Only one of six held-out straight walks lasted three seconds under standard evaluation.';
 ---
+
 <BaseLayout locale={locale} title={`${item.title} · xyodfish`} description={item.lead} alternateZhPath={path} alternateEnPath={`/en${path}`}>
   <Header locale={locale} languageHref={zh ? `/en${path}` : path} />
-  <main id="content" class="site-shell">
-    <a href={home + (slug === 'motionbridge' ? '#systems-title' : slug === 'causal-motion-retargeting' ? '#work' : '#cartesian-control')}>← {zh ? '返回项目' : 'Back to projects'}</a>
-    <h1>{item.title}</h1><p class="lead">{item.lead}</p>
-    {featured && <aside class="overview"><div><strong>{zh ? '我的贡献' : 'My contribution'}</strong><p>{featured.role}</p></div>
-      <div><strong>{zh ? '验证结果' : 'Validation'}</strong><p>{featured.result}</p></div>
-      <a href="#technical">{zh ? '技术报告' : 'Technical report'} ↓</a></aside>}
-    <figure id="video" class:list={{tracking}}>
-      <video controls playsinline preload="metadata" poster={`/media/${item.poster}`} aria-label={item.title}>
-        <source src={`/media/${item.media}.mp4`} type="video/mp4" />
-      </video>
-      <figcaption>
-        {tracking && <h2>{zh ? '固定起点的评估' : 'Fixed-start evaluation'}</h2>}
-        {tracking && <p class="finding">{finding}</p>}
-        <p>{item.caption}</p>
-      </figcaption>
-    </figure>
-    {item.sections.map(([heading, body], i) => <section id={i === 0 ? "technical" : undefined}><h2>{heading}</h2><div><p>{body}</p>
-      {slug === 'motionbridge' && i === 1 && <a href="/media/motionbridge-timeline.webp"><img loading="lazy" src="/media/motionbridge-timeline.webp" alt={zh ? 'G1 行走回放的时间轴和逐帧控件，可点开原图' : 'Open the full-size MotionBridge timeline and frame controls'} /></a>}
-    </div></section>)}
-    {item.table.length > 0 && <table><thead><tr>{item.table[0].map(col => <th scope="col">{col}</th>)}</tr></thead><tbody>{item.table.slice(1).map(row => <tr><th scope="row">{row[0]}</th>{row.slice(1).map(col => <td>{col}</td>)}</tr>)}</tbody></table>}
-    {slug === 'h2-anybody' && <a href={home+'notes/world-model-residual/'}>{zh ? '研究笔记 · 世界模型修正何时有效？' : 'Research note · When does the residual help?'} →</a>}
-    <div class="links">{slug === 'h2-anybody' && <a href="https://github.com/hazel-hammer/Anybody">{zh ? '原始 AnyBody 方法' : 'Original AnyBody framework'} ↗</a>}{item.sources.map(([label, url]) => <a href={url}>{label} ↗</a>)}</div>
+  <main id="content" class="field-page grid-backdrop">
+    <div class="site-shell field-shell">
+      <a class="back-link" href={`${home}#work`}>← {zh ? '返回核心系统' : 'Back to systems'}</a>
+
+      <header class="field-head">
+        <p class="section-kicker">{item.category}</p>
+        <h1>{item.title}</h1>
+        <p class="lead">{item.lead}</p>
+      </header>
+
+      {featured && (
+        <aside class="overview-bar">
+          <div>
+            <strong>{zh ? '我的贡献' : 'My contribution'}</strong>
+            <p>{featured.role}</p>
+          </div>
+          <div>
+            <strong>{zh ? '验证结果' : 'Validation'}</strong>
+            <p>{featured.result}</p>
+          </div>
+          <a class="btn btn-ghost" href="#technical">{zh ? '技术详情' : 'Technical details'} ↓</a>
+        </aside>
+      )}
+
+      <figure id="video" class:list={['video-stage', { tracking }]}>
+        <div class="video-bezel">
+          <video controls playsinline preload="metadata" poster={`/media/${item.poster}`} aria-label={item.title}>
+            <source src={`/media/${item.media}.mp4`} type="video/mp4" />
+          </video>
+        </div>
+        <figcaption>
+          {tracking && <h2>{zh ? '固定起点评估摘要' : 'Fixed-start evaluation'}</h2>}
+          {tracking && <p class="finding">{finding}</p>}
+          <p>{item.caption}</p>
+        </figcaption>
+      </figure>
+
+      <div class="report-body" id="technical">
+        {item.sections.map(([heading, body], i) => (
+          <section class="report-row">
+            <h2>
+              <span class="row-num">{String(i + 1).padStart(2, '0')}</span>
+              <span>{heading}</span>
+            </h2>
+            <div class="row-content">
+              <p>{body}</p>
+              {slug === 'motionbridge' && i === 1 && (
+                <a class="timeline-shot" href="/media/motionbridge-timeline.webp">
+                  <img
+                    loading="lazy"
+                    src="/media/motionbridge-timeline.webp"
+                    alt={zh ? 'G1 行走回放的时间轴和逐帧控件，可点开原图' : 'Open the full-size MotionBridge timeline and frame controls'}
+                  />
+                </a>
+              )}
+            </div>
+          </section>
+        ))}
+      </div>
+
+      {item.table.length > 0 && (
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                {item.table[0].map((col) => (
+                  <th scope="col">{col}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {item.table.slice(1).map((row) => (
+                <tr>
+                  <th scope="row">{row[0]}</th>
+                  {row.slice(1).map((col) => (
+                    <td>{col}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <div class="action-bar">
+        {slug === 'h2-anybody' && (
+          <a class="btn btn-primary" href={`${home}notes/world-model-residual/`}>
+            {zh ? '研究笔记 · 世界模型修正何时有效？' : 'Research note · When does the residual help?'} →
+          </a>
+        )}
+        {slug === 'h2-anybody' && (
+          <a class="btn btn-ghost" href="https://github.com/hazel-hammer/Anybody" target="_blank" rel="noopener noreferrer">
+            {zh ? '原始 AnyBody 方法' : 'Original AnyBody framework'} ↗
+          </a>
+        )}
+        {item.sources.map(([label, url]) => (
+          <a
+            class="btn btn-ghost"
+            href={url}
+            target={url.startsWith('http') ? '_blank' : undefined}
+            rel={url.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >
+            {label} ↗
+          </a>
+        ))}
+      </div>
+    </div>
   </main>
   <Footer locale={locale} languageHref={zh ? `/en${path}` : path} />
 </BaseLayout>
+
 <style>
-  .overview {display:grid;grid-template-columns:1fr 1fr auto;gap:1.25rem;padding:1rem 0;border-block:1px solid var(--line-strong);align-items:start}
-  .overview p {margin:.25rem 0 0}.overview strong {color:var(--accent)}#technical {scroll-margin-top:5rem}
-  @media(max-width:720px){.overview{grid-template-columns:1fr}}
-  main { padding-block: 7rem 5rem; max-width: 68rem; }
-  h1 { margin: 2rem 0 .6rem; font: 500 clamp(2.65rem,6.7vw,5.7rem)/1.05 var(--font-editorial); letter-spacing: -.055em; }
-  .lead { font-size: clamp(1.05rem,2vw,1.5rem); line-height: 1.6; }
-  figure { scroll-margin-top: 5rem; margin: 2rem 0 3rem; }
-  video, img { display: block; width: 100%; height: auto; border-radius: 2px; }
-  img { margin-top: 1rem; max-width: 390px; }
-  figcaption { margin-top: .7rem; color: var(--muted); line-height: 1.6; }
-  figcaption p {margin:0}
-  .tracking {display:grid;grid-template-columns:minmax(0,2.3fr) minmax(13rem,1fr);align-items:center;gap:clamp(1rem,3vw,2.5rem)}
-  .tracking figcaption {border-top:2px solid var(--accent);padding-top:1rem;margin:0}
-  .tracking h2 {margin:0;font-size:1.15rem;color:var(--ink)}
-  .finding {font-size:1.05rem;color:var(--ink);margin:.65rem 0 1rem}
-  @media(max-width:780px){.tracking{grid-template-columns:1fr}}
-  section { border-top: 1px solid var(--line-strong); padding: clamp(1.6rem,4vw,3rem) 0; display: grid; grid-template-columns: 1fr 1.8fr; gap: 2rem; }
-  section p { margin: 0; line-height: 1.85; } h2 { font-size: clamp(1.2rem,2vw,1.55rem); }
-  table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: .75rem .4rem; border-bottom: 1px solid var(--line); }
-  thead { background:#eae4d8; } th,td { padding-inline:.75rem; } td { font-variant-numeric:tabular-nums; }
-  .links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; } a { text-decoration: underline; text-underline-offset: .22em; }
-  @media(max-width: 680px) { section { grid-template-columns: 1fr; gap: .65rem; } }
+  .field-page {
+    padding: clamp(6.4rem, 9vw, 7.8rem) 0 clamp(4rem, 7vw, 6rem);
+    min-height: 100vh;
+  }
+
+  .field-shell {
+    max-width: 72rem;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    text-decoration: none;
+    margin-bottom: 1.8rem;
+    transition: color 180ms var(--ease);
+  }
+
+  .back-link:hover {
+    color: var(--obs-cyan);
+  }
+
+  .field-head h1 {
+    margin: 0;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.16;
+  }
+
+  .lead {
+    max-width: 48rem;
+    margin: 1rem 0 0;
+    color: var(--ink-soft);
+    font-size: 1.08rem;
+    line-height: 1.78;
+  }
+
+  .overview-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 1.25rem 2rem;
+    align-items: center;
+    margin-top: 2rem;
+    padding: 1.25rem 1.45rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(11, 17, 27, 0.84);
+  }
+
+  .overview-bar strong {
+    display: block;
+    color: var(--obs-cyan);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.35rem;
+  }
+
+  .overview-bar p {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.94rem;
+    line-height: 1.62;
+  }
+
+  .video-stage {
+    scroll-margin-top: 5.5rem;
+    margin: 2.2rem 0 3rem;
+  }
+
+  .video-bezel {
+    border: 1px solid rgba(154, 180, 212, 0.22);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #04070c;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+  }
+
+  .video-bezel video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    display: block;
+    background: #04070c;
+  }
+
+  figcaption {
+    margin-top: 0.95rem;
+    color: var(--ink-soft);
+    font-size: 0.94rem;
+    line-height: 1.68;
+  }
+
+  figcaption p {
+    margin: 0;
+  }
+
+  .tracking {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(15rem, 1fr);
+    align-items: start;
+    gap: 1.5rem 2.2rem;
+  }
+
+  .tracking figcaption {
+    margin: 0;
+    padding: 1.25rem 1.35rem;
+    border: 1px solid rgba(56, 232, 248, 0.26);
+    border-radius: var(--radius);
+    background: rgba(11, 17, 27, 0.88);
+  }
+
+  .tracking h2 {
+    margin: 0 0 0.6rem;
+    color: var(--obs-cyan);
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .finding {
+    color: #ffffff;
+    font-size: 0.98rem;
+    font-weight: 500;
+    margin: 0 0 0.85rem;
+    line-height: 1.68;
+  }
+
+  .report-body {
+    scroll-margin-top: 5.5rem;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .report-row {
+    display: grid;
+    grid-template-columns: minmax(14rem, 0.85fr) minmax(0, 1.85fr);
+    gap: 1.25rem 2.5rem;
+    padding: clamp(1.75rem, 3.5vw, 2.6rem) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .report-row h2 {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+
+  .row-num {
+    color: var(--obs-cyan);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .row-content p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.82;
+  }
+
+  .timeline-shot {
+    display: inline-block;
+    margin-top: 1.15rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    overflow: hidden;
+    max-width: 440px;
+  }
+
+  .table-card {
+    margin: 2.2rem 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: rgba(11, 17, 27, 0.88);
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+  }
+
+  thead {
+    background: rgba(56, 232, 248, 0.08);
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 0.9rem 1.15rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  thead th {
+    color: var(--obs-cyan-soft);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  tbody th {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  tbody td {
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 820px) {
+    .overview-bar,
+    .tracking,
+    .report-row {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>

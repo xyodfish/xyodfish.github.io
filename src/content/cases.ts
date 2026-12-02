@@ -39,9 +39,9 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
       metaDescription: 'PUPPET 将视觉、动捕和动作回放接入同一套遥操作流程，并支持替换机器人与动作重定向方法。',
       summary: '操作者在深度相机前抬手。PUPPET 读取腕部和肘部的空间位置，用逆运动学求出 G1 右臂的关节目标。画面中可以直接对照人的手臂与机器人模型的响应。',
       heroMedia: {
-        src: '/media/vision-teleop.mp4',
-        alt: 'RealSense 与 MediaPipe 驱动 G1 右臂',
-        caption: '左侧是 G1 模型，右侧是 RealSense 画面与人体关键点。先看腕部移动，再看机器人肘部怎样配合。',
+        src: '/media/showreel/clips/puppet-suite.mp4',
+        alt: 'PUPPET 四源热插拔遥操：RGB-D 相机、Noitom 惯捕、PICO VR 24 关节驱动 G1 与手柄协同',
+        caption: '同一套 PrimitiveFrame 架构串联 RGB-D 视觉右臂、Noitom 全身惯捕、PICO VR 24 关节同步驱动 G1 以及手柄+视觉多设备协同。',
       },
       facts: [
         { value: 'G1 / H2', label: '机器人平台' },
@@ -110,9 +110,9 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
       summary: '这个项目的主体不是把现成模型接进控制器，而是从动作数据开始，设计并训练一套能在 50 Hz 下跟随全身参考的 H2 策略，再用独立运行时验证训练结果。',
       repository: 'https://github.com/xyodfish/h2-gmt-impl',
       heroMedia: {
-        src: '/media/h2-gmt-showcase.mp4',
-        alt: 'H2 多风格全身跟踪',
-        caption: 'H2 GMT 276.5k · 投掷、开合跳、俯身搬箱、倒走、蹲起、纵跳。紫色为参考，原色为策略。',
+        src: '/media/showreel/clips/h2-rl-suite.mp4',
+        alt: 'H2 31 自由度全身闭环跟踪',
+        caption: 'H2 GMT 276.5k · 31 自由度全身闭环回放（银甲为策略实际执行，青影为全身参考，0.0477 rad RMSE）。',
       },
       facts: [
         { value: '2,810', label: '训练动作' },
@@ -183,9 +183,9 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
       summary: '这不是挑一个演示动作训到能跑，而是把 2,730 条动作放进同一个训练任务，再用独立动作集检查姿态、移动、接触和稳定性是否真的同时成立。',
       repository: 'https://github.com/xyodfish/g1-gmt-impl',
       heroMedia: {
-        src: '/media/g1-gmt-showcase.mp4?v=2e6af26ac31a',
-        alt: 'G1 策略跟随多种全身动作参考',
-        caption: 'G1 TCN v2.1 90k · 舞步、转向、搬举、开合跳与踢腿、拉伸、低姿行走与跳起。紫色为参考，原色为策略。',
+        src: '/media/showreel/clips/g1-rl-suite.mp4',
+        alt: 'G1 策略跟随训练外全身动作参考',
+        caption: 'G1 TCN v2.1 90k · 训练外 135° 行走转向（3.8 cm）与高频弹跳（2.5 cm / 0.068 rad）。银甲为策略，青影为参考。',
       },
       facts: [
         { value: '2,730', label: '统一训练动作' },
@@ -325,9 +325,9 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
       metaDescription: 'PUPPET brings vision, mocap, and recorded motion into one teleoperation flow with replaceable robots and retargeting methods.',
       summary: 'An operator raises a hand in front of a depth camera. PUPPET takes the 3D wrist and elbow measurements and solves for G1 right-arm joint targets. The recording shows the operator and the robot model side by side.',
       heroMedia: {
-        src: '/media/vision-teleop.mp4',
-        alt: 'RealSense and MediaPipe driving a G1 right arm',
-        caption: 'G1 model on the left, RealSense video and tracked landmarks on the right. Follow the wrist, then watch the robot elbow adapt.',
+        src: '/media/showreel/clips/puppet-suite.mp4',
+        alt: 'PUPPET pluggable teleoperation across RGB-D camera, Noitom mocap, PICO VR to G1, and gamepad fusion',
+        caption: 'One PrimitiveFrame runtime across live RGB-D arm IK, Noitom full-body retargeting, 24-joint PICO VR driving G1, and gamepad + vision fusion.',
       },
       facts: [
         { value: 'G1 / H2', label: 'Robot platforms' },
@@ -375,9 +375,9 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
       summary: 'The core work was not wiring an existing model into a controller. It began with motion data and produced a 50 Hz H2 tracker through task design, training, and systematic evaluation, followed by independent runtime validation.',
       repository: 'https://github.com/xyodfish/h2-gmt-impl',
       heroMedia: {
-        src: '/media/h2-gmt-showcase.mp4',
-        alt: 'H2 multi-style whole-body tracking',
-        caption: 'H2 GMT 276.5k · throwing, jumping jacks, a box pickup motion, backward walking, crouching, and a vertical jump. Purple shows the reference motion.',
+        src: '/media/showreel/clips/h2-rl-suite.mp4',
+        alt: 'H2 31-DoF closed-loop whole-body tracking',
+        caption: 'H2 GMT 276.5k · 31-DoF closed-loop tracking in MuJoCo (silver titanium: executed policy, cyan ghost: full-body reference, 0.0477 rad RMSE).',
       },
       facts: [
         { value: '2,810', label: 'Training motions' },
@@ -427,9 +427,9 @@ export const caseStudies: Record<Locale, Record<CaseSlug, CaseStudy>> = {
       summary: 'Rather than train one polished demo, this project puts 2,730 motions into a single task and uses a separate motion suite to test whether pose, movement, contact, and stability hold together.',
       repository: 'https://github.com/xyodfish/g1-gmt-impl',
       heroMedia: {
-        src: '/media/g1-gmt-showcase.mp4?v=2e6af26ac31a',
-        alt: 'G1 policy following varied whole-body motion references',
-        caption: 'G1 TCN v2.1 90k · dance, turning, lifting, jumping jacks with a kick, stretching, and crouch walking into a jump. Purple shows the reference motion.',
+        src: '/media/showreel/clips/g1-rl-suite.mp4',
+        alt: 'G1 policy following held-out whole-body motion references',
+        caption: 'G1 TCN v2.1 90k · held-out 135° walk-turn (3.8 cm) and dynamic hopping (2.5 cm / 0.068 rad). Silver titanium: policy, cyan ghost: reference.',
       },
       facts: [
         { value: '2,730', label: 'Motions in one training set' },

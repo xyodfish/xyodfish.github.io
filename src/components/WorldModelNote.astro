@@ -1,28 +1,302 @@
 ---
-import PortfolioSection from './PortfolioSection.astro';
-import type {Locale} from '../content/site';
-const {locale} = Astro.props as {locale:Locale};
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import type { Locale } from '../content/site';
+
+const { locale } = Astro.props as { locale: Locale };
 const zh = locale === 'zh';
 const base = zh ? '/' : '/en/';
-const title = zh?'世界模型训练的动作修正，在哪些动作上有效？':'When does a world-model-trained correction help?';
+const path = '/notes/world-model-residual/';
+const title = zh ? '世界模型训练的动作修正，在哪些动作上有效？' : 'When does a world-model-trained correction help?';
 ---
-<PortfolioSection {locale} {title} path="/notes/world-model-residual/" description={title}>
-  <article class="site-shell">
-    <p class="lead">{zh?'H2 站立饮水时更接近目标，走直线时几乎没有变化。要判断修正值不值得用，需要把它放回相同的起点，逐个动作对照。':'H2 tracked a standing drink more closely, while a straight walk barely changed. Testing the correction meant replaying each motion from the same starting state.'}</p>
-    <h2>{zh?'怎么比':'The comparison'}</h2>
-    <p>{zh?'Stage 2 的 160k 学生直接输出关节动作。Stage 3 保留基础动作，用可微世界模型训练小幅残差，取 12k 权重回到 MuJoCo 测。两种策略各回放同一组 13 段动作，骨盆、双手和双脚目标全部开启。每段三秒，对每帧五个点的三维距离取平均，再沿时间平均。':'The Stage 2 student at 160k outputs joint actions directly. Stage 3 keeps those actions and learns a residual through a differentiable world model. The 12k correction was tested back in MuJoCo. Both policies replayed the same 13 motions with all five targets enabled. Each three-second score averages the 3D distances across the five points and over time.'}</p>
-    <table><caption>{zh?'三个对照片段的平均位置误差（厘米）':'Mean position error in three clips (cm)'}</caption><thead><tr><th>{zh?'动作':'Motion'}</th><th>Stage 2</th><th>Stage 3</th></tr></thead><tbody>
-    {[[zh?'站立饮水':'Standing drink','21.8','7.1'],[zh?'直行':'Straight walk','23.8','23.7'],[zh?'跑步机':'Treadmill','60.8','79.1']].map(([motion,a,b])=><tr><th scope="row">{motion}</th><td>{a}</td><td>{b}</td></tr>)}
-    </tbody></table>
-    <h2>{zh?'这影响了哪个决定':'What changed as a result'}</h2>
-    <p>{zh?'保留 Stage 2 作为五点控制基线，Stage 3 留作实验对照。三个片段的改善方向不一致，且每条动作每个策略只回放一次。要解释跑步机片段的退化，还需检查首次偏离的时刻，对照世界模型和 MuJoCo 在换脚前后的预测。':'Stage 2 was retained as the five-target baseline and Stage 3 as an experimental comparison. The direction of change differed across these clips, with one replay per motion and policy. Explaining the treadmill regression would require locating the first divergence and comparing predicted and simulated motion around the support change.'}</p>
-    <footer><a href={base+'work/h2-anybody/#video'}>{zh?'查看五点跟踪回放':'Watch the tracking replay'} ↗</a><a href="https://github.com/xyodfish/h2-anybody#readme">{zh?'实验记录与片段清单':'Experiment record and clip manifest'} ↗</a></footer>
-  </article>
-</PortfolioSection>
+
+<BaseLayout locale={locale} title={`${title} · xyodfish`} description={title} alternateZhPath={path} alternateEnPath={`/en${path}`}>
+  <Header locale={locale} languageHref={zh ? `/en${path}` : path} />
+  <main id="content" class="note-page reading-paper">
+    <div class="site-shell note-shell">
+      <a class="back-link" href={`${base}notes/`}>← {zh ? '返回技术专栏' : 'Back to all notes'}</a>
+      <header class="note-head">
+        <div class="head-meta">
+          <span class="note-num">NOTE 05</span>
+          <span class="note-tag">WORLD MODEL · H2 ANYBODY</span>
+        </div>
+        <h1>{title}</h1>
+        <p class="lead">
+          {zh
+            ? 'H2 站立饮水时更接近目标，走直线时几乎没有变化。要判断修正值不值得用，需要把它放回相同的起点，逐个动作对照。'
+            : 'H2 tracked a standing drink more closely, while a straight walk barely changed. Testing the correction meant replaying each motion from the same starting state.'}
+        </p>
+      </header>
+
+      <article class="note-body">
+        <h2>{zh ? '实验设定与对比方法' : 'The comparison'}</h2>
+        <p>
+          {zh
+            ? 'Stage 2 的 160k 学生直接输出关节动作。Stage 3 保留基础动作，用可微世界模型训练小幅残差，取 12k 权重回到 MuJoCo 测。两种策略各回放同一组 13 段动作，骨盆、双手和双脚目标全部开启。每段三秒，对每帧五个点的三维距离取平均，再沿时间平均。'
+            : 'The Stage 2 student at 160k outputs joint actions directly. Stage 3 keeps those actions and learns a residual through a differentiable world model. The 12k correction was tested back in MuJoCo. Both policies replayed the same 13 motions with all five targets enabled. Each three-second score averages the 3D distances across the five points and over time.'}
+        </p>
+
+        <div class="table-card">
+          <table>
+            <caption>{zh ? '三个对照片段的五点平均位置误差（cm）' : 'Mean five-point position error across three clips (cm)'}</caption>
+            <thead>
+              <tr>
+                <th>{zh ? '动作' : 'Motion'}</th>
+                <th>Stage 2 · 160k</th>
+                <th>Stage 3 · 12k</th>
+                <th>{zh ? '变化' : 'Delta'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">{zh ? '站立饮水' : 'Standing drink'}</th>
+                <td>21.8 cm</td>
+                <td class="good">7.1 cm</td>
+                <td class="good">−67.4%</td>
+              </tr>
+              <tr>
+                <th scope="row">{zh ? '直行' : 'Straight walk'}</th>
+                <td>23.8 cm</td>
+                <td>23.7 cm</td>
+                <td>−0.4%</td>
+              </tr>
+              <tr>
+                <th scope="row">{zh ? '跑步机' : 'Treadmill'}</th>
+                <td>60.8 cm</td>
+                <td class="warn">79.1 cm</td>
+                <td class="warn">+30.1%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="conclusion-box">
+          <h2>{zh ? '这影响了哪个工程决定' : 'What changed as a result'}</h2>
+          <p>
+            {zh
+              ? '保留 Stage 2 作为五点控制基线，Stage 3 留作实验对照。三个片段的改善方向不一致，且每条动作每个策略只回放一次。要解释跑步机片段的退化，还需检查首次偏离的时刻，对照世界模型和 MuJoCo 在换脚前后的预测。'
+              : 'Stage 2 was retained as the five-target baseline and Stage 3 as an experimental comparison. The direction of change differed across these clips, with one replay per motion and policy. Explaining the treadmill regression would require locating the first divergence and comparing predicted and simulated motion around the support change.'}
+          </p>
+        </aside>
+
+        <div class="note-links">
+          <a class="paper-btn paper-btn-primary" href={`${base}work/h2-anybody/#video`}>{zh ? '查看五点跟踪回放' : 'Watch the tracking replay'} ↗</a>
+          <a class="paper-btn paper-btn-ghost" href="https://github.com/xyodfish/h2-anybody#readme" target="_blank" rel="noopener noreferrer">{zh ? '实验记录与片段清单' : 'Experiment record and clip manifest'} ↗</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <Footer locale={locale} languageHref={zh ? `/en${path}` : path} />
+</BaseLayout>
+
 <style>
-  article {max-width:52rem;padding-bottom:4rem}.lead {font-size:1.2rem}p {line-height:1.85}
-  h2 {font:500 1.75rem var(--font-editorial);margin-top:2rem}
-  table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-  th,td,caption {padding:.65rem;text-align:left;border-bottom:1px solid var(--line-strong)}caption {font-weight:650}
-  footer {display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+  .note-page {
+    padding: clamp(6.4rem, 9vw, 7.8rem) 0 clamp(4.5rem, 7vw, 6.5rem);
+    min-height: 100vh;
+    background: #f6f6f2;
+    color: #1c2430;
+  }
+
+  .note-shell {
+    max-width: 52rem;
+  }
+
+  .back-link {
+    display: flex;
+    width: fit-content;
+    color: #526071;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    text-decoration: none;
+    margin-bottom: 1.6rem;
+  }
+
+  .back-link:hover {
+    color: #0e7490;
+  }
+
+  .note-head {
+    padding-bottom: 1.9rem;
+    border-bottom: 1px solid rgba(28, 36, 48, 0.14);
+  }
+
+  .head-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+    margin-bottom: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .note-num {
+    color: #0e7490;
+    background: rgba(14, 116, 144, 0.09);
+    border: 1px solid rgba(14, 116, 144, 0.22);
+    padding: 0.16rem 0.55rem;
+    border-radius: 5px;
+    font-weight: 600;
+  }
+
+  .note-tag {
+    color: #475569;
+    letter-spacing: 0.06em;
+  }
+
+  h1 {
+    margin: 0;
+    color: #111827;
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+    font-weight: 700;
+    line-height: 1.26;
+  }
+
+  .lead {
+    margin: 1rem 0 0;
+    color: #475569;
+    font-size: 1.08rem;
+    line-height: 1.8;
+  }
+
+  .note-body {
+    margin-top: 2.2rem;
+  }
+
+  h2 {
+    margin: 0 0 0.85rem;
+    color: #111827;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 650;
+  }
+
+  p {
+    margin: 0 0 1.2rem;
+    color: #273242;
+    font-size: 1.04rem;
+    line-height: 1.9;
+  }
+
+  .table-card {
+    margin: 2rem 0;
+    border: 1px solid rgba(28, 36, 48, 0.12);
+    border-radius: 12px;
+    background: #ffffff;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+  }
+
+  caption {
+    padding: 0.95rem 1.15rem;
+    text-align: left;
+    color: #0e7490;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(28, 36, 48, 0.1);
+    background: #f8fafb;
+  }
+
+  thead th {
+    padding: 0.82rem 1.1rem;
+    text-align: left;
+    color: #526071;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    border-bottom: 1px solid rgba(28, 36, 48, 0.12);
+  }
+
+  tbody th,
+  tbody td {
+    padding: 0.9rem 1.1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(28, 36, 48, 0.08);
+  }
+
+  tbody th {
+    color: #111827;
+    font-weight: 600;
+  }
+
+  tbody td {
+    color: #334155;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  td.good {
+    color: #0e7490;
+    font-weight: 600;
+  }
+
+  td.warn {
+    color: #b45309;
+    font-weight: 600;
+  }
+
+  .conclusion-box {
+    margin: 2rem 0;
+    padding: 1.4rem 1.55rem;
+    border: 1px solid rgba(180, 105, 14, 0.24);
+    border-left: 3px solid #b4690e;
+    border-radius: 10px;
+    background: #fbf5eb;
+  }
+
+  .conclusion-box p {
+    margin: 0;
+    color: #1f2937;
+  }
+
+  .note-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2rem;
+  }
+
+  .paper-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.68rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 180ms var(--ease);
+  }
+
+  .paper-btn-primary {
+    color: #ffffff;
+    background: #0e7490;
+    border: 1px solid #0e7490;
+  }
+
+  .paper-btn-primary:hover {
+    background: #0c5e75;
+  }
+
+  .paper-btn-ghost {
+    color: #1f2937;
+    background: #ffffff;
+    border: 1px solid rgba(28, 36, 48, 0.18);
+  }
+
+  .paper-btn-ghost:hover {
+    border-color: #0e7490;
+    color: #0e7490;
+  }
 </style>

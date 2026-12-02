@@ -2,13 +2,64 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import type {Locale} from '../content/site';
-const {locale, path, title, description} = Astro.props as {locale:Locale;path:string;title:string;description:string};
-const alt = locale === 'zh' ? '/en'+path : path;
+import type { Locale } from '../content/site';
+
+const { locale, path, title, description } = Astro.props as {
+  locale: Locale;
+  path: string;
+  title: string;
+  description: string;
+};
+const zh = locale === 'zh';
+const alt = zh ? '/en' + path : path;
 ---
-<BaseLayout locale={locale} title={title+' · xyodfish'} description={description} alternateZhPath={path} alternateEnPath={'/en'+path}>
-  <Header locale={locale} languageHref={alt}/>
-  <main id="content"><div class="site-shell"><a href={locale==='zh'?'/':'/en/'}>← xyodfish</a><h1>{title}</h1></div><slot/></main>
-  <Footer locale={locale} languageHref={alt}/>
+
+<BaseLayout locale={locale} title={`${title} · xyodfish`} description={description} alternateZhPath={path} alternateEnPath={'/en' + path}>
+  <Header locale={locale} languageHref={alt} />
+  <main id="content" class="subpage-main">
+    <div class="subpage-banner grid-backdrop">
+      <div class="site-shell">
+        <a class="back-link" href={zh ? '/' : '/en/'}>← {zh ? '返回首页' : 'Back to home'}</a>
+        <h1>{title}</h1>
+      </div>
+    </div>
+    <slot />
+  </main>
+  <Footer locale={locale} languageHref={alt} />
 </BaseLayout>
-<style>main {padding-top:6.5rem}h1 {font:500 clamp(2.3rem,5vw,4.5rem)/1.15 var(--font-editorial);margin:1.2rem 0}</style>
+
+<style>
+  .subpage-main {
+    min-height: 82vh;
+  }
+
+  .subpage-banner {
+    padding: clamp(6.4rem, 9vw, 7.6rem) 0 clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    text-decoration: none;
+    transition: color 180ms var(--ease);
+  }
+
+  .back-link:hover {
+    color: var(--obs-cyan);
+  }
+
+  h1 {
+    margin: 1rem 0 0;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3.15rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+  }
+</style>

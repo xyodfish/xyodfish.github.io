@@ -7,82 +7,83 @@ type Props = {
 };
 
 const { locale } = Astro.props;
+const zh = locale === 'zh';
 const t = copy[locale];
-const caseHref = (href: string) => (locale === 'zh' ? href : `/en${href}`);
-const lead = '/work/causal-motion-retargeting/';
-const projects = [...t.featured.filter(p => p.href === lead), ...t.featured.filter(p => p.href !== lead)];
-const posters: Record<string, string> = {
-  'vision-teleop': 'puppet-g1-vision', 'causal-g1-h2': 'causal-g1-h2',
-  'g1-gmt-showcase': 'stills/g1-tracking', 'h2-gmt-showcase': 'stills/h2-gmt-showcase',
-  'hpn-traj': 'stills/hpn-traj', 'motionbridge-desktop': 'motionbridge-desktop',
-  'pivot-viewer': 'stills/pivot-gui', 'gmt-h2-tracking': 'stills/gmt-h2-tracking',
-  'online-qp-compare': 'stills/online-qp-compare',
-};
-const posterFor = (src: string) => '/media/' + posters[src.split('/').pop()!.split('.mp4')[0]] + '.webp';
+const caseHref = (href: string) => (zh ? href : `/en${href}`);
+const projects = t.featured;
 
+const posters: Record<string, string> = {
+  'puppet-suite': '/media/showreel/puppet-pico.webp',
+  'h2-rl-suite': '/media/showreel/h2-rl-jacks.webp',
+  'g1-rl-suite': '/media/showreel/g1-rl-walkturn.webp',
+  'causal-retarget': '/media/showreel/causal-soma.webp',
+  'hpn-traj': '/media/stills/hpn-traj.webp',
+  'policy-compare': '/media/showreel/policy-compare.webp',
+  'inekf-estimator': '/media/showreel/inekf-estimator.webp',
+  'motionbridge': '/media/showreel/motionbridge.webp',
+  'retarget-arena': '/media/showreel/retarget-arena.webp',
+};
+const posterFor = (src: string) => {
+  const key = src.split('/').pop()!.split('.mp4')[0];
+  return posters[key] ?? '/media/showreel/poster.webp';
+};
 ---
 
-<section class="section work" id="work">
+<section class="section catalogue" id="work">
   <div class="site-shell">
-    <header class="work-head reveal">
+    <header class="cat-head reveal">
       <div>
-
+        <p class="section-kicker">{zh ? '完整案例库' : 'CASE ARCHIVE'}</p>
         <h2 class="section-title">{t.work.title}</h2>
       </div>
-      <p>{t.work.intro}</p>
-
+      <p class="section-intro">{t.work.intro}</p>
     </header>
 
-    <div class="cases">
-      {
-        projects.map((project) => (
-          <article class="case reveal" class:list={{ lead: project.href === lead }}>
-            <a class="case-media" href={caseHref(project.href)} aria-label={`${t.work.detailCta}: ${project.name}`}>
-              {project.media ? (
-                <video muted loop playsinline preload="none" poster={posterFor(project.media.src)} data-lazy-video aria-label={project.media.alt}>
-                  <source src={project.media.src} type="video/mp4" />
-                </video>
-              ) : (
-                <div class="architecture" aria-label="Control system architecture">
-                  <span>{locale === 'zh' ? '输入' : 'Input'}</span>
-                  <i aria-hidden="true">→</i>
-                  <span>{locale === 'zh' ? '模型' : 'Model'}</span>
-                  <i aria-hidden="true">→</i>
-                  <span>{locale === 'zh' ? '运行时' : 'Runtime'}</span>
-                  <i aria-hidden="true">→</i>
-                  <span>{locale === 'zh' ? '输出' : 'Output'}</span>
-                </div>
-              )}
-
-            </a>
-            <div class="case-body">
-              <p class="role">{project.role}</p>
-              <h3><a href={caseHref(project.href)}>{project.name}</a></h3>
-              <p class="summary">{project.summary}</p>
-              {project.href === lead && <ul class="proofs">
+    <div class="cases-grid">
+      {projects.map((project, idx) => (
+        <article class:list={['case-card', { 'is-wide': idx === 0 }, 'reveal']}>
+          <a class="case-media" href={caseHref(project.href)} aria-label={`${t.work.detailCta}: ${project.name}`}>
+            {project.media && (
+              <video muted loop playsinline preload="none" poster={posterFor(project.media.src)} data-lazy-video aria-label={project.media.alt}>
+                <source src={project.media.src} type="video/mp4" />
+              </video>
+            )}
+          </a>
+          <div class="case-body">
+            <p class="role">{project.role}</p>
+            <h3><a href={caseHref(project.href)}>{project.name}</a></h3>
+            <p class="summary">{project.summary}</p>
+            {project.proofs.length > 0 && (
+              <ul class="proofs">
                 {project.proofs.map((proof) => <li>{proof}</li>)}
-              </ul>}
-              <div class="case-foot">
-                <div class="tag-row">
-                  {project.tags.map((tag) => <span class="tag">{tag}</span>)}
-                </div>
-                <a class="case-link" href={caseHref(project.href)}>{t.work.detailCta}<span aria-hidden="true">↗</span></a>
+              </ul>
+            )}
+            <div class="case-foot">
+              <div class="tag-row">
+                {project.tags.map((tag) => <span class="tag">{tag}</span>)}
               </div>
+              <a class="case-link" href={caseHref(project.href)}>{t.work.detailCta} ↗</a>
             </div>
-          </article>
-        ))
-      }
+          </div>
+        </article>
+      ))}
     </div>
 
-    <article class="pose-feature" id="pose-study">
-      <div>
-        <p class="role">Prompt → Motion · Unitree G1</p>
-        <h3>{locale === 'zh' ? '从提示词到 G1 动作轨迹' : 'From pose prompts to G1 motion'}</h3>
-        <p>{locale === 'zh' ? 'PoseScript 和 MotionBricks 把护胸、侧伸、举手连成一段轨迹。STMC / MDM 让双腿迈步的同时，右手按另一条提示词挥动。' : 'PoseScript and MotionBricks connect a guard, a side reach and an overhead reach. STMC / MDM combines separate instructions for stepping and waving.'}</p>
-        <a href={caseHref('/work/posescript-g1/')}>{locale === 'zh' ? '播放生成的轨迹' : 'Watch the generated trajectories'} ↗</a>
+    <article class="pose-feature reveal" id="pose-study">
+      <div class="pose-copy">
+        <p class="section-kicker">PROMPT → MOTION · UNITREE G1</p>
+        <h3>{zh ? '从提示词到 G1 动作轨迹' : 'From pose prompts to G1 motion'}</h3>
+        <p>
+          {zh
+            ? 'PoseScript 和 MotionBricks 把护胸、侧伸、举手连成一段轨迹。STMC / MDM 让双腿迈步的同时，右手按另一条提示词挥动。'
+            : 'PoseScript and MotionBricks connect a guard, a side reach and an overhead reach. STMC / MDM combines separate instructions for stepping and waving.'}
+        </p>
+        <a class="btn btn-ghost" href={caseHref('/work/posescript-g1/')}>{zh ? '播放生成的轨迹' : 'Watch generated trajectories'} ↗</a>
       </div>
-      <a class="pose-strip" href={caseHref('/work/posescript-g1/')} aria-label={locale === 'zh' ? '查看 G1 姿态案例' : 'View the G1 pose study'}>
-        {['reach','crouch','balance'].map(pose => <img loading="lazy" src={'/media/posescript/'+pose+'.webp'} alt="" width="720" height="720"/>)}
+      <a class="pose-strip" href={caseHref('/work/posescript-g1/')} aria-label={zh ? '查看 G1 姿态案例' : 'View the G1 pose study'}>
+        {['reach', 'crouch', 'balance'].map((pose) => (
+          <img loading="lazy" src={`/media/posescript/${pose}.webp`} alt="" width="720" height="720" />
+        ))}
       </a>
     </article>
 
@@ -91,309 +92,276 @@ const posterFor = (src: string) => '/media/' + posters[src.split('/').pop()!.spl
     <section class="systems reveal" aria-labelledby="systems-title">
       <header class="systems-head">
         <div>
-          <p class="section-kicker">{locale === 'zh' ? '工具与基础设施' : 'Tools & infrastructure'}</p>
+          <p class="section-kicker">{zh ? '评测与基础设施' : 'BENCHMARKS & INFRASTRUCTURE'}</p>
           <h3 id="systems-title">{t.systems.title}</h3>
         </div>
-        <p>{t.systems.intro}</p>
+        <p class="section-intro">{t.systems.intro}</p>
       </header>
       <div class="systems-grid">
-        {
-          t.systems.items.map((project) => (
-            <article class="system-card" id={project.name.toLowerCase().replaceAll(" ", "-")}>
-              <div class="system-media">
-                {project.media ? (
-                  <video muted loop playsinline preload="none" poster={posterFor(project.media.src)} data-lazy-video aria-label={project.media.alt}>
-                    <source src={project.media.src} type="video/mp4" />
-                  </video>
-                ) : (
-                  <div class="tool-placeholder"><span>{project.name}</span><small>INPUT → MODEL → OUTPUT</small></div>
-                )}
-
-              </div>
-              <div class="system-body">
-                <p class="role">{project.role}</p>
-                <h4>{project.name}</h4>
-                <p>{project.summary}</p>
-                {project.href && <a class="case-link" href={caseHref(project.href)}>{t.work.detailCta} →</a>}
+        {t.systems.items.map((project) => (
+          <article class="system-card" id={project.name.toLowerCase().replaceAll(' ', '-')}>
+            <div class="system-media">
+              {project.media && (
+                <video muted loop playsinline preload="none" poster={posterFor(project.media.src)} data-lazy-video aria-label={project.media.alt}>
+                  <source src={project.media.src} type="video/mp4" />
+                </video>
+              )}
+            </div>
+            <div class="system-body">
+              <p class="role">{project.role}</p>
+              <h4>
+                {project.href ? <a href={caseHref(project.href)}>{project.name}</a> : project.name}
+              </h4>
+              <p class="summary">{project.summary}</p>
+              <div class="case-foot">
                 <div class="tag-row">
                   {project.tags.map((tag) => <span class="tag">{tag}</span>)}
                 </div>
+                {project.href && <a class="case-link" href={caseHref(project.href)}>{t.work.detailCta} ↗</a>}
               </div>
-            </article>
-          ))
-        }
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   </div>
 </section>
 
 <style>
-  .pose-feature {display:grid;grid-template-columns:1fr 1.5fr;align-items:center;gap:2rem;border-block:1px solid var(--line-strong);padding-block:2rem;margin-top:4rem}
-  .pose-feature h3 {font:500 clamp(1.65rem,3.2vw,2.8rem)/1.2 var(--font-editorial);margin:.6rem 0}
-  .pose-strip {display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem}
-  .pose-strip img {width:100%;height:auto}
-  @media(max-width:720px){.pose-feature{grid-template-columns:1fr;gap:1rem}}
-
-  .work {
-    background: var(--paper);
+  .catalogue {
+    background: var(--obs-bg);
   }
 
-  .work { padding-top:clamp(2rem,4vw,3rem); border-top:1px solid var(--line); }
-  .work-head { display:flex; justify-content:space-between; align-items:end; gap:2rem; padding-bottom:2rem; }
-  .work-head > p { max-width:33rem; color:var(--ink-soft); margin:0; }
-  .cases { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(2rem,4vw,4rem) clamp(1.5rem,3vw,3rem); }
-  .case { min-width:0; border-bottom:1px solid var(--line); padding-bottom:1.5rem; }
-  .case-media { display:block; width:100%; overflow:hidden; aspect-ratio:16/9; border-radius:2px; background:#151a20; }
-  .case video,.system-card video { width:100%; height:100%; object-fit:contain; }
-  .case-body { padding-top:1.2rem; }
-  .lead { grid-column:1/-1; display:flex; flex-direction:column-reverse; border:0; padding:0; }
-  .lead .case-media { aspect-ratio:3/1; border-radius:0; }
-  .lead .case-body { padding:1.65rem 0; border-top:2px solid var(--ink); }
-  @media(min-width:850px){ .lead .case-body{display:grid;grid-template-columns:1fr 1fr;column-gap:4rem} .lead .role,.lead h3{grid-column:1} .lead .summary{grid-column:2;grid-row:1/3;margin:0} .lead .proofs{display:none} .lead .case-foot{grid-column:2;margin:.7rem 0 0} }
-  .architecture {
+  .cat-head,
+  .systems-head {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(0.35rem, 1.5vw, 1.1rem);
-    height: 100%;
-    padding: 2rem;
-    color: var(--ink);
-    background:
-      linear-gradient(rgba(237, 177, 149, 0.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(237, 177, 149, 0.055) 1px, transparent 1px),
-      var(--dark);
-    background-size: 28px 28px;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    margin-bottom: 2.2rem;
   }
 
-  .architecture span {
-    padding: 0.55rem 0.65rem;
-    border: 1px solid rgba(250, 248, 245, 0.28);
-    font-family: var(--font-mono);
-    font-size: clamp(0.52rem, 0.8vw, 0.68rem);
-    text-align: center;
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
   }
 
-  .architecture i {
-    color: var(--signal);
-    font-style: normal;
-  }
-
-  .case-body {
+  .case-card {
     display: flex;
-    align-items: flex-start;
     flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(170deg, rgba(14, 22, 35, 0.86), rgba(8, 13, 21, 0.94));
+    overflow: hidden;
+    transition:
+      transform 240ms var(--ease),
+      border-color 240ms var(--ease),
+      box-shadow 240ms var(--ease);
+  }
+
+  .case-card:hover,
+  .system-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(56, 232, 248, 0.42);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.48);
+  }
+
+  .case-card.is-wide {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 1fr);
+    align-items: stretch;
+  }
+
+  .case-media,
+  .system-media {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #04070c;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .case-card.is-wide .case-media {
+    height: 100%;
+    border-bottom: none;
+    border-right: 1px solid var(--line);
+  }
+
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .case-body,
+  .system-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.35rem 1.45rem 1.45rem;
   }
 
   .role {
-    margin: 0;
-    color: var(--accent);
+    margin: 0 0 0.45rem;
+    color: var(--obs-cyan);
     font-family: var(--font-mono);
-    font-size: .875rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
   }
 
-  .case h3 {
-    margin: 0.9rem 0 0;
+  h3,
+  h4 {
+    margin: 0;
+    color: #ffffff;
     font-family: var(--font-display);
-    font-size: clamp(1.95rem, 3.3vw, 3.4rem);
-    font-weight: 720;
-    letter-spacing: -0.055em;
-    line-height: 1.03;
+    font-size: 1.35rem;
+    font-weight: 650;
+    line-height: 1.28;
   }
 
-  .case h3 a {
+  h3 a,
+  h4 a {
     text-decoration: none;
+  }
+
+  h3 a:hover,
+  h4 a:hover {
+    color: var(--obs-cyan-soft);
   }
 
   .summary {
-    margin: 1.35rem 0 0;
+    margin: 0.7rem 0 0;
     color: var(--ink-soft);
-    font-size: 0.98rem;
-    line-height: 1.66;
+    font-size: 0.94rem;
+    line-height: 1.72;
   }
 
   .proofs {
-    display: grid;
-    gap: 0.4rem;
-    width: 100%;
-    margin: 1.5rem 0 0;
-    padding: 1rem 0 0;
-    border-top: 1px solid var(--line);
-    color: var(--ink-soft);
-    font-family: var(--font-mono);
-    font-size: .9rem;
     list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    color: #d6e2f0;
+    font-size: 0.86rem;
   }
 
   .proofs li::before {
-    content: '↳';
-    margin-right: 0.55rem;
-    color: var(--accent);
+    content: '· ';
+    color: var(--obs-cyan);
+    font-weight: 700;
   }
 
   .case-foot {
+    margin-top: auto;
+    padding-top: 1.1rem;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    width: 100%;
-    margin-top: 1.5rem;
+    flex-direction: column;
+    gap: 0.85rem;
   }
 
   .case-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-weight: 680;
+    align-self: flex-start;
+    color: var(--obs-cyan-soft);
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    font-weight: 500;
     text-decoration: none;
-    white-space: nowrap;
   }
 
-  .case-link span {
-    color: var(--accent);
+  .case-link:hover {
+    text-decoration: underline;
+  }
+
+  .pose-feature {
+    display: grid;
+    grid-template-columns: minmax(18rem, 0.95fr) minmax(0, 1.35fr);
+    gap: 1.8rem 2.4rem;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding: 1.8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(160deg, rgba(14, 22, 35, 0.86), rgba(8, 13, 21, 0.94));
+    scroll-margin-top: 5.5rem;
+  }
+
+  .pose-copy p:not(.section-kicker) {
+    margin: 0.75rem 0 1.35rem;
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+    line-height: 1.72;
+  }
+
+  .pose-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .pose-strip img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #04070c;
   }
 
   .systems {
-    padding: clamp(4rem, 8vw, 7rem) 0 0;
-  }
-
-  .systems-head {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: end;
-    gap: 2rem;
-    margin-bottom: 2rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--line);
   }
 
   .systems-head h3 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.6vw, 3rem);
-    letter-spacing: -0.04em;
-    line-height: 1;
-  }
-
-  .systems-head > p {
-    max-width: 32rem;
-    margin: 0;
-    color: var(--ink-soft);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
   }
 
   .systems-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
+    gap: 1.35rem;
   }
 
   .system-card {
-    min-width: 0;
-    background: var(--paper);
+    display: flex;
+    flex-direction: column;
     border: 1px solid var(--line);
-    border-radius: 2px; overflow: hidden;
-  }
-
-  .system-media {
-    position: relative;
+    border-radius: var(--radius);
+    background: linear-gradient(170deg, rgba(14, 22, 35, 0.86), rgba(8, 13, 21, 0.94));
     overflow: hidden;
-    aspect-ratio: 16 / 9;
-    background: var(--dark);
+    scroll-margin-top: 5.5rem;
+    transition:
+      transform 240ms var(--ease),
+      border-color 240ms var(--ease),
+      box-shadow 240ms var(--ease);
   }
 
-  .system-media > span {
-    position: absolute;
-    z-index: 1;
-    right: 0.65rem;
-    bottom: 0.55rem;
-    color: var(--ink);
-    font-family: var(--font-mono);
-    font-size: 0.58rem;
-  }
-
-  .tool-placeholder {
-    display: grid;
-    place-content: center;
-    gap: 0.45rem;
-    height: 100%;
-    color: var(--ink);
-    background:
-      linear-gradient(135deg, rgba(237, 177, 149, 0.12), transparent 50%),
-      var(--dark);
-    font-family: var(--font-display);
-    text-align: center;
-  }
-
-  .tool-placeholder small {
-    color: var(--signal);
-    font-family: var(--font-mono);
-    font-size: 0.5rem;
-    letter-spacing: 0.08em;
-  }
-
-  .system-body {
-    padding: 1.2rem;
-  }
-
-  .system-body h4 {
-    margin: 0.5rem 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.4rem, 2vw, 1.9rem);
-    letter-spacing: -0.025em;
-  }
-
-  .system-body > p:not(.role) {
-    max-width: 46ch;
-    margin: 0.65rem 0 1rem;
-    color: var(--ink-soft);
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-
-  @media (max-width: 980px) {
-    .work-head {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .count {
-      display: none;
-    }
-
-    .systems-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 760px) {
-    .work-head,
-    .systems-head {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    .cases { grid-template-columns:1fr; }
-    .work-head { display:grid; }
-    .case h3 { font-size:clamp(1.85rem,6vw,2.8rem); }
-    .summary {
-      margin-top: 1rem;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .systems-grid {
+  @media (max-width: 920px) {
+    .case-card.is-wide,
+    .pose-feature {
       grid-template-columns: 1fr;
     }
 
-    .system-body > p:not(.role) {
-      min-height: 0;
+    .case-card.is-wide {
+      grid-column: span 1;
     }
 
-    .case-foot {
-      align-items: flex-start;
-      flex-direction: column;
+    .case-card.is-wide .case-media {
+      border-right: none;
+      border-bottom: 1px solid var(--line);
     }
+  }
 
-    .architecture {
-      padding: 1rem;
+  @media (max-width: 720px) {
+    .cases-grid,
+    .systems-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>

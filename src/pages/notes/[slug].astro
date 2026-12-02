@@ -1,0 +1,11 @@
+---
+import NoteArticle from '../../components/NoteArticle.astro';
+import { noteSlugs } from '../../content/notes';
+
+export function getStaticPaths() {
+  return noteSlugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+---
+<NoteArticle locale="zh" slug={slug} />

@@ -68,8 +68,8 @@ body {
 }
 
 ::selection {
-  color: #04070c;
-  background: var(--obs-cyan);
+  color: #f4f8fc;
+  background: rgba(56, 232, 248, 0.24);
 }
 
 a {
@@ -266,6 +266,82 @@ video {
 :lang(zh-CN) :is(h1, h2, h3) {
   line-height: 1.18;
   letter-spacing: -0.02em;
+}
+
+/* Calm editorial light-paper mode for long-form technical notes (/notes/*) */
+body:has(.reading-paper) {
+  color: #1c2430;
+  background: #f6f6f2;
+  color-scheme: light;
+}
+
+body:has(.reading-paper) ::selection {
+  color: #0f172a;
+  background: rgba(14, 116, 144, 0.18);
+}
+
+body:has(.reading-paper) .header {
+  color: #1c2430;
+  background: rgba(246, 246, 242, 0.9);
+  border-bottom-color: rgba(28, 36, 48, 0.1);
+  box-shadow: none;
+}
+
+body:has(.reading-paper) .header.is-solid {
+  background: rgba(246, 246, 242, 0.96);
+  border-bottom-color: rgba(28, 36, 48, 0.14);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+
+body:has(.reading-paper) .header .brand-name {
+  color: #111827;
+}
+
+body:has(.reading-paper) .header .brand-sub,
+body:has(.reading-paper) .header nav a {
+  color: #4b5563;
+}
+
+body:has(.reading-paper) .header nav a:hover {
+  color: #0f172a;
+}
+
+body:has(.reading-paper) .header .brand-dot {
+  background: #0e7490;
+  box-shadow: none;
+}
+
+body:has(.reading-paper) .header .ext-link {
+  color: #0e7490;
+}
+
+body:has(.reading-paper) .header .lang {
+  color: #1f2937;
+  border-color: rgba(28, 36, 48, 0.2);
+  background: rgba(28, 36, 48, 0.04);
+}
+
+body:has(.reading-paper) footer {
+  background: #efefe9;
+  border-top-color: rgba(28, 36, 48, 0.1);
+  color: #64748b;
+}
+
+body:has(.reading-paper) footer strong {
+  color: #111827;
+}
+
+body:has(.reading-paper) footer a {
+  color: #475569;
+}
+
+body:has(.reading-paper) footer a:hover {
+  color: #0e7490;
+}
+
+body:has(.reading-paper) footer .dot {
+  background: #0e7490;
+  box-shadow: none;
 }
 
 @media (max-width: 720px) {

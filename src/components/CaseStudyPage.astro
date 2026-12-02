@@ -44,6 +44,13 @@ const labels = locale === 'zh'
       gallery: 'Running clips',
       next: 'Next case',
     };
+const heroPosters: Record<string, string> = {
+  puppet: '/media/showreel/puppet-pico.webp',
+  'g1-motion-tracking': '/media/showreel/g1-rl-walkturn.webp',
+  'h2-motion-tracking': '/media/showreel/h2-rl-jacks.webp',
+  'trajectory-repair': '/media/stills/hpn-traj.webp',
+};
+const heroPoster = heroPosters[study.slug];
 ---
 
 <BaseLayout
@@ -70,7 +77,7 @@ const labels = locale === 'zh'
             {
               study.heroMedia ? (
                 <>
-                  <video controls={Boolean(study.repository)} muted loop playsinline preload="none" data-lazy-video={study.slug === "puppet" ? undefined : true} poster={study.slug === "puppet" ? "/media/showreel/puppet-rgbd.webp" : undefined} aria-label={study.heroMedia.alt}>
+                  <video controls muted loop playsinline preload="metadata" poster={heroPoster} aria-label={study.heroMedia.alt}>
                     <source src={study.heroMedia.src} type="video/mp4" />
                   </video>
                   <figcaption>{study.heroMedia.caption}</figcaption>
