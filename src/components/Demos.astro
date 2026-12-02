@@ -1,184 +1,197 @@
 ---
-import { type Locale, copy } from '../content/site';
+import type { Locale } from '../content/site';
 
 type Props = {
   locale: Locale;
 };
 
 const { locale } = Astro.props;
-const t = copy[locale];
+const zh = locale === 'zh';
+
+const gallery = zh
+  ? [
+      { img: '/media/showreel/puppet-rgbd.webp', code: '01A · 0:06', title: 'RGB-D 相机实时遥操 G1 右臂', sub: 'MediaPipe + 7-DoF IK 实机画面', time: 6.0 },
+      { img: '/media/showreel/puppet-noitom.webp', code: '01B · 0:10', title: 'Noitom 惯捕热插拔 · H2 全身重定向', sub: 'PrimitiveFrame → GMR → 1.77 ms', time: 10.2 },
+      { img: '/media/showreel/puppet-fusion.webp', code: '01D · 0:16', title: '多设备组合 · 手柄 + 视觉协同遥操', sub: '底盘速度 + 上肢姿态并行融合', time: 15.8 },
+      { img: '/media/showreel/dualarm-ik.webp', code: '02 · 0:18', title: '双七自由度机械臂实时解算', sub: '左手青框 · 右手琥珀圆弧 50 Hz', time: 18.0 },
+      { img: '/media/showreel/retarget-arena.webp', code: '03 · 0:21', title: 'Retarget Arena 在线求解器同台评测', sub: 'UMR vs GMR Online-QP 误差对照', time: 21.0 },
+      { img: '/media/showreel/prompt-motion.webp', code: '06 · 0:31', title: '从自然语言到 G1 全身轨迹', sub: 'PoseScript + MotionBricks / STMC', time: 31.5 },
+      { img: '/media/showreel/g1-rl-walkturn.webp', code: '07 · 0:34', title: 'G1 135° 行走转向闭环跟踪', sub: 'TCN 90K · 3.8 cm 根部误差', time: 34.5 },
+      { img: '/media/showreel/duo-finale.webp', code: '12 · 1:05', title: 'G1 × H2 双机同台压轴', sub: '全栈运动系统协同执行', time: 65.0 },
+    ]
+  : [
+      { img: '/media/showreel/puppet-rgbd.webp', code: '01A · 0:06', title: 'Live RGB-D Arm Teleoperation on G1', sub: 'MediaPipe + 7-DoF IK live mapping', time: 6.0 },
+      { img: '/media/showreel/puppet-noitom.webp', code: '01B · 0:10', title: 'Noitom Hot-Swap · H2 Retargeting', sub: 'PrimitiveFrame → GMR · 1.77 ms', time: 10.2 },
+      { img: '/media/showreel/puppet-fusion.webp', code: '01D · 0:16', title: 'Gamepad + Vision Multi-Device Fusion', sub: 'Velocity base + upper-body IK', time: 15.8 },
+      { img: '/media/showreel/dualarm-ik.webp', code: '02 · 0:18', title: '14-DoF Dual-Arm Cartesian IK', sub: 'Independent cyan & amber trajectories', time: 18.0 },
+      { img: '/media/showreel/retarget-arena.webp', code: '03 · 0:21', title: 'Retarget Arena Solver Benchmark', sub: 'UMR vs GMR Online-QP side-by-side', time: 21.0 },
+      { img: '/media/showreel/prompt-motion.webp', code: '06 · 0:31', title: 'Language-to-Motion on Unitree G1', sub: 'PoseScript + MotionBricks / STMC', time: 31.5 },
+      { img: '/media/showreel/g1-rl-walkturn.webp', code: '07 · 0:34', title: 'G1 135° Walk-Turn Closed-Loop RL', sub: 'TCN 90K · 3.8 cm root error', time: 34.5 },
+      { img: '/media/showreel/duo-finale.webp', code: '12 · 1:05', title: 'Unitree G1 × H2 Duo Finale', sub: 'Unified whole-body motion stack', time: 65.0 },
+    ];
 ---
 
 <section class="section demos" id="demos">
   <div class="site-shell">
     <header class="demos-head reveal">
       <div>
-        <p class="section-kicker">{t.nav.demos} / 05</p>
-        <h2>{locale === 'zh' ? '动作片库' : 'Motion film library'}</h2>
+        <p class="section-kicker">{zh ? '精选镜次 / 03' : 'CURATED STILLS / 03'}</p>
+        <h2 class="section-title">{zh ? '点击任意画面，直达作品集对应时刻' : 'Click any frame to jump straight into the reel'}</h2>
       </div>
-      <p>
-        {locale === 'zh'
-          ? '精选运行片段，不用重复视频淹没系统结构。每段都标明它实际展示的链路。'
-          : 'A small set of running clips. Each caption states the pipeline it actually demonstrates.'}
+      <p class="section-intro">
+        {zh
+          ? '全部镜头在统一深空钛金物理舞台中实帧渲染，涵盖视觉遥操、惯捕、多设备融合、求解器评测与闭环强化学习。'
+          : 'Every shot is natively rendered in the same Obsidian Titanium MuJoCo studio across teleop, retargeting, estimation, and closed-loop RL.'}
       </p>
     </header>
 
-    <div class="clip-grid reveal">
-      {
-        t.clips.map((clip, index) => (
-          <figure class={index === 0 || index === 3 ? 'wide' : ''}>
-            <div class="frame">
-              <video muted loop playsinline preload="none" data-lazy-video aria-label={clip.caption}>
-                <source src={clip.src} type="video/mp4" />
-              </video>
-              <span class="clip-no">{String(index + 1).padStart(2, '0')}</span>
-            </div>
-            <figcaption>
-              <strong>{clip.caption}</strong>
-              <span>{clip.context}</span>
-            </figcaption>
-          </figure>
-        ))
-      }
+    <div class="still-grid">
+      {gallery.map((item) => (
+        <button type="button" class="still-card reveal" data-jump-reel={item.time}>
+          <div class="still-frame">
+            <img src={item.img} alt={item.title} loading="lazy" decoding="async" />
+            <span class="still-code">{item.code}</span>
+            <span class="play-hint" aria-hidden="true">▶</span>
+          </div>
+          <div class="still-caption">
+            <strong>{item.title}</strong>
+            <span>{item.sub}</span>
+          </div>
+        </button>
+      ))}
     </div>
   </div>
 </section>
 
 <style>
   .demos {
-    color: var(--paper);
-    background: var(--dark);
-  }
-
-  .demos :global(.section-kicker) {
-    color: var(--signal);
+    background: var(--obs-bg);
+    border-bottom: 1px solid var(--line);
   }
 
   .demos-head {
-    display: grid;
-    grid-template-columns: minmax(20rem, 1.3fr) minmax(16rem, 0.7fr);
-    align-items: end;
-    gap: 3rem;
-    padding-bottom: clamp(3rem, 6vw, 5rem);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.2rem;
   }
 
-  .demos-head h2 {
-    max-width: 11ch;
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(2.8rem, 6vw, 6rem);
-    font-weight: 720;
-    letter-spacing: -0.065em;
-    line-height: 0.92;
-  }
-
-  .demos-head > p {
-    max-width: 27rem;
-    margin: 0;
-    color: var(--paper-muted);
-  }
-
-  .clip-grid {
+  .still-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(1rem, 2vw, 1.5rem) 0.8rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid rgba(250, 248, 245, 0.16);
+    gap: 1.05rem;
   }
 
-  figure {
-    min-width: 0;
-    margin: 0;
-  }
-
-  figure.wide {
-    grid-column: span 2;
-  }
-
-  .frame {
-    position: relative;
+  .still-card {
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(12, 18, 28, 0.85);
     overflow: hidden;
-    aspect-ratio: 4 / 3;
-    background: #10151a;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      transform 240ms var(--ease),
+      border-color 240ms var(--ease),
+      box-shadow 240ms var(--ease);
   }
 
-  figure.wide .frame {
-    aspect-ratio: 16 / 7.9;
+  .still-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 232, 248, 0.55);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
   }
 
-  video {
+  .still-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #04070c;
+  }
+
+  .still-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: saturate(0.82);
-    transition:
-      filter 350ms var(--ease),
-      transform 650ms var(--ease);
+    transition: transform 480ms var(--ease);
   }
 
-  figure:hover video {
-    filter: saturate(1);
-    transform: scale(1.025);
+  .still-card:hover .still-frame img {
+    transform: scale(1.045);
   }
 
-  .clip-no {
+  .still-code {
     position: absolute;
-    top: 0.65rem;
-    right: 0.65rem;
-    padding: 0.3rem 0.4rem;
-    color: var(--dark);
-    background: var(--signal);
+    bottom: 0.55rem;
+    left: 0.55rem;
+    padding: 0.26rem 0.56rem;
+    border-radius: 5px;
+    border: 1px solid rgba(56, 232, 248, 0.34);
+    background: rgba(5, 9, 15, 0.86);
+    backdrop-filter: blur(6px);
+    color: var(--obs-cyan-soft);
     font-family: var(--font-mono);
-    font-size: 0.55rem;
+    font-size: 0.74rem;
+    font-weight: 600;
   }
 
-  figcaption {
+  .play-hint {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.55rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
     display: grid;
-    gap: 0.15rem;
-    margin-top: 0.65rem;
+    place-items: center;
+    background: rgba(56, 232, 248, 0.92);
+    color: #04070c;
+    font-size: 0.74rem;
+    opacity: 0;
+    transform: scale(0.86);
+    transition:
+      opacity 200ms var(--ease),
+      transform 200ms var(--ease);
   }
 
-  figcaption strong {
+  .still-card:hover .play-hint {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .still-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.95rem 1.05rem 1.05rem;
+  }
+
+  .still-caption strong {
+    color: #ffffff;
     font-family: var(--font-display);
-    font-size: 0.86rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.38;
   }
 
-  figcaption span {
-    color: var(--paper-muted);
+  .still-caption span {
+    color: var(--ink-soft);
     font-family: var(--font-mono);
-    font-size: 0.58rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
   }
 
-  @media (max-width: 920px) {
-    .clip-grid {
+  @media (max-width: 1080px) {
+    .still-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 680px) {
-    .demos-head {
+  @media (max-width: 560px) {
+    .still-grid {
       grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-
-    .clip-grid {
-      display: flex;
-      gap: 0.75rem;
-      overflow-x: auto;
-      margin-inline: -0.75rem;
-      padding: 1.25rem 0.75rem 1rem;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: thin;
-    }
-
-    figure,
-    figure.wide {
-      flex: 0 0 82%;
-      scroll-snap-align: start;
-    }
-
-    figure.wide .frame {
-      aspect-ratio: 4 / 3;
     }
   }
 </style>

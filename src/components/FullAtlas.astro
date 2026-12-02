@@ -177,9 +177,9 @@ const c = content[locale];
 </section>
 
 <style>
-  .atlas { background:#f1eee6; padding:clamp(4rem,8vw,7rem) 0; }
+  .atlas { background:var(--paper); padding:clamp(4rem,8vw,7rem) 0; }
   .atlas-head,.bridge-head,.transfer,.margin {display:grid;align-items:center;gap:clamp(1.5rem,4vw,4rem)}
-  .atlas-head {grid-template-columns:1fr 1fr;border-bottom:1px solid #aaa69b;padding-bottom:2rem}
+  .atlas-head {grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line-strong);padding-bottom:2rem}
   h2,h3,h4,p,figure,ul,dl,dd {margin:0}
   h2,h3 {font-family:var(--font-editorial);font-weight:500;letter-spacing:-.035em;line-height:1.15;text-wrap:balance}
   h2 {font-size:clamp(2.2rem,4.5vw,4rem)}
@@ -189,32 +189,32 @@ const c = content[locale];
   .bridge-head {grid-template-columns:0.78fr 1.4fr}
   .bridge-head p:not(.label),.gmr header>p:last-child {margin:1rem 0;max-width:48em}
   .label {color:var(--accent);font-size:.875rem;font-weight:650;margin-bottom:.65rem}
-  .desktop-shot {display:block;background:#dad7ce;padding:clamp(.75rem,1.7vw,1.5rem)}
-  .desktop-shot img {width:100%;box-shadow:0 4px 14px #26201a20}
-  .bridge-head a:not(.desktop-shot) {display:inline-block;margin-top:.5rem;font-weight:650}
-  .bridge-map {margin:2rem 0 0;background:#fbfaf5;padding:clamp(1.25rem,3vw,2.5rem)}
-  figcaption {font-size:clamp(1.1rem,2vw,1.5rem);font-weight:600;margin-bottom:1.5rem}
+  .desktop-shot {display:block;background:var(--obs-surface-2);border:1px solid var(--line);border-radius:10px;padding:clamp(.75rem,1.7vw,1.5rem)}
+  .desktop-shot img {width:100%;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,0.45)}
+  .bridge-head a:not(.desktop-shot) {display:inline-block;margin-top:.5rem;font-weight:650;color:var(--obs-cyan-soft)}
+  .bridge-map {margin:2rem 0 0;background:var(--paper-alt);border:1px solid var(--line);border-radius:12px;padding:clamp(1.25rem,3vw,2.5rem)}
+  figcaption {font-size:clamp(1.1rem,2vw,1.5rem);font-weight:600;margin-bottom:1.5rem;color:var(--ink)}
   .pipeline,.results {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem}
-  .pipeline section {position:relative;border-top:2px solid #b5aea0;padding-top:1rem}
+  .pipeline section {position:relative;border-top:2px solid var(--line-strong);padding-top:1rem}
   .pipeline section:nth-child(2) {border-color:var(--accent)}
   .pipeline section:not(:last-child)::after {content:'→';position:absolute;right:-1.85rem;top:.75rem;color:var(--accent);font-size:1.25rem}
-  h4 {font-size:1.15rem;line-height:1.4}
+  h4 {font-size:1.15rem;line-height:1.4;color:var(--ink)}
   ul,dl,.pipeline section>strong {display:block;margin-top:.8rem}
   ul {list-style:none;padding:0}
   li,.pipeline dd,.pipeline section>p {line-height:1.7}
   dt,.result>span,.scope {font-size:.875rem;color:var(--muted)}
   dl div+div {margin-top:.5rem}
-  .transfer,.margin {grid-template-columns:minmax(9rem,1fr) 3fr;padding:1.5rem clamp(1.25rem,3vw,2.5rem)}
-  .transfer {background:#292d2b;color:#fbfaf5}
-  .transfer p {color:#dedfd9}
+  .transfer,.margin {grid-template-columns:minmax(9rem,1fr) 3fr;padding:1.5rem clamp(1.25rem,3vw,2.5rem);border-radius:10px}
+  .transfer {background:var(--obs-surface-2);border:1px solid var(--line-strong);color:var(--ink)}
+  .transfer p {color:var(--ink-soft)}
   .route {display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin-bottom:.4rem}
   .route span {font-size:1.1rem;font-weight:650;color:white}
-  i {font-style:normal;color:#efab84}
+  i {font-style:normal;color:var(--obs-amber)}
   .results {margin:2rem 0 1.5rem;gap:1.5rem}
-  .result {display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid #ada79d;padding-top:.85rem;gap:.3rem}
-  .result b {font-size:clamp(1.4rem,2.7vw,2.25rem);font-weight:500;font-variant-numeric:tabular-nums}
+  .result {display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid var(--line-strong);padding-top:.85rem;gap:.3rem}
+  .result b {font-size:clamp(1.4rem,2.7vw,2.25rem);font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink)}
   em {font-style:normal;color:var(--accent);font-weight:600}
-  .margin {background:#e6e1d5}
+  .margin {background:var(--paper-alt);border:1px solid var(--line)}
   .scope {margin-top:.75rem}
   @media(max-width:700px) {
     .atlas-head,.bridge-head,.transfer,.margin {grid-template-columns:1fr;gap:1rem}

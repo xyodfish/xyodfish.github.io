@@ -7,18 +7,25 @@ type Props = {
 
 const { locale } = Astro.props;
 const t = copy[locale];
+const zh = locale === 'zh';
 ---
 
-<section class="section contact" id="contact">
-  <div class="site-shell reveal">
-    <p class="section-kicker">{t.nav.contact} / 04</p>
-    <div class="contact-grid">
-      <h2>{locale === 'zh' ? '聊聊机器人运动。' : 'Let’s talk robot motion.'}</h2>
-      <div class="contact-copy">
+<section class="section contact grid-backdrop" id="contact">
+  <div class="site-shell">
+    <div class="contact-card reveal">
+      <div class="contact-left">
+        <p class="section-kicker">{zh ? '联系交流 / 05' : 'GET IN TOUCH / 05'}</p>
+        <h2>{t.contact.title}</h2>
         <p>{t.contact.body}</p>
-        <a href={siteMeta.github} target="_blank" rel="noopener noreferrer">
-          <span>{t.contact.github}</span>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href={siteMeta.github} target="_blank" rel="noopener noreferrer">
+          <span>{zh ? '访问 GitHub 主页' : 'Visit GitHub'}</span>
           <span aria-hidden="true">↗</span>
+        </a>
+        <a class="btn btn-ghost" href="#showreel">
+          <span>{zh ? '重播 72 秒作品集' : 'Replay 72s Showreel'}</span>
+          <span aria-hidden="true">↑</span>
         </a>
       </div>
     </div>
@@ -27,72 +34,49 @@ const t = copy[locale];
 
 <style>
   .contact {
-    background: var(--paper-alt);
+    background: var(--obs-bg);
   }
 
-  .contact-grid {
-    display: grid;
-    grid-template-columns: minmax(20rem, 1.35fr) minmax(17rem, 0.65fr);
-    align-items: end;
-    gap: clamp(3rem, 8vw, 8rem);
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line-strong);
-  }
-
-  h2 {
-    max-width: 9ch;
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(3.5rem, 8vw, 8rem);
-    font-weight: 720;
-    letter-spacing: -0.075em;
-    line-height: 0.88;
-  }
-
-  .contact-copy > p {
-    max-width: 26rem;
-    margin: 0 0 2rem;
-    color: var(--ink-soft);
-    font-size: 1.05rem;
-  }
-
-  a {
+  .contact-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 2rem;
-    padding: 1rem 1.15rem;
-    color: var(--paper);
-    background: var(--dark);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    text-decoration: none;
-    transition:
-      color 220ms var(--ease),
-      background 220ms var(--ease);
+    gap: 2rem 3.5rem;
+    flex-wrap: wrap;
+    padding: clamp(2rem, 4.5vw, 3.5rem);
+    border: 1px solid rgba(56, 232, 248, 0.24);
+    border-radius: 18px;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(56, 232, 248, 0.14), transparent 52%),
+      radial-gradient(circle at 15% 85%, rgba(244, 176, 84, 0.08), transparent 48%),
+      rgba(10, 16, 26, 0.92);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.52);
   }
 
-  a:hover {
-    color: var(--dark);
-    background: var(--signal);
+  .contact-left {
+    max-width: 38rem;
   }
 
-  a span:last-child {
-    color: var(--signal);
+  h2 {
+    margin: 0;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
   }
 
-  a:hover span:last-child {
-    color: var(--dark);
+  .contact-left > p:not(.section-kicker) {
+    margin: 0.95rem 0 0;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    line-height: 1.68;
   }
 
-  @media (max-width: 720px) {
-    .contact-grid {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-    }
-
-    h2 {
-      font-size: clamp(3.5rem, 18vw, 6rem);
-    }
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
   }
 </style>

@@ -6,252 +6,150 @@ type Props = {
 };
 
 const { locale } = Astro.props;
+const zh = locale === 'zh';
+const base = zh ? '/' : '/en/';
 
-const content = {
-  zh: {
-    kicker: '工程证据 / 03',
-    title: '从输入到落脚',
-    intro: '沿着一段动作，查看数据筛选、控制回放和触地测量。',
-    journey: {
-      eyebrow: '端到端运动链路',
-      title: '一条动作，从人体输入走到机器人执行。',
-      summary: '离线数据与实时输入不会机械地经过完全相同的节点，但共享明确的数据边界，因此筛选、重定向、训练和控制可以独立替换。',
-      steps: [
-        { title: '获得动作', body: '视觉、动捕或文件回放', tool: 'RealSense · Noitom · Video' },
-        { title: '检查与统一', body: '确认时间、旋转和数据质量', tool: 'Motion Miner · MotionBridge' },
-        { title: '适配机器人', body: '把人体目标转换到机器人结构', tool: 'GMR · UMR · SOMA' },
-        { title: '训练或实时传递', body: '构建数据集，或直接产生动作参考', tool: 'H2 Policy · Realtime Target' },
-        { title: '运行控制', body: '安全处理、策略推理与关节控制', tool: 'PUPPET · Policy Runtime' },
-        { title: '执行与验证', body: '进入仿真或硬件后端并返回状态', tool: 'MuJoCo · Hardware Backend' },
-      ],
-      note: '证据边界：不同项目目前覆盖到的验证阶段不同；仿真闭环、设备接口和真机结果分别表述。',
-    },
-    experiment: {
-      eyebrow: 'H2 受控实验',
-      title: '慢一点落脚，就一定更安全吗？',
-      summary: '在相同起始状态下，只短暂减小踝关节的策略残差，再观察触地速度、接触力和后续跟踪。',
-      facts: [
-        { value: '4', label: '固定落脚事件' },
-        { value: '20', label: '有效闭环回放' },
-        { value: '40 ms', label: '局部干预窗口' },
-      ],
-      chartLabel: '触地点接近地面的速度 · m/s',
-      before: '原动作',
-      after: '减小踝动作',
-      events: [
-        { label: '直走 · 右脚', before: 3.281, after: 1.833, change: '−44.1%', beforeWidth: 100, afterWidth: 56 },
-        { label: '直走 · 左脚', before: 2.66, after: 2.161, change: '−18.8%', beforeWidth: 81, afterWidth: 66 },
-        { label: '绕圈 · 左脚', before: 1.324, after: 1.027, change: '−22.5%', beforeWidth: 40, afterWidth: 31 },
-        { label: '绕圈 · 右脚', before: 2.354, after: 2.101, change: '−10.7%', beforeWidth: 72, afterWidth: 64 },
-      ],
-      conclusionLabel: '实验结论',
-      conclusion: '4个事件的触地速度都下降，但峰值接触力没有一致下降。因此可以确认踝动作参与了高速触地，却不能把“减小踝输出”直接当成完整修复。',
-      cta: '查看H2训练案例',
-      href: '/work/h2-motion-tracking/',
-    },
-    quality: {
-      eyebrow: '动作数据质量门',
-      title: '不是每段人体动作都直接进入训练。',
-      summary: 'Video Motion Miner 不重新运行人体估计模型，而是检查已有输出，保留原文件，并生成可追溯的筛选结论。',
-      sourcesLabel: '已有估计结果',
-      sources: ['GVHMR', 'Video-OnlineHMR'],
-      gates: [
-        { title: '统一表示', body: '根节点平移 + 关节旋转矩阵' },
-        { title: '验证时间', body: '明确帧率、帧范围与来源' },
-        { title: '检查运动', body: '用旋转几何距离识别异常跳变' },
-        { title: '标记边界', body: '提示首尾静止段，不自动裁掉原数据' },
-      ],
-      outputLabel: '筛选清单',
-      output: '记录来源、提取器、帧范围、指标、结论，以及每一条拒绝原因。',
-      accepted: '可进入重定向 / 训练',
-      rejected: '带明确原因退回',
-    },
-  },
-  en: {
-    kicker: 'Engineering evidence / 03',
-    title: 'From input to touchdown',
-    intro: 'Follow a motion through data screening, closed-loop replay, and touchdown measurements.',
-    journey: {
-      eyebrow: 'End-to-end motion path',
-      title: 'One motion, from human input to robot execution.',
-      summary: 'Offline data and live input do not mechanically pass through every identical node. They share explicit contracts, so screening, retargeting, learning, and control remain replaceable.',
-      steps: [
-        { title: 'Acquire motion', body: 'Vision, mocap, or recorded playback', tool: 'RealSense · Noitom · Video' },
-        { title: 'Inspect & normalize', body: 'Verify timing, rotations, and quality', tool: 'Motion Miner · MotionBridge' },
-        { title: 'Fit the robot', body: 'Map human targets to robot structure', tool: 'GMR · UMR · SOMA' },
-        { title: 'Learn or stream', body: 'Build a dataset or emit live references', tool: 'H2 Policy · Realtime Target' },
-        { title: 'Run control', body: 'Safety, policy inference, and joint control', tool: 'PUPPET · Policy Runtime' },
-        { title: 'Execute & verify', body: 'Enter simulation or hardware; return state', tool: 'MuJoCo · Hardware Backend' },
-      ],
-      note: 'Evidence boundary: projects currently reach different validation stages. Simulation loops, device interfaces, and hardware results are stated separately.',
-    },
-    experiment: {
-      eyebrow: 'H2 controlled experiment',
-      title: 'Does a slower landing necessarily mean a safer one?',
-      summary: 'From identical initial states, only the policy’s ankle residual was briefly reduced. Touchdown speed, contact force, and subsequent tracking were then measured.',
-      facts: [
-        { value: '4', label: 'Fixed touchdown events' },
-        { value: '20', label: 'Valid closed-loop replays' },
-        { value: '40 ms', label: 'Local intervention' },
-      ],
-      chartLabel: 'Contact-point approach speed · m/s',
-      before: 'Original action',
-      after: 'Reduced ankle action',
-      events: [
-        { label: 'Straight · right', before: 3.281, after: 1.833, change: '−44.1%', beforeWidth: 100, afterWidth: 56 },
-        { label: 'Straight · left', before: 2.66, after: 2.161, change: '−18.8%', beforeWidth: 81, afterWidth: 66 },
-        { label: 'Circle · left', before: 1.324, after: 1.027, change: '−22.5%', beforeWidth: 40, afterWidth: 31 },
-        { label: 'Circle · right', before: 2.354, after: 2.101, change: '−10.7%', beforeWidth: 72, afterWidth: 64 },
-      ],
-      conclusionLabel: 'What this supports',
-      conclusion: 'Approach speed fell in all four events, but peak contact force did not fall consistently. The ankle action contributed to fast touchdown; simply reducing it is not yet a complete fix.',
-      cta: 'Read the H2 training case',
-      href: '/en/work/h2-motion-tracking/',
-    },
-    quality: {
-      eyebrow: 'Motion-data quality gate',
-      title: 'Not every estimated motion goes straight into training.',
-      summary: 'Video Motion Miner does not rerun a human-motion model. It inspects existing outputs, preserves the source artifact, and emits a traceable screening decision.',
-      sourcesLabel: 'Existing estimates',
-      sources: ['GVHMR', 'Video-OnlineHMR'],
-      gates: [
-        { title: 'Normalize', body: 'Root translation + joint rotation matrices' },
-        { title: 'Verify time', body: 'Explicit frame rate, range, and source' },
-        { title: 'Check motion', body: 'Rotation geometry exposes implausible jumps' },
-        { title: 'Mark boundaries', body: 'Suggest stationary ends; never trim silently' },
-      ],
-      outputLabel: 'Screening manifest',
-      output: 'Records source, extractor, frame range, metrics, decision, and every rejection reason.',
-      accepted: 'Proceed to retargeting / training',
-      rejected: 'Return with explicit reasons',
-    },
-  },
-} as const;
+const pipeline = zh
+  ? [
+      { title: '多源采集', body: 'RGB-D 相机、Noitom 惯捕、PICO VR 与手柄', tool: 'PUPPET Inputs' },
+      { title: '统一契约与筛选', body: '确认帧率、坐标系、旋转跳变与静止边界', tool: 'PrimitiveFrame · Motion Miner' },
+      { title: '在线 / 因果重定向', body: '7-DoF IK、GMR / UMR 在线求解与 9 帧因果预测', tool: 'MotionBridge · Causal Net' },
+      { title: '全身 RL 与世界模型', body: '29/31-DoF 大规模策略与五点稀疏残差修正', tool: 'TCN · GMT · AnyBody' },
+      { title: '实时控制与状态估计', body: '50 Hz ONNX 推理、C++17 InEKF 与安全限幅', tool: 'C++ Runtime · Pinocchio' },
+      { title: '同场景 Sim2Sim 验证', body: '固定测试集、外力扰动与跨方法同屏对比', tool: 'Policy Compare · Arena' },
+    ]
+  : [
+      { title: 'Multi-Source Capture', body: 'RGB-D camera, Noitom mocap, PICO VR & gamepad', tool: 'PUPPET Inputs' },
+      { title: 'Contracts & Screening', body: 'Verify timebase, frames, rotation jumps & quality', tool: 'PrimitiveFrame · Motion Miner' },
+      { title: 'Online / Causal Retarget', body: '7-DoF IK, GMR / UMR QP, and 9-frame causal model', tool: 'MotionBridge · Causal Net' },
+      { title: 'Whole-Body RL & World Model', body: '29/31-DoF trackers & 5-point sparse residuals', tool: 'TCN · GMT · AnyBody' },
+      { title: 'Control & Estimation', body: '50 Hz ONNX inference, C++17 InEKF & safety limits', tool: 'C++ Runtime · Pinocchio' },
+      { title: 'Controlled Sim2Sim Eval', body: 'Fixed suites, perturbations & multi-policy arena', tool: 'Policy Compare · Arena' },
+    ];
 
-const c = content[locale];
+const sim2simRows = [
+  { name: zh ? 'OURS · TCN v2.2' : 'OURS · TCN v2.2', rootCm: 3.1, jointRad: 0.083, width: 34, highlight: true, note: zh ? '深蹲至 0.36 m（贴合参考）' : 'Full crouch 0.36 m (matches ref)' },
+  { name: 'ProtoMotions', rootCm: 6.1, jointRad: 0.102, width: 66, highlight: false, note: zh ? '起立相位略提前' : 'Slightly early lift phase' },
+  { name: 'SONIC v1.1', rootCm: 9.2, jointRad: 0.140, width: 100, highlight: false, note: zh ? '下蹲偏浅（0.45 m）' : 'Shallower squat (0.45 m)' },
+];
+
+const touchdownEvents = zh
+  ? [
+      { label: '直走 · 右脚', before: 3.281, after: 1.833, change: '−44.1%', beforeW: 100, afterW: 56 },
+      { label: '直走 · 左脚', before: 2.660, after: 2.161, change: '−18.8%', beforeW: 81, afterW: 66 },
+      { label: '绕圈 · 左脚', before: 1.324, after: 1.027, change: '−22.5%', beforeW: 40, afterW: 31 },
+      { label: '绕圈 · 右脚', before: 2.354, after: 2.101, change: '−10.7%', beforeW: 72, afterW: 64 },
+    ]
+  : [
+      { label: 'Straight · right', before: 3.281, after: 1.833, change: '−44.1%', beforeW: 100, afterW: 56 },
+      { label: 'Straight · left', before: 2.660, after: 2.161, change: '−18.8%', beforeW: 81, afterW: 66 },
+      { label: 'Circle · left', before: 1.324, after: 1.027, change: '−22.5%', beforeW: 40, afterW: 31 },
+      { label: 'Circle · right', before: 2.354, after: 2.101, change: '−10.7%', beforeW: 72, afterW: 64 },
+    ];
 ---
 
-<section class="section evidence" id="evidence">
+<section class="section evidence-section grid-backdrop" id="evidence">
   <div class="site-shell">
-    <header class="evidence-head reveal">
+    <header class="ev-head reveal">
       <div>
-        <h2>{c.title}</h2>
+        <p class="section-kicker">{zh ? '架构与定量评测 / 02' : 'ARCHITECTURE & BENCHMARKS / 02'}</p>
+        <h2 class="section-title">{zh ? '端到端链路与受控实验证据' : 'End-to-end pipeline & controlled evidence'}</h2>
+        <p class="section-intro">
+          {zh
+            ? '不堆砌无法核验的指标：固定参考、模型与物理后端，在同一套 MuJoCo 环境下横向对比不同策略，并明确每项结论的证据边界。'
+            : 'Holding references, models, and physics fixed to compare policies honestly in MuJoCo—stating what each controlled measurement actually proves.'}
+        </p>
       </div>
-      <p>{c.intro}</p>
+      <a class="note-banner" href={`${base}notes/world-model-residual/`}>
+        <span class="note-tag">{zh ? 'RESEARCH NOTE' : 'RESEARCH NOTE'}</span>
+        <strong>{zh ? '世界模型残差修正：何时有效、边界在哪里？' : 'World-model residual correction: where does it help?'}</strong>
+        <span class="note-arrow">→</span>
+      </a>
     </header>
 
-    <aside class="note-link"><strong>{locale === 'zh' ? '研究笔记' : 'Research notes'}</strong>
-      <a href={(locale === 'zh' ? '/' : '/en/')+'notes/world-model-residual/'}>{locale === 'zh' ? '世界模型训练的动作修正，在哪些动作上有效？' : 'When does a world-model-trained correction help?'} →</a>
-    </aside>
-    <article class="evidence-card journey-card reveal">
-      <header class="card-head">
-        <div>
-          <p>{c.journey.eyebrow}</p>
-          <h3>{c.journey.title}</h3>
-        </div>
-      </header>
-      <p class="card-summary">{c.journey.summary}</p>
-      <ol class="journey-flow" aria-label={c.journey.title}>
-        {
-          c.journey.steps.map((step, index) => (
-            <li>
-              <small>{String(index + 1).padStart(2, '0')}</small>
-              <strong>{step.title}</strong>
-              <p>{step.body}</p>
-              <span>{step.tool}</span>
-            </li>
-          ))
-        }
+    <div class="pipeline-box reveal">
+      <div class="box-label">{zh ? 'END-TO-END MOTION ARCHITECTURE · 6 STAGES' : 'END-TO-END MOTION ARCHITECTURE · 6 STAGES'}</div>
+      <ol class="pipeline-grid">
+        {pipeline.map((step, i) => (
+          <li>
+            <span class="step-idx">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+            <small>{step.tool}</small>
+          </li>
+        ))}
       </ol>
-      <p class="boundary-note">↳ {c.journey.note}</p>
-    </article>
+    </div>
 
-    <div class="story-grid">
-      <article class="evidence-card experiment-card reveal">
-        <header class="card-head">
-          <div>
-            <p>{c.experiment.eyebrow}</p>
-            <h3>{c.experiment.title}</h3>
-          </div>
-        </header>
-        <p class="card-summary">{c.experiment.summary}</p>
-
-        <dl class="fact-strip">
-          {
-            c.experiment.facts.map((fact) => (
-              <div>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))
-          }
-        </dl>
-
-        <figure class="experiment-chart">
-          <figcaption>
-            <span>{c.experiment.chartLabel}</span>
-            <span class="legend"><i></i>{c.experiment.before}<i></i>{c.experiment.after}</span>
-          </figcaption>
-          <div class="event-list">
-            {
-              c.experiment.events.map((event) => (
-                <div class="event-row">
-                  <div class="event-label">
-                    <span>{event.label}</span>
-                    <strong>{event.change}</strong>
-                  </div>
-                  <div class="bar-pair">
-                    <div class="bar before" style={`--bar-width: ${event.beforeWidth}%`}><span>{event.before.toFixed(3)}</span></div>
-                    <div class="bar after" style={`--bar-width: ${event.afterWidth}%`}><span>{event.after.toFixed(3)}</span></div>
-                  </div>
-                </div>
-              ))
-            }
-          </div>
-        </figure>
-
-        <div class="conclusion">
-          <small>{c.experiment.conclusionLabel}</small>
-          <p>{c.experiment.conclusion}</p>
+    <div class="bench-grid">
+      <article class="bench-card reveal">
+        <div class="bench-head">
+          <p class="bench-kicker">{zh ? 'SIM2SIM 同场景横向对标 · A5 PICK-UP BOX' : 'HEAD-TO-HEAD SIM2SIM · A5 PICK-UP BOX'}</p>
+          <h3>{zh ? '自研 TCN v2.2 对标 SONIC v1.1 与 ProtoMotions' : 'Ours TCN v2.2 vs SONIC v1.1 & ProtoMotions'}</h3>
+          <p class="bench-desc">
+            {zh
+              ? '在同一 MuJoCo G1 动力学模型与完全一致的深蹲搬箱参考轨迹下闭环评测，量化比较根部位置误差与 29 关节 RMSE（越低越准）。'
+              : 'Closed-loop evaluation on the identical MuJoCo G1 plant and crouch-lift reference trajectory. Lower root error and joint RMSE indicate tighter tracking.'}
+          </p>
         </div>
-        <a class="text-link" href={c.experiment.href}>{c.experiment.cta}<span aria-hidden="true">↗</span></a>
+
+        <div class="sim-bars">
+          {sim2simRows.map((row) => (
+            <div class:list={['sim-row', { 'is-best': row.highlight }]}>
+              <div class="sim-row-top">
+                <strong>{row.name}</strong>
+                <span class="sim-metrics">
+                  <b>{row.rootCm.toFixed(1)} cm</b> · {row.jointRad.toFixed(3)} rad
+                </span>
+              </div>
+              <div class="track-bg">
+                <div class="track-fill" style={`width: ${row.width}%`}></div>
+              </div>
+              <small>{row.note}</small>
+            </div>
+          ))}
+        </div>
+
+        <div class="bench-foot">
+          <button type="button" class="btn btn-ghost" data-jump-reel="43.0">▶ {zh ? '在作品集 0:43 观看同台渲染' : 'Watch side-by-side at 0:43'}</button>
+          <a class="inline-link" href={`${base}projects/#policy-compare`}>{zh ? '评测工具详情' : 'Benchmark details'} ↗</a>
+        </div>
       </article>
 
-      <article class="evidence-card quality-card reveal">
-        <header class="card-head">
-          <div>
-            <p>{c.quality.eyebrow}</p>
-            <h3>{c.quality.title}</h3>
-          </div>
-        </header>
-        <p class="card-summary">{c.quality.summary}</p>
-
-        <div class="quality-source">
-          <small>{c.quality.sourcesLabel}</small>
-          <div>{c.quality.sources.map((source) => <span>{source}</span>)}</div>
+      <article class="bench-card reveal">
+        <div class="bench-head">
+          <p class="bench-kicker amber">{zh ? 'H2 31-DOF 受控触地实验' : 'H2 31-DOF CONTROLLED TOUCHDOWN STUDY'}</p>
+          <h3>{zh ? '减小踝关节残差，能让触地更安全吗？' : 'Does a slower touchdown automatically mean lower impact?'}</h3>
+          <p class="bench-desc">
+            {zh
+              ? '从相同初始状态出发，仅在 40 ms 局部窗口减小踝关节策略残差（4 个落脚事件 × 20 次闭环回放），观测触地接近速度（m/s）变化：'
+              : 'From identical initial states, ankle residuals were damped only inside a 40 ms window across 4 touchdown events (20 closed-loop rollouts). Approach speed (m/s):'}
+          </p>
         </div>
 
-        <ol class="quality-gates">
-          {
-            c.quality.gates.map((gate, index) => (
-              <li>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <div>
-                  <strong>{gate.title}</strong>
-                  <p>{gate.body}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ol>
+        <div class="td-list">
+          {touchdownEvents.map((ev) => (
+            <div class="td-row">
+              <div class="td-top">
+                <span>{ev.label}</span>
+                <strong>{ev.change}</strong>
+              </div>
+              <div class="td-bars">
+                <div class="td-bar orig" style={`--w: ${ev.beforeW}%`}><span>{ev.before.toFixed(3)}</span></div>
+                <div class="td-bar mod" style={`--w: ${ev.afterW}%`}><span>{ev.after.toFixed(3)}</span></div>
+              </div>
+            </div>
+          ))}
+        </div>
 
-        <div class="manifest">
-          <small>{c.quality.outputLabel}</small>
-          <p>{c.quality.output}</p>
-          <div>
-            <span>✓ {c.quality.accepted}</span>
-            <span>× {c.quality.rejected}</span>
-          </div>
+        <p class="td-conclusion">
+          {zh
+            ? '结论：4 个事件触地速度均明显下降，但峰值接触力未一致下降——说明踝动作参与了高速触地，却不能把简单降幅直接当成完整修复。'
+            : 'Finding: approach speed dropped in all four events, yet peak impact force did not fall consistently—showing ankle damping alone is not a complete fix.'}
+        </p>
+
+        <div class="bench-foot">
+          <a class="inline-link" href={`${base}work/h2-motion-tracking/`}>{zh ? '阅读 H2 训练与实验案例' : 'Read H2 training & study'} ↗</a>
         </div>
       </article>
     </div>
@@ -259,50 +157,342 @@ const c = content[locale];
 </section>
 
 <style>
-  .note-link {display:flex;align-items:baseline;flex-wrap:wrap;gap:.65rem 1.5rem;padding:1rem 0;border-bottom:1px solid var(--line-strong)}.note-link strong {color:var(--accent)}
-  .evidence {background:#faf8f2}
-  h2,h3,p,figure,dl,dd,ol {margin:0}
-  h2,h3 {font-family:var(--font-editorial);font-weight:500;line-height:1.18;text-wrap:balance;letter-spacing:-.03em}
-  h2 {font-size:clamp(2.2rem,4.5vw,4rem)}
-  h3 {font-size:clamp(1.7rem,2.75vw,2.65rem)}
-  .evidence-head {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.75rem 2rem;padding-bottom:1.6rem;border-bottom:1px solid #aaa69b}
-  .evidence-head>p,.card-summary,.quality-gates p,.boundary-note {color:var(--ink-soft)}
-  .card-head p {font-size:.875rem;color:var(--accent);font-weight:650;margin-bottom:.65rem}
-  .journey-card,.story-grid {margin-top:clamp(2.5rem,5vw,4.5rem)}
-  .card-summary {max-width:55em;line-height:1.75;margin-top:1rem}
-  ol {list-style:none;padding:0}
-  .journey-flow {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem 2.5rem;margin:2rem 0}
-  .journey-flow li {border-top:1px solid #c4bfb4;padding:.8rem 0 0 2.25rem;position:relative}
-  .journey-flow small {position:absolute;left:0;top:1rem;color:var(--accent);font: .85rem var(--font-mono)}
-  .journey-flow strong,.quality-gates strong {font-size:1.12rem}
-  .journey-flow span,.boundary-note,.quality-gates li>span,.manifest small,.quality-source small {font-size:.9rem;color:var(--muted)}
-  .story-grid {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
-  .experiment-card,.quality-card {border-top:2px solid #514b43;padding-top:1.5rem}
-  .fact-strip {display:flex;flex-wrap:wrap;gap:1rem 2rem;margin:1.6rem 0}
-  .fact-strip div {display:flex;flex-direction:column-reverse}
-  dt {font-size:.875rem;color:var(--muted)}
-  dd {font:500 1.75rem var(--font-editorial)}
-  .experiment-chart {background:#eeeae0;padding:clamp(1rem,2.5vw,2rem)}
-  figcaption {font-weight:650}
-  .legend {display:flex;align-items:center;gap:.45rem;margin-top:.4rem;font-size:.875rem;font-weight:400}
-  .legend i {width:.75rem;height:.45rem;background:#99958e}
-  .legend i:nth-of-type(2) {background:#954b32;margin-left:.65rem}
-  .event-row {margin-top:1.2rem}
-  .event-label {display:flex;justify-content:space-between;gap:1rem}
-  .event-label strong {color:var(--accent);font-variant-numeric:tabular-nums}
-  .bar-pair {display:grid;gap:.12rem}
-  .bar-pair {padding-right:4rem}
-  .bar {display:flex;align-items:center;position:relative;width:var(--bar-width);height:1.25rem;color:#383b39;font:.875rem/1.4 var(--font-mono)}
-  .bar::before {content:'';width:100%;height:.42rem;background:#99958e}
-  .bar span {position:absolute;left:100%;padding-left:.5rem}
-  .after::before {background:#954b32}
-  .conclusion,.quality-source,.manifest {margin:1.5rem 0}
-  .conclusion small,.manifest small,.quality-source small {display:block;font-size:.875rem;font-weight:650;margin-bottom:.4rem}
-  .conclusion p,.manifest p {line-height:1.75}
-  .quality-source span+span::before,.manifest span+span::before {content:' · ';color:var(--muted)}
-  .quality-gates li {border-top:1px solid #c4bfb4;display:grid;grid-template-columns:2rem 1fr;gap:.5rem;padding:.9rem 0}
-  .manifest {padding:1.2rem;background:#eeeae0}
-  .manifest div {margin-top:.65rem}
-  @media(max-width:800px){.story-grid {grid-template-columns:1fr}.journey-flow {grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:520px){.journey-flow {grid-template-columns:1fr;gap:.85rem}.fact-strip {gap:.85rem 1.5rem}.bar {height:1.55rem;font-size:1rem;font-variant-numeric:tabular-nums}.bar-pair {padding-right:4.25rem}}
+  .evidence-section {
+    background: var(--paper-alt);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ev-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 2.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.2rem;
+  }
+
+  .note-banner {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.15rem;
+    border: 1px solid rgba(244, 176, 84, 0.34);
+    border-radius: var(--radius-sm);
+    background: rgba(244, 176, 84, 0.08);
+    text-decoration: none;
+    max-width: 28rem;
+    transition:
+      border-color 200ms var(--ease),
+      background 200ms var(--ease),
+      transform 200ms var(--ease);
+  }
+
+  .note-banner:hover {
+    border-color: var(--obs-amber);
+    background: rgba(244, 176, 84, 0.14);
+    transform: translateY(-2px);
+  }
+
+  .note-tag {
+    padding: 0.26rem 0.55rem;
+    border-radius: 5px;
+    background: var(--obs-amber);
+    color: #05080d;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .note-banner strong {
+    color: #ffffff;
+    font-size: 0.94rem;
+    line-height: 1.42;
+  }
+
+  .note-arrow {
+    color: var(--obs-amber);
+    font-family: var(--font-mono);
+  }
+
+  .pipeline-box {
+    padding: 1.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(8, 13, 21, 0.86);
+    margin-bottom: 1.5rem;
+  }
+
+  .box-label {
+    color: var(--obs-cyan);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 1.2rem;
+  }
+
+  .pipeline-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .pipeline-grid li {
+    position: relative;
+    padding: 1.15rem 1.2rem;
+    border: 1px solid rgba(154, 180, 212, 0.13);
+    border-radius: 10px;
+    background: rgba(15, 23, 36, 0.68);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .step-idx {
+    color: var(--obs-cyan);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .pipeline-grid h3 {
+    margin: 0;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 650;
+  }
+
+  .pipeline-grid p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .pipeline-grid small {
+    margin-top: auto;
+    padding-top: 0.55rem;
+    color: var(--obs-cyan-soft);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    opacity: 0.9;
+  }
+
+  .bench-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+
+  .bench-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.7rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(170deg, rgba(14, 22, 35, 0.85), rgba(7, 11, 18, 0.95));
+  }
+
+  .bench-kicker {
+    margin: 0 0 0.55rem;
+    color: var(--obs-cyan);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+  }
+
+  .bench-kicker.amber {
+    color: var(--obs-amber);
+  }
+
+  .bench-card h3 {
+    margin: 0;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 1.42rem;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .bench-desc {
+    margin: 0.7rem 0 1.35rem;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .sim-bars {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .sim-row {
+    padding: 1rem 1.1rem;
+    border: 1px solid rgba(154, 180, 212, 0.12);
+    border-radius: 10px;
+    background: rgba(8, 13, 21, 0.72);
+  }
+
+  .sim-row.is-best {
+    border-color: rgba(56, 232, 248, 0.45);
+    background: rgba(56, 232, 248, 0.06);
+  }
+
+  .sim-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .sim-row-top strong {
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.96rem;
+  }
+
+  .sim-row.is-best .sim-row-top strong {
+    color: var(--obs-cyan);
+  }
+
+  .sim-metrics {
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+  }
+
+  .sim-metrics b {
+    color: #ffffff;
+  }
+
+  .track-bg {
+    height: 9px;
+    border-radius: 999px;
+    background: rgba(154, 180, 212, 0.12);
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+  }
+
+  .track-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(160, 177, 197, 0.65), rgba(244, 176, 84, 0.85));
+  }
+
+  .sim-row.is-best .track-fill {
+    background: linear-gradient(90deg, #38e8f8, #7cf5ff);
+    box-shadow: 0 0 14px rgba(56, 232, 248, 0.65);
+  }
+
+  .sim-row small {
+    color: var(--ink-soft);
+    font-size: 0.84rem;
+  }
+
+  .td-list {
+    display: grid;
+    gap: 0.95rem;
+  }
+
+  .td-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.94rem;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+  }
+
+  .td-top strong {
+    color: var(--obs-amber);
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+  }
+
+  .td-bars {
+    display: grid;
+    gap: 0.28rem;
+    padding-right: 4.3rem;
+  }
+
+  .td-bar {
+    position: relative;
+    width: var(--w);
+    height: 13px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+  }
+
+  .td-bar.orig {
+    background: rgba(154, 180, 212, 0.34);
+  }
+
+  .td-bar.mod {
+    background: linear-gradient(90deg, #f4b054, #ffd085);
+  }
+
+  .td-bar span {
+    position: absolute;
+    left: calc(100% + 0.55rem);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+
+  .td-conclusion {
+    margin: 1.3rem 0 0;
+    padding: 0.95rem 1.1rem;
+    border-left: 2px solid var(--obs-amber);
+    background: rgba(244, 176, 84, 0.06);
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.68;
+  }
+
+  .bench-foot {
+    margin-top: auto;
+    padding-top: 1.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .inline-link {
+    color: var(--obs-cyan-soft);
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    text-decoration: none;
+  }
+
+  .inline-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1120px) {
+    .pipeline-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 860px) {
+    .bench-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pipeline-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .pipeline-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>

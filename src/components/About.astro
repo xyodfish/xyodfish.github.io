@@ -7,38 +7,48 @@ type Props = {
 
 const { locale } = Astro.props;
 const t = copy[locale];
+const zh = locale === 'zh';
+
+const stackItems = [
+  'C++17 / 20',
+  'Python',
+  'MuJoCo',
+  'Pinocchio',
+  'ONNX Runtime',
+  'PyTorch / RL',
+  'QP / IK',
+  'ImGui',
+  'CMake',
+  'Conan',
+];
 ---
 
 <section class="section about" id="about">
   <div class="site-shell">
-    <div class="about-grid reveal">
-      <header>
-        <p class="kicker">xyodfish</p>
-        <h2>{locale === 'zh' ? '关于我' : 'About me'}</h2>
-        <p class="intro">{locale === 'zh' ? '我关注机器人怎样获得可执行的动作参考，以及怎样用回放定位执行误差。这里公开我的算法实现、工程工具和实验记录。' : 'I work on motion references robots can execute and on replay tools that reveal where tracking goes wrong. This portfolio documents my algorithms, engineering tools and experiments.'}</p>
+    <div class="about-grid">
+      <header class="reveal">
+        <p class="section-kicker">{zh ? '工程方法 / 04' : 'METHODOLOGY / 04'}</p>
+        <h2 class="section-title">{t.about.title}</h2>
+        <p class="intro">{t.about.intro}</p>
       </header>
 
-      <ol>
-        {
-          t.about.steps.map((step, index) => (
-            <li>
-              <span class="num">{String(index + 1).padStart(2, '0')}</span>
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </div>
-            </li>
-          ))
-        }
+      <ol class="principles reveal">
+        {t.about.steps.map((step, index) => (
+          <li>
+            <span class="num">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+          </li>
+        ))}
       </ol>
     </div>
 
-    <div class="stack reveal">
-      <p>{t.about.stackLabel}</p>
-      <div>
-        {t.about.stackItems.map((item) => (
-          <span>{item}</span>
-        ))}
+    <div class="stack-bar reveal">
+      <span class="stack-label">{t.about.stackLabel}</span>
+      <div class="stack-pills">
+        {stackItems.map((item) => <span>{item}</span>)}
       </div>
     </div>
   </div>
@@ -46,124 +56,112 @@ const t = copy[locale];
 
 <style>
   .about {
-    color: var(--dark);
     background: var(--paper-alt);
+    border-bottom: 1px solid var(--line);
   }
 
   .about-grid {
     display: grid;
-    grid-template-columns: minmax(18rem, 0.85fr) minmax(24rem, 1.15fr);
-    gap: clamp(3rem, 9vw, 8rem);
+    grid-template-columns: minmax(18rem, 0.9fr) minmax(24rem, 1.15fr);
+    gap: clamp(2.5rem, 7vw, 6.5rem);
+    align-items: start;
   }
 
   header {
     position: sticky;
-    top: 7rem;
-    align-self: start;
-  }
-
-  .kicker {
-    margin: 0 0 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-  }
-
-  h2 {
-    max-width: 8ch;
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 6vw, 6rem);
-    font-weight: 720;
-    letter-spacing: -0.065em;
-    line-height: 0.9;
+    top: 6.5rem;
   }
 
   .intro {
-    max-width: 30rem;
-    margin: 1.6rem 0 0;
-    font-size: 1.05rem;
-    line-height: 1.6;
+    max-width: 32rem;
+    margin: 1.1rem 0 0;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    line-height: 1.7;
   }
 
-  ol {
+  .principles {
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1px solid rgba(25, 32, 39, 0.32);
+    border-top: 1px solid var(--line-strong);
   }
 
-  li {
+  .principles li {
     display: grid;
-    grid-template-columns: 3.5rem 1fr;
-    gap: 1.2rem;
-    padding: 1.5rem 0;
-    border-bottom: 1px solid rgba(25, 32, 39, 0.32);
+    grid-template-columns: 3.2rem 1fr;
+    gap: 1rem;
+    padding: 1.45rem 0;
+    border-bottom: 1px solid var(--line);
   }
 
   .num {
-    padding-top: 0.18rem;
+    padding-top: 0.2rem;
+    color: var(--obs-cyan);
     font-family: var(--font-mono);
-    font-size: 0.65rem;
+    font-size: 0.86rem;
+    font-weight: 600;
   }
 
-  h3 {
+  .principles h3 {
     margin: 0;
+    color: #ffffff;
     font-family: var(--font-display);
-    font-size: clamp(1.25rem, 2vw, 1.65rem);
-    letter-spacing: -0.035em;
+    font-size: 1.28rem;
+    font-weight: 650;
   }
 
-  li p {
-    margin: 0.45rem 0 0;
-    color: rgba(25, 32, 39, 0.72);
-    font-size: 0.92rem;
-    line-height: 1.55;
+  .principles p {
+    margin: 0.5rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    line-height: 1.72;
   }
 
-  .stack {
+  .stack-bar {
     display: grid;
-    grid-template-columns: 0.75fr 2.25fr;
-    gap: 2rem;
-    margin-top: clamp(3.5rem, 8vw, 6rem);
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(25, 32, 39, 0.32);
+    grid-template-columns: 11rem 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding: 1.45rem 1.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(8, 13, 21, 0.76);
   }
 
-  .stack p {
-    margin: 0;
+  .stack-label {
+    color: var(--obs-amber);
     font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.14em;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 
-  .stack div {
+  .stack-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.55rem;
+    gap: 0.6rem;
   }
 
-  .stack span {
-    padding: 0.38rem 0.68rem;
-    border: 1px solid rgba(25, 32, 39, 0.38);
+  .stack-pills span {
+    padding: 0.42rem 0.82rem;
+    border: 1px solid rgba(154, 180, 212, 0.24);
+    border-radius: 6px;
+    background: rgba(154, 180, 212, 0.06);
+    color: var(--ink);
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.84rem;
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 820px) {
     .about-grid,
-    .stack {
+    .stack-bar {
       grid-template-columns: 1fr;
     }
 
     header {
       position: static;
-    }
-
-    h2 {
-      max-width: none;
     }
   }
 </style>

@@ -1,29 +1,562 @@
 ---
-import type {Locale} from '../content/site';
-const {locale} = Astro.props as {locale: Locale};
+import type { Locale } from '../content/site';
+
+const { locale } = Astro.props as { locale: Locale };
 const zh = locale === 'zh';
 const base = zh ? '/' : '/en/';
-const groups = [
-  [zh?'全身参考跟踪':'Full-reference tracking', [['G1 Tracking','work/g1-motion-tracking/'],['H2 Tracking','work/h2-motion-tracking/']]],
-  [zh?'五点笛卡尔控制':'Five-target control', [['H2 AnyBody','work/h2-anybody/'],['H2 Metatron','work/h2-metatron/']]],
-  [zh?'动作生成与重定向':'Motion intelligence', [['Causal Motion Retargeting','work/causal-motion-retargeting/'],['Prompt → Motion','work/posescript-g1/']]],
-  [zh?'系统与优化':'Engineering', [['MotionBridge','work/motionbridge/'],['PUPPET','work/puppet/'],['Trajectory Repair','work/trajectory-repair/'],['PIVOT','projects/#pivot']]],
-  [zh?'评测工具':'Benchmarks', [['Policy Compare','projects/#policy-compare'],['Retarget Arena','projects/#retarget-arena']]],
-] as const;
+
+type SystemCard = {
+  id: string;
+  code: string;
+  name: string;
+  role: string;
+  summary: string;
+  image: string;
+  alt: string;
+  metrics: string[];
+  href: string;
+  cta: string;
+  reelTime: number;
+  reelLabel: string;
+  featured?: boolean;
+  accent?: 'cyan' | 'amber';
+};
+
+const cards: SystemCard[] = zh
+  ? [
+      {
+        id: 'puppet',
+        code: '01 / TELEOP RUNTIME',
+        name: 'PUPPET 多源可插拔遥操框架',
+        role: '支持 RGB-D 相机 · Noitom 惯捕 · PICO VR · 手柄组合热插拔的在线遥操架构',
+        summary:
+          '通过统一的 PrimitiveFrame 动作中间表示与 ControlIntent 控制边界，按任务自由组合输入设备、7-DoF IK / GMR / UMR 求解器与 G1 / H2 跨机型执行端，C++ 主链路仅 1.77 ms。',
+        image: '/media/showreel/puppet-pico.webp',
+        alt: 'PUPPET 框架 PICO VR 24 关节实时遥操 Unitree G1',
+        metrics: ['RGB-D + Noitom + PICO VR + Gamepad', 'C++ 1.77 ms', 'Unitree G1 & H2'],
+        href: `${base}work/puppet/`,
+        cta: '阅读架构案例',
+        reelTime: 6.0,
+        reelLabel: '0:06',
+        featured: true,
+        accent: 'cyan',
+      },
+      {
+        id: 'policy-compare',
+        code: '02 / SIM2SIM BENCHMARK',
+        name: 'Policy Sim2Sim Compare 多策略评测',
+        role: '同一 MuJoCo 物理与共享参考下公平对标自研 TCN、SONIC v1.1 与 ProtoMotions',
+        summary:
+          '统一加载多套 ONNX 策略与参考幽灵，支持观测噪声与外力扰动注入。在 A5 深蹲搬箱闭环评测中，自研 TCN v2.2 根部误差 3.1 cm（0.083 rad），优于 ProtoMotions（6.1 cm）与 SONIC v1.1（9.2 cm）。',
+        image: '/media/showreel/policy-compare.webp',
+        alt: 'Ours TCN v2.2、SONIC v1.1 与 ProtoMotions 在 MuJoCo 同台闭环对比',
+        metrics: ['Ours TCN: 3.1 cm', 'ProtoMotions: 6.1 cm', 'SONIC v1.1: 9.2 cm'],
+        href: `${base}projects/#policy-compare`,
+        cta: '查看对比详情',
+        reelTime: 43.0,
+        reelLabel: '0:43',
+        featured: true,
+        accent: 'amber',
+      },
+      {
+        id: 'g1-tracking',
+        code: '03 / WHOLE-BODY RL · G1',
+        name: 'Unitree G1 全身动作跟踪',
+        role: '单一 29 关节因果时序策略覆盖 2,730 段动作',
+        summary:
+          '在 20 条固定训练外动作上综合验证姿态、脚步接触与落地稳定性；代表片段转向与高频弹跳根部误差低至 2.5–3.8 cm、关节 RMSE 0.068 rad。',
+        image: '/media/showreel/g1-rl-hop.webp',
+        alt: 'Unitree G1 强化学习全身跟踪与参考幽灵对比',
+        metrics: ['2,730 条动作', '2.5 cm 根部误差', '0.068 rad RMSE'],
+        href: `${base}work/g1-motion-tracking/`,
+        cta: '查看 G1 案例',
+        reelTime: 34.5,
+        reelLabel: '0:34',
+        accent: 'cyan',
+      },
+      {
+        id: 'h2-tracking',
+        code: '04 / WHOLE-BODY RL · H2',
+        name: 'Unitree H2 31 自由度全身跟踪',
+        role: '2,810 段训练动作（含 318 条现场动捕）与 C++ 独立回放',
+        summary:
+          '面向 31-DoF 全尺寸人形构建完整训练、困难样本调度与扰动测试体系，45/45 扰动测试全部通过，平均关节 RMSE 0.0477 rad。',
+        image: '/media/showreel/h2-rl-jacks.webp',
+        alt: 'Unitree H2 31 自由度全身闭环跟踪',
+        metrics: ['2,810 条动作', '45/45 扰动通过', '0.0477 rad RMSE'],
+        href: `${base}work/h2-motion-tracking/`,
+        cta: '查看 H2 案例',
+        reelTime: 47.5,
+        reelLabel: '0:47',
+        accent: 'amber',
+      },
+      {
+        id: 'world-model',
+        code: '05 / SPARSE WORLD MODEL',
+        name: '五点稀疏目标与可微世界模型',
+        role: 'H2 AnyBody · 仅给骨盆与四肢末端目标，自主协调全身平衡',
+        summary:
+          '脱离逐关节密集参考，策略仅依据骨盆、双手与双脚 5 个稀疏目标自主规划步态与屈膝，配合可微世界模型残差修正将跟踪误差从 21.8 cm 降至 7.1 cm。',
+        image: '/media/showreel/world-fivepoint.webp',
+        alt: 'H2 五点稀疏目标控制与可微世界模型残差修正',
+        metrics: ['5 点稀疏目标', '21.8 → 7.1 cm', '31-DoF H2 闭环'],
+        href: `${base}notes/world-model-residual/`,
+        cta: '阅读研究笔记',
+        reelTime: 52.0,
+        reelLabel: '0:52',
+        accent: 'amber',
+      },
+      {
+        id: 'causal-retarget',
+        code: '06 / CAUSAL RETARGETING',
+        name: '多骨架跨机型因果重定向',
+        role: '零离线未来帧 · 仅凭 9 帧历史滚动预测 300 ms',
+        summary:
+          '将 SOMA BVH、Noitom 与 SMPL-X 统一对齐到共享观测表示，以 50 Hz 因果滚动预测人体运动并同步几何映射到 G1 与 H2。',
+        image: '/media/showreel/causal-soma.webp',
+        alt: 'SOMA 人体骨架同步因果重定向至 G1 与 H2',
+        metrics: ['9 帧因果窗口', 'SOMA / SMPL-X', '50 Hz 在线预测'],
+        href: `${base}work/causal-motion-retargeting/`,
+        cta: '查看重定向案例',
+        reelTime: 23.5,
+        reelLabel: '0:23',
+        accent: 'cyan',
+      },
+      {
+        id: 'motionbridge',
+        code: '07 / WORKBENCH & ARENA',
+        name: 'MotionBridge 与 Retarget Arena',
+        role: '原生 C++ 逐帧接触审计工作台与求解器同台评测',
+        summary:
+          '集成了实时流式重定向、时间轴逐帧落脚审查与批量离线转换，并可在 Retarget Arena 中逐项对照 UMR 与 GMR Online-QP 姿态误差。',
+        image: '/media/showreel/motionbridge.webp',
+        alt: 'MotionBridge 逐帧接触审计与 G1 步态重定向',
+        metrics: ['C++ / ImGui / MuJoCo', 'UMR vs GMR QP', '逐帧足底审计'],
+        href: `${base}work/motionbridge/`,
+        cta: '查看工作台案例',
+        reelTime: 29.0,
+        reelLabel: '0:29',
+        accent: 'cyan',
+      },
+      {
+        id: 'inekf-prompt',
+        code: '08 / ESTIMATION & GENERATION',
+        name: 'InEKF 状态估计 & 语义动作生成',
+        role: 'C++17 李群足底接触状态估计 · PoseScript 自然语言轨迹编排',
+        summary:
+          '独立 C++17 / Pinocchio 李群 InEKF 包融合 IMU 与双脚触地实时解算 G1 基座速度；上游支持自然语言指令经 PoseScript / MotionBricks 生成连续全身轨迹。',
+        image: '/media/showreel/inekf-estimator.webp',
+        alt: 'G1 足底接触与 C++17 InEKF 李群基座速度估计',
+        metrics: ['C++17 · Pinocchio', 'Lie-Group InEKF', 'Text → G1 Motion'],
+        href: `${base}work/posescript-g1/`,
+        cta: '查看生成案例',
+        reelTime: 60.5,
+        reelLabel: '1:00',
+        accent: 'cyan',
+      },
+    ]
+  : [
+      {
+        id: 'puppet',
+        code: '01 / TELEOP RUNTIME',
+        name: 'PUPPET Pluggable Teleop Framework',
+        role: 'Hot-swappable RGB-D, Noitom Mocap, PICO VR & Gamepad Fusion Runtime',
+        summary:
+          'Unifies heterogeneous human motion inputs through PrimitiveFrame and ControlIntent contracts, dynamically pairing 7-DoF IK, GMR, and UMR solvers with Unitree G1 and H2 backends in 1.77 ms C++.',
+        image: '/media/showreel/puppet-pico.webp',
+        alt: 'PUPPET streaming 24-joint PICO VR skeleton to Unitree G1',
+        metrics: ['RGB-D · Noitom · PICO VR · Gamepad', 'C++ 1.77 ms', 'G1 & H2'],
+        href: `${base}work/puppet/`,
+        cta: 'Read case study',
+        reelTime: 6.0,
+        reelLabel: '0:06',
+        featured: true,
+        accent: 'cyan',
+      },
+      {
+        id: 'policy-compare',
+        code: '02 / SIM2SIM BENCHMARK',
+        name: 'Policy Sim2Sim Compare',
+        role: 'Head-to-head MuJoCo evaluation: Ours TCN v2.2 vs SONIC v1.1 vs ProtoMotions',
+        summary:
+          'Runs multiple ONNX trackers side-by-side under identical physics, shared reference motion, and optional perturbations. On A5 Pick-Up Box, Ours TCN v2.2 achieves 3.1 cm root error (0.083 rad) vs ProtoMotions (6.1 cm) and SONIC v1.1 (9.2 cm).',
+        image: '/media/showreel/policy-compare.webp',
+        alt: 'Ours TCN v2.2, SONIC v1.1, and ProtoMotions side-by-side in MuJoCo',
+        metrics: ['Ours TCN: 3.1 cm', 'ProtoMotions: 6.1 cm', 'SONIC v1.1: 9.2 cm'],
+        href: `${base}projects/#policy-compare`,
+        cta: 'Explore benchmark',
+        reelTime: 43.0,
+        reelLabel: '0:43',
+        featured: true,
+        accent: 'amber',
+      },
+      {
+        id: 'g1-tracking',
+        code: '03 / WHOLE-BODY RL · G1',
+        name: 'Unitree G1 Whole-Body Tracking',
+        role: 'One 29-DoF causal policy trained across 2,730 motions',
+        summary:
+          'Evaluated across a fixed 20-clip held-out suite for posture, foot contact, and stability—reaching 2.5–3.8 cm root error and 0.068 rad joint RMSE on dynamic turns and hops.',
+        image: '/media/showreel/g1-rl-hop.webp',
+        alt: 'Unitree G1 whole-body RL policy tracking against cyan reference',
+        metrics: ['2,730 motions', '2.5 cm root err', '0.068 rad RMSE'],
+        href: `${base}work/g1-motion-tracking/`,
+        cta: 'Read G1 case',
+        reelTime: 34.5,
+        reelLabel: '0:34',
+        accent: 'cyan',
+      },
+      {
+        id: 'h2-tracking',
+        code: '04 / WHOLE-BODY RL · H2',
+        name: 'Unitree H2 31-DoF Tracking',
+        role: '2,810 training motions (incl. 318 field mocap) + C++ deployment replay',
+        summary:
+          'Full-size 31-DoF policy pipeline covering hard-sample scheduling, recovery training, and disturbance checks—45/45 perturbed trials passed at 0.0477 rad joint RMSE.',
+        image: '/media/showreel/h2-rl-jacks.webp',
+        alt: 'Unitree H2 31-DoF closed-loop whole-body RL tracking',
+        metrics: ['2,810 motions', '45/45 perturbed', '0.0477 rad RMSE'],
+        href: `${base}work/h2-motion-tracking/`,
+        cta: 'Read H2 case',
+        reelTime: 47.5,
+        reelLabel: '0:47',
+        accent: 'amber',
+      },
+      {
+        id: 'world-model',
+        code: '05 / SPARSE WORLD MODEL',
+        name: 'Sparse 5-Point World Model',
+        role: 'H2 AnyBody · Pelvis, hands & feet targets with differentiable residual correction',
+        summary:
+          'Replaces dense per-joint references with 5 sparse Cartesian targets; the policy synthesizes knee bend and stepping autonomously while world-model residuals cut error from 21.8 to 7.1 cm.',
+        image: '/media/showreel/world-fivepoint.webp',
+        alt: 'Unitree H2 5-point sparse tracking with world-model residual correction',
+        metrics: ['5-point sparse', '21.8 → 7.1 cm', '31-DoF H2'],
+        href: `${base}notes/world-model-residual/`,
+        cta: 'Read research note',
+        reelTime: 52.0,
+        reelLabel: '0:52',
+        accent: 'amber',
+      },
+      {
+        id: 'causal-retarget',
+        code: '06 / CAUSAL RETARGETING',
+        name: 'Causal Multi-Skeleton Retargeting',
+        role: 'Zero future frames · 9-frame causal window predicting 300 ms at 50 Hz',
+        summary:
+          'Aligns SOMA BVH, Noitom, and SMPL-X streams into a shared observation space, forecasting robot motion causally and mapping cleanly across both G1 and H2.',
+        image: '/media/showreel/causal-soma.webp',
+        alt: 'Causal retargeting from SOMA skeleton onto G1 and H2 simultaneously',
+        metrics: ['9-frame horizon', 'SOMA / SMPL-X', '50 Hz online'],
+        href: `${base}work/causal-motion-retargeting/`,
+        cta: 'Read retarget case',
+        reelTime: 23.5,
+        reelLabel: '0:23',
+        accent: 'cyan',
+      },
+      {
+        id: 'motionbridge',
+        code: '07 / WORKBENCH & ARENA',
+        name: 'MotionBridge & Retarget Arena',
+        role: 'Native C++ contact-audit desktop studio & explainable solver benchmarks',
+        summary:
+          'Streams online retargeting with frame-by-frame stance contact inspection and batch conversion, paired with Retarget Arena for side-by-side UMR vs GMR Online-QP diagnostics.',
+        image: '/media/showreel/motionbridge.webp',
+        alt: 'MotionBridge C++ workbench auditing G1 gait contact timing',
+        metrics: ['C++ / ImGui / MuJoCo', 'UMR vs GMR QP', 'Contact audit'],
+        href: `${base}work/motionbridge/`,
+        cta: 'Read workbench case',
+        reelTime: 29.0,
+        reelLabel: '0:29',
+        accent: 'cyan',
+      },
+      {
+        id: 'inekf-prompt',
+        code: '08 / ESTIMATION & GENERATION',
+        name: 'InEKF Estimator & Language-to-Motion',
+        role: 'C++17 Lie-group base velocity estimation · PoseScript trajectory synthesis',
+        summary:
+          'Standalone C++17/Pinocchio InEKF fuses IMU and foot contact for real-time G1 base velocity; upstream PoseScript / MotionBricks turns English prompts into continuous G1 trajectories.',
+        image: '/media/showreel/inekf-estimator.webp',
+        alt: 'Unitree G1 foot-contact and Lie-group InEKF base velocity visualization',
+        metrics: ['C++17 · Pinocchio', 'Lie-Group InEKF', 'Text → G1'],
+        href: `${base}work/posescript-g1/`,
+        cta: 'Read generation case',
+        reelTime: 60.5,
+        reelLabel: '1:00',
+        accent: 'cyan',
+      },
+    ];
+
+const featured = cards.filter((c) => c.featured);
+const secondary = cards.filter((c) => !c.featured);
 ---
-<section class="section" id="work"><div class="site-shell">
-  <h2 class="section-title">{zh?'项目目录':'Project index'}</h2>
-  <div class="directory">
-    {groups.map(([group,links],i)=><div id={['tracking','cartesian-control','pose-study','systems-title','benchmarks'][i]}><h3>{group}</h3>
-      <ul>{links.map(([name,url])=><li><a href={base+url}>{name} ↗</a></li>)}</ul>
-    </div>)}
+
+<section class="section work-section" id="work">
+  <div class="site-shell">
+    <header class="section-head reveal">
+      <div>
+        <p class="section-kicker">{zh ? '核心系统 / 01' : 'CORE SYSTEMS / 01'}</p>
+        <h2 class="section-title">{zh ? '从多源遥操到闭环执行的全栈系统' : 'Full-stack humanoid motion systems'}</h2>
+        <p class="section-intro">
+          {zh
+            ? '按真实机器人工程链路组织的 8 个核心模块。每张卡片都可跳转完整技术案例，或直接定位到上方 72 秒作品集的对应实机仿真片段。'
+            : 'Eight core modules ordered along the real robotics pipeline. Open any card for implementation details, or jump directly to its timestamp in the 72s showreel.'}
+        </p>
+      </div>
+      <div class="head-links">
+        <a class="btn btn-ghost" href={`${base}projects/`}>{zh ? '全部项目与回放' : 'All projects & replays'} →</a>
+        <a class="btn btn-ghost" href={`${base}engineering/`}>{zh ? '工程图谱' : 'Engineering atlas'} →</a>
+      </div>
+    </header>
+
+    <div class="featured-grid">
+      {featured.map((card) => (
+        <article class:list={['sys-card', 'is-featured', `accent-${card.accent}` , 'reveal']}>
+          <div class="media-box">
+            <img src={card.image} alt={card.alt} loading="lazy" decoding="async" />
+            <button type="button" class="reel-badge" data-jump-reel={card.reelTime} aria-label={`${zh ? '跳转作品集' : 'Jump to'} ${card.reelLabel}`}>
+              <span>▶ {card.reelLabel}</span>
+            </button>
+          </div>
+          <div class="card-body">
+            <p class="card-code">{card.code}</p>
+            <h3><a href={card.href}>{card.name}</a></h3>
+            <p class="card-role">{card.role}</p>
+            <p class="card-summary">{card.summary}</p>
+            <div class="card-footer">
+              <div class="tag-row">
+                {card.metrics.map((m) => <span class="tag">{m}</span>)}
+              </div>
+              <a class="card-link" href={card.href}>{card.cta} <span>↗</span></a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="secondary-grid">
+      {secondary.map((card) => (
+        <article class:list={['sys-card', `accent-${card.accent}`, 'reveal']}>
+          <div class="media-box">
+            <img src={card.image} alt={card.alt} loading="lazy" decoding="async" />
+            <button type="button" class="reel-badge" data-jump-reel={card.reelTime} aria-label={`${zh ? '跳转作品集' : 'Jump to'} ${card.reelLabel}`}>
+              <span>▶ {card.reelLabel}</span>
+            </button>
+          </div>
+          <div class="card-body">
+            <p class="card-code">{card.code}</p>
+            <h3><a href={card.href}>{card.name}</a></h3>
+            <p class="card-role">{card.role}</p>
+            <p class="card-summary">{card.summary}</p>
+            <div class="card-footer">
+              <div class="tag-row">
+                {card.metrics.map((m) => <span class="tag">{m}</span>)}
+              </div>
+              <a class="card-link" href={card.href}>{card.cta} <span>↗</span></a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
   </div>
-  <a href={base+'projects/'}>{zh?'浏览全部项目与回放':'Browse all projects and replays'} →</a>
-</div></section>
+</section>
+
 <style>
-  .directory {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5rem;margin:2rem 0}
-  .directory>div {border-top:2px solid var(--line-strong);scroll-margin-top:6rem}
-  h3 {font-size:1.15rem}ul {list-style:none;margin:0;padding:0}li {margin:.45rem 0}
-  @media(max-width:820px){.directory{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:450px){.directory{grid-template-columns:1fr}}
+  .work-section {
+    background: var(--obs-bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 2.5rem;
+    flex-wrap: wrap;
+    margin-bottom: clamp(2.2rem, 4vw, 3.2rem);
+  }
+
+  .head-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .secondary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .sys-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(170deg, rgba(14, 22, 35, 0.86), rgba(8, 13, 21, 0.94));
+    overflow: hidden;
+    transition:
+      transform 260ms var(--ease),
+      border-color 260ms var(--ease),
+      box-shadow 260ms var(--ease);
+  }
+
+  .sys-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 232, 248, 0.42);
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.52);
+  }
+
+  .sys-card.accent-amber:hover {
+    border-color: rgba(244, 176, 84, 0.45);
+  }
+
+  .media-box {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #04070c;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .media-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 520ms var(--ease);
+  }
+
+  .sys-card:hover .media-box img {
+    transform: scale(1.035);
+  }
+
+  .reel-badge {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.36rem 0.68rem;
+    border: 1px solid rgba(56, 232, 248, 0.45);
+    border-radius: 6px;
+    background: rgba(6, 10, 16, 0.85);
+    backdrop-filter: blur(8px);
+    color: var(--obs-cyan-soft);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background 180ms var(--ease),
+      color 180ms var(--ease),
+      border-color 180ms var(--ease);
+  }
+
+  .reel-badge:hover {
+    background: var(--obs-cyan);
+    border-color: var(--obs-cyan);
+    color: #04070c;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.35rem 1.45rem 1.45rem;
+  }
+
+  .card-code {
+    margin: 0 0 0.5rem;
+    color: var(--obs-cyan);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+  }
+
+  .accent-amber .card-code {
+    color: var(--obs-amber);
+  }
+
+  h3 {
+    margin: 0;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 1.28rem;
+    font-weight: 650;
+    line-height: 1.28;
+  }
+
+  .is-featured h3 {
+    font-size: 1.52rem;
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  h3 a:hover {
+    color: var(--obs-cyan-soft);
+  }
+
+  .card-role {
+    margin: 0.48rem 0 0;
+    color: #d7e3f0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.52;
+  }
+
+  .card-summary {
+    margin: 0.68rem 0 0;
+    color: var(--ink-soft);
+    font-size: 0.94rem;
+    line-height: 1.72;
+  }
+
+  .card-footer {
+    margin-top: auto;
+    padding-top: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .card-link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--obs-cyan-soft);
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .accent-amber .card-link {
+    color: var(--obs-amber);
+  }
+
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1020px) {
+    .secondary-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .featured-grid,
+    .secondary-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>

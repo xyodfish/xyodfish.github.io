@@ -1,113 +1,509 @@
 ---
-import { caseStudies } from '../content/cases';
-import type { Locale } from '../content/site';
+import { siteMeta, type Locale } from '../content/site';
 
 const { locale } = Astro.props as { locale: Locale };
 const zh = locale === 'zh';
 const prefix = zh ? '' : '/en';
-const tracking = caseStudies[locale];
-const films = [
-  {
-    slug: 'g1-motion-tracking', name: 'G1', task: zh ? '29 关节' : '29 joints',
-    media: tracking['g1-motion-tracking'].heroMedia!.src, poster: 'g1-dance-opening.webp',
-    title: zh ? 'G1 · 从舞步到低姿行走' : 'G1 · From dance steps to crouch walking',
-    note: zh ? '紫色是参考，原色是 TCN 90k 在 MuJoCo 中的执行结果。视频从巴恰塔舞步开始，可以对照换重心时两只脚的落点。' : 'Purple shows the reference and the solid robot shows TCN 90k running in MuJoCo. The reel opens with Bachata footwork. Watch where each foot lands as the weight shifts.',
-    role: zh ? '固定的 20 条留出动作全部通过姿态检查。骨盆、双腕、双踝到参考的平均位置误差为 10.96 厘米。' : 'All 20 held-out motions passed the posture check. Mean position error across the pelvis, wrists and ankles was 10.96 cm.',
-  },
-  {
-    slug: 'h2-motion-tracking', name: 'H2', task: zh ? '31 关节' : '31 joints',
-    media: tracking['h2-motion-tracking'].heroMedia!.src, poster: 'stills/h2-gmt-showcase.webp',
-    title: zh ? 'H2 · 从过肩投掷到纵跳' : 'H2 · From an overhead throw to a vertical jump',
-    note: zh ? '开场是过肩投掷，随后是开合跳、俯身搬箱、倒走、蹲起和纵跳。紫色给出全身参考，原色显示 GMT 276.5k 策略的闭环动作。' : 'An overhead throw leads into jumping jacks, a box lift, backward walking, a squat and a vertical jump. Purple shows the full-body reference and the solid robot shows the GMT 276.5k policy in closed loop.',
-    role: zh ? '2,810 条训练动作包含 318 条现场动捕动作。策略以 50 Hz 读取参考和自身状态，输出 31 个关节的位置修正。' : 'The 2,810 training motions include 318 field mocap clips. At 50 Hz the policy reads the reference and its own state to produce 31 joint-position corrections.',
-  },
-];
+
+const signals = zh
+  ? [
+      { value: 'G1 / H2', label: '29 / 31 自由度人形平台' },
+      { value: '1.77 ms', label: 'PUPPET C++ 在线重定向' },
+      { value: '3.1 cm', label: 'Sim2Sim 跟踪（对标 SONIC）' },
+      { value: '50 Hz', label: 'MuJoCo 闭环 · InEKF 估计' },
+    ]
+  : [
+      { value: 'G1 / H2', label: '29 / 31-DoF Humanoids' },
+      { value: '1.77 ms', label: 'PUPPET C++ Retargeting' },
+      { value: '3.1 cm', label: 'Sim2Sim vs SONIC & Proto' },
+      { value: '50 Hz', label: 'Closed-Loop RL & InEKF' },
+    ];
+
+const chapters = zh
+  ? [
+      { code: '00', label: '开场集锦', time: 0.0, tag: '0:00' },
+      { code: '01', label: 'PUPPET 四设备遥操', time: 6.0, tag: '0:06' },
+      { code: '02', label: '双臂 14-DoF IK', time: 18.0, tag: '0:18' },
+      { code: '03', label: 'UMR / GMR 评测', time: 21.0, tag: '0:21' },
+      { code: '04', label: '因果重定向', time: 23.5, tag: '0:23' },
+      { code: '05', label: 'MotionBridge & 生成', time: 29.0, tag: '0:29' },
+      { code: '07', label: 'G1 全身 RL', time: 34.5, tag: '0:34' },
+      { code: '08', label: '三策略 Sim2Sim 对比', time: 43.0, tag: '0:43' },
+      { code: '09', label: 'H2 31-DoF RL', time: 47.5, tag: '0:47' },
+      { code: '10', label: '五点世界模型', time: 52.0, tag: '0:52' },
+      { code: '11', label: 'InEKF 状态估计', time: 60.5, tag: '1:00' },
+      { code: '12', label: '双机压轴', time: 65.0, tag: '1:05' },
+    ]
+  : [
+      { code: '00', label: 'Opening Hook', time: 0.0, tag: '0:00' },
+      { code: '01', label: 'PUPPET Teleop', time: 6.0, tag: '0:06' },
+      { code: '02', label: 'Dual-Arm IK', time: 18.0, tag: '0:18' },
+      { code: '03', label: 'Retarget Arena', time: 21.0, tag: '0:21' },
+      { code: '04', label: 'Causal Retargeting', time: 23.5, tag: '0:23' },
+      { code: '05', label: 'MotionBridge & Text', time: 29.0, tag: '0:29' },
+      { code: '07', label: 'G1 Whole-Body RL', time: 34.5, tag: '0:34' },
+      { code: '08', label: 'Policy Compare', time: 43.0, tag: '0:43' },
+      { code: '09', label: 'H2 31-DoF RL', time: 47.5, tag: '0:47' },
+      { code: '10', label: '5-Point World Model', time: 52.0, tag: '0:52' },
+      { code: '11', label: 'InEKF Estimator', time: 60.5, tag: '1:00' },
+      { code: '12', label: 'G1 × H2 Finale', time: 65.0, tag: '1:05' },
+    ];
 ---
-<section class="hero" id="content">
+
+<section class="hero grid-backdrop" id="content">
   <div class="site-shell">
-    <header>
-      <div><p class="byline">xyodfish · {zh ? '机器人运动算法工程师' : 'Robotics algorithm engineer'}</p>
-        <h1>{zh ? 'G1 与 H2 的全身动作跟踪' : 'Whole-body motion tracking on G1 and H2'}</h1>
-        <p class="profile">{zh ? '我的主要工作是让人形机器人跟随完整的参考动作：从动捕数据重定向、策略训练，到在 MuJoCo 中逐段检查脚步、重心和关节误差。' : 'My work centers on making humanoids follow full-body motion references, from retargeting mocap and training control policies to checking foot placement, balance and joint errors in MuJoCo.'}</p>
-        <div class="shortcuts"><a href="#selected">{zh ? '看跟踪回放' : 'Watch tracking replays'} ↓</a><a href={prefix+'/notes/world-model-residual/'}>{zh ? '研究笔记' : 'Research notes'}</a><a href="#about">{zh ? '关于我' : 'About me'}</a><a href="https://github.com/xyodfish">GitHub ↗</a></div>
-      </div>
-    </header>
-    <div class="screening" id="selected">
-      <div class="info">
-        <nav aria-label={zh ? '选择跟踪机器人' : 'Choose a tracking robot'}>
-          {films.map((film,i) => <a href={prefix+'/work/'+film.slug+'/'} aria-current={i===0?'true':undefined}
-            data-media={film.media} data-poster={'/media/'+film.poster} data-title={film.title} data-note={film.note} data-role={film.role}>
-            <b>{film.name}</b><span>{film.task}</span>
-          </a>)}
-        </nav>
-        <div class="notes" aria-live="polite">
-          <h2>{films[0].title}</h2><p>{films[0].note}</p>
-          <p class="credit">{films[0].role}</p>
-          <a class="details" href={prefix+'/work/'+films[0].slug+'/'}>{zh ? '看方法与评估' : 'Read methods and results'} ↗</a>
+    <div class="hero-top">
+      <div class="hero-copy">
+        <div class="eyebrow-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>{zh ? '人形机器人遥操作 · 动作重定向 · 全身控制' : 'HUMANOID TELEOP · RETARGETING · WHOLE-BODY CONTROL'}</span>
+        </div>
+        <h1>
+          {zh ? (
+            <>把人体动作，<br /><span class="accent-gradient">变成机器人可执行的运动。</span></>
+          ) : (
+            <>Turning human motion into <span class="accent-gradient">executable robot motion.</span></>
+          )}
+        </h1>
+        <p class="lead">
+          {zh
+            ? '聚焦 Unitree G1（29 DoF）与 Unitree H2（31 DoF）全栈运动系统：覆盖相机 / 惯捕 / PICO VR / 手柄多源在线遥操、低延迟因果重定向、大规模强化学习全身跟踪、五点稀疏可微世界模型与 C++17 李群状态估计。'
+            : 'Building end-to-end humanoid motion stacks on Unitree G1 (29-DoF) and H2 (31-DoF): pluggable multi-device teleoperation, causal retargeting, large-scale whole-body RL tracking, sparse 5-point world models, and C++17 Lie-group state estimation.'}
+        </p>
+        <div class="cta-row">
+          <button type="button" class="btn btn-primary" data-play-hero>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2.5 1.8v10.4L11.8 7 2.5 1.8z" /></svg>
+            <span>{zh ? '播放 72 秒作品集' : 'Play 72s Showreel'}</span>
+          </button>
+          <a class="btn btn-ghost" href="#work">{zh ? '浏览核心系统 ↓' : 'Explore Systems ↓'}</a>
+          <a class="btn btn-ghost" href={`${prefix}/notes/world-model-residual/`}>{zh ? '世界模型笔记' : 'World-Model Note'}</a>
+          <a class="btn btn-ghost" href={siteMeta.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
       </div>
-      <video controls playsinline preload="none" poster={'/media/'+films[0].poster} aria-label={films[0].title} src={films[0].media}></video>
+
+      <dl class="signal-grid" aria-label={zh ? '核心指标' : 'Key system metrics'}>
+        {signals.map((item) => (
+          <div class="signal-card">
+            <dd>{item.value}</dd>
+            <dt>{item.label}</dt>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="theatre-wrap" id="showreel">
+      <div class="theatre-bar">
+        <div class="theatre-meta">
+          <span class="rec-dot" aria-hidden="true"></span>
+          <strong>{zh ? '2026 个人机器人运动控制作品集' : '2026 ROBOT MOTION SHOWREEL'}</strong>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span>1080P · 50 FPS · 72S · FULL STACK</span>
+        </div>
+        <div class="theatre-status" data-chapter-status>
+          <span>{chapters[0].code} / {chapters[0].label}</span>
+        </div>
+      </div>
+
+      <div class="video-frame">
+        <video
+          id="hero-showreel-video"
+          controls
+          playsinline
+          preload="metadata"
+          poster="/media/showreel/poster.webp"
+          aria-label={zh ? '2026 机器人遥操作与全身运动控制作品集' : '2026 Robot Teleoperation and Motion Control Showreel'}
+        >
+          <source src="/media/showreel/robot-motion-showreel-2026.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <div class="chapter-rail" role="tablist" aria-label={zh ? '作品集章节跳转' : 'Showreel chapter markers'}>
+        {chapters.map((ch, idx) => (
+          <button
+            type="button"
+            class:list={['chapter-pill', { 'is-active': idx === 0 }]}
+            data-seek={ch.time}
+            data-code={ch.code}
+            data-label={ch.label}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            <span class="ch-code">{ch.code}</span>
+            <span class="ch-label">{ch.label}</span>
+            <span class="ch-time">{ch.tag}</span>
+          </button>
+        ))}
+      </div>
     </div>
   </div>
 </section>
+
 <script>
-  const stage = document.querySelector<HTMLElement>('.screening')!;
-  const player = stage.querySelector('video')!;
-  const links = stage.querySelectorAll<HTMLAnchorElement>('nav a');
-  links.forEach(link => link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    if (!link.hasAttribute('aria-current')) {
-      links.forEach(other => other.removeAttribute('aria-current'));
-      link.setAttribute('aria-current','true');
-      stage.querySelector('h2')!.textContent = link.dataset.title!;
-      stage.querySelector('.notes p')!.textContent = link.dataset.note!;
-      stage.querySelector<HTMLAnchorElement>('.details')!.href = link.href;
-      player.setAttribute('aria-label',link.dataset.title!);
-      stage.querySelector('.credit')!.textContent = link.dataset.role!;
-      player.poster = link.dataset.poster!;
-      player.src = link.dataset.media!;
+  const video = document.getElementById('hero-showreel-video') as HTMLVideoElement | null;
+  const playBtn = document.querySelector<HTMLButtonElement>('[data-play-hero]');
+  const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('.chapter-pill'));
+  const statusEl = document.querySelector<HTMLElement>('[data-chapter-status] span');
+  const stageEl = document.getElementById('showreel');
+
+  function setActivePill(activeBtn: HTMLButtonElement) {
+    pills.forEach((btn) => {
+      const active = btn === activeBtn;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (statusEl && activeBtn.dataset.code && activeBtn.dataset.label) {
+      statusEl.textContent = `${activeBtn.dataset.code} / ${activeBtn.dataset.label}`;
+    }
+  }
+
+  function seekAndPlay(seconds: number, scroll = false) {
+    if (!video) return;
+    if (scroll && stageEl) {
+      stageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    const doSeek = () => {
+      video.currentTime = seconds;
+      video.play().catch(() => {});
+    };
+    if (video.readyState >= 1) {
+      doSeek();
+    } else {
+      video.addEventListener('loadedmetadata', doSeek, { once: true });
+      video.load();
+    }
+  }
+
+  playBtn?.addEventListener('click', () => {
+    if (!video) return;
+    stageEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    video.play().catch(() => {});
+  });
+
+  pills.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const t = Number(btn.dataset.seek ?? '0');
+      setActivePill(btn);
+      seekAndPlay(t, false);
+    });
+  });
+
+  video?.addEventListener('timeupdate', () => {
+    const t = video.currentTime;
+    let best = pills[0];
+    for (const p of pills) {
+      if (t >= Number(p.dataset.seek ?? '0') - 0.15) {
+        best = p;
+      }
+    }
+    if (best) setActivePill(best);
+  });
+
+  // Allow any section card on the page to seek directly into the showreel
+  window.addEventListener('showreel:seek', (ev: Event) => {
+    const custom = ev as CustomEvent<{ time: number }>;
+    const target = Number(custom.detail?.time ?? 0);
+    let best = pills[0];
+    for (const p of pills) {
+      if (target >= Number(p.dataset.seek ?? '0') - 0.15) {
+        best = p;
+      }
+    }
+    if (best) setActivePill(best);
+    seekAndPlay(target, true);
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-jump-reel]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      const time = Number(el.dataset.jumpReel ?? '0');
+      window.dispatchEvent(new CustomEvent('showreel:seek', { detail: { time } }));
+    });
+  });
+</script>
+
+<style>
+  .hero {
+    padding: clamp(6.2rem, 8.5vw, 8rem) 0 clamp(3.5rem, 6vw, 5.5rem);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .hero-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(17rem, 0.9fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: end;
+    margin-bottom: clamp(2.2rem, 4vw, 3.2rem);
+  }
+
+  .eyebrow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.38rem 0.88rem;
+    border: 1px solid rgba(56, 232, 248, 0.28);
+    border-radius: 999px;
+    background: rgba(56, 232, 248, 0.08);
+    color: var(--obs-cyan-soft);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.25rem;
+  }
+
+  .pulse-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--obs-cyan);
+    box-shadow: 0 0 10px var(--obs-cyan);
+  }
+
+  h1 {
+    margin: 0;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 4.1vw, 3.65rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  :global(:lang(zh-CN)) h1 {
+    font-size: clamp(2rem, 3.45vw, 3.2rem);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+
+  .accent-gradient {
+    background: linear-gradient(100deg, #ffffff 10%, #7eeef9 62%, #f4b054 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .lead {
+    max-width: 46rem;
+    margin: 1.15rem 0 0;
+    color: var(--ink-soft);
+    font-size: 1.06rem;
+    line-height: 1.78;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.65rem;
+  }
+
+  .signal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 0;
+  }
+
+  .signal-card {
+    padding: 1.08rem 1.18rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: linear-gradient(160deg, rgba(16, 25, 39, 0.82), rgba(9, 14, 23, 0.72));
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+  }
+
+  .signal-card dd {
+    margin: 0;
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: clamp(1.25rem, 1.85vw, 1.52rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .signal-card:nth-child(2) dd,
+  .signal-card:nth-child(3) dd {
+    color: var(--obs-cyan);
+  }
+
+  .signal-card:nth-child(4) dd {
+    color: var(--obs-amber);
+  }
+
+  .signal-card dt {
+    color: var(--ink-soft);
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+
+  .theatre-wrap {
+    scroll-margin-top: 5.2rem;
+    border: 1px solid rgba(154, 180, 212, 0.2);
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(13, 20, 32, 0.92), rgba(6, 10, 16, 0.96));
+    box-shadow:
+      0 32px 80px rgba(0, 0, 0, 0.68),
+      0 0 0 1px rgba(56, 232, 248, 0.08) inset;
+    overflow: hidden;
+  }
+
+  .theatre-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.35rem;
+    border-bottom: 1px solid var(--line);
+    background: rgba(8, 13, 21, 0.9);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+
+  .theatre-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--ink-soft);
+  }
+
+  .theatre-meta strong {
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .rec-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--obs-cyan);
+    box-shadow: 0 0 8px var(--obs-cyan);
+  }
+
+  .meta-sep {
+    color: var(--muted);
+  }
+
+  .theatre-status {
+    color: var(--obs-cyan-soft);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .video-frame {
+    position: relative;
+    background: #030508;
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #030508;
+  }
+
+  .chapter-rail {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.55rem;
+    padding: 0.95rem 1.15rem 1.15rem;
+    border-top: 1px solid var(--line);
+    background: rgba(7, 11, 18, 0.95);
+  }
+
+  .chapter-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.58rem 0.78rem;
+    border: 1px solid rgba(154, 180, 212, 0.14);
+    border-radius: 8px;
+    background: rgba(16, 25, 39, 0.55);
+    color: var(--ink-soft);
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 180ms var(--ease),
+      background 180ms var(--ease),
+      color 180ms var(--ease),
+      transform 180ms var(--ease);
+  }
+
+  .chapter-pill:hover {
+    border-color: rgba(56, 232, 248, 0.45);
+    background: rgba(56, 232, 248, 0.08);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .chapter-pill.is-active {
+    border-color: rgba(56, 232, 248, 0.72);
+    background: rgba(56, 232, 248, 0.14);
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(56, 232, 248, 0.14);
+  }
+
+  .ch-code {
+    color: var(--obs-cyan);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .ch-label {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ch-time {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+
+  .chapter-pill.is-active .ch-time {
+    color: var(--obs-cyan-soft);
+  }
+
+  @media (max-width: 1080px) {
+    .hero-top {
+      grid-template-columns: 1fr;
     }
 
-    player.play().catch(() => {});
-  }));
-</script>
-<style>
-  .hero {padding:clamp(6rem,9vw,9rem) 0 clamp(2rem,5vw,5rem);background:#212321;color:#f8f4e8}
-  .byline {font-weight:650;margin-bottom:.6rem;color:#e6ac8a}
-  .profile {max-width:65ch;margin:.9rem 0}
-  .shortcuts {display:flex;flex-wrap:wrap;gap:1rem}
-  .shortcuts a {color:#f1be9d}
-  .notes .credit {border-left:2px solid #d09b7a;padding-left:.75rem;font-size:.95rem;color:#f1d6bf}
-  #selected {scroll-margin-top:5rem}
-  header {display:flex;align-items:baseline;justify-content:space-between;gap:.8rem 2rem;flex-wrap:wrap;margin-bottom:2rem}
-  h1,h2,p {margin:0}
-  h1,h2 {font:500 clamp(2.5rem,4.6vw,4.6rem)/1.13 var(--font-editorial);letter-spacing:-.045em;text-wrap:balance}
-  header p,.notes p {color:#d6d3c9}
-  .screening {display:grid;grid-template-columns:minmax(16rem,.72fr) minmax(0,2fr);gap:clamp(1.5rem,3vw,3rem);align-items:start;border-top:1px solid #676960;padding-top:1.5rem}
-  nav {display:grid;margin-bottom:2rem}
-  nav a {padding:.55rem .7rem;display:flex;align-items:baseline;justify-content:space-between;gap:.4rem;color:#e0ded4;border-bottom:1px solid #50544b;text-decoration:none}
-  nav a[aria-current] {background:#e6ac8a;color:#25231f;border-color:transparent}
-  nav a:hover {text-decoration:underline}
-  nav span {font-size:.9rem}
-  h2 {font-size:clamp(1.5rem,2.2vw,2.15rem)}
-  .notes p {margin:.75rem 0 1rem;line-height:1.7}
-  video {width:100%;aspect-ratio:16/9;object-fit:contain;background:#111413}
-  .details {color:#f1be9d}
-  @media(max-width:760px){
-    .screening {display:flex;flex-direction:column;gap:1rem}
-    .info {display:contents}
-    nav {width:100%;display:flex;margin:0;gap:.35rem}
-    nav a {display:grid;flex:1;padding:.5rem .35rem;line-height:1.2;align-content:center}
-    nav span {font-size:.8rem}
-    video {order:1}
-    .notes {order:2}
-    .byline {font-weight:650;margin-bottom:.6rem;color:#e6ac8a}
-  .profile {max-width:65ch;margin:.9rem 0}
-  .shortcuts {display:flex;flex-wrap:wrap;gap:1rem}
-  .shortcuts a {color:#f1be9d}
-  .notes .credit {border-left:2px solid #d09b7a;padding-left:.75rem;font-size:.95rem;color:#f1d6bf}
-  #selected {scroll-margin-top:5rem}
-  header {margin-bottom:1.25rem}
+    .signal-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .chapter-rail {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .signal-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .theatre-bar {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+    }
+
+    .chapter-rail {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>
